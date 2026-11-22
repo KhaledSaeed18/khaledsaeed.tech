@@ -68,6 +68,7 @@ const ALL = [
   "cage",
   "bisect",
   "wave",
+  "probe",
 ]
 const objs = process.argv.slice(2).length ? process.argv.slice(2) : ALL
 const base = process.env.STUDIO_URL ?? "http://localhost:3000"

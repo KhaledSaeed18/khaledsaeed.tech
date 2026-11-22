@@ -425,6 +425,34 @@ float oWave(vec3 p) {
   return min(d, min(bar, pin));
 }
 
+float oProbe(vec3 p) {
+  // a test probe at a broken pipe: a length of tube cut short, its open end
+  // flanged, and a probe pen whose needle touches the cut from above
+  vec3 q = p - vec3(-0.04, 0.06, 0.0);
+  // the pipe, lying along x, hollow, ending in a flange at the break
+  vec3 t = q - vec3(-0.42, -0.42, 0.0);
+  float tube = sdCyl(t.yxz, 0.26, 0.56);
+  tube = max(tube, -sdCyl(t.yxz, 0.17, 0.62));
+  vec3 f = t - vec3(0.5, 0.0, 0.0);
+  float flange = max(sdCyl(f.yxz, 0.36, 0.06), -sdCyl(f.yxz, 0.17, 0.1));
+  // the pen: a handle, a finger guard and a needle down to the cut
+  vec3 tip = vec3(0.1, -0.26, 0.0);
+  vec3 guard = vec3(0.34, 0.06, 0.0);
+  vec3 butt = vec3(0.7, 0.6, 0.0);
+  float handle = sdCapsule(q, guard + (butt - guard) * 0.08, butt, 0.13);
+  vec3 dir = normalize(butt - guard);
+  vec3 g = q - guard;
+  // the guard is a ring around the pen axis
+  vec3 axisY = dir;
+  vec3 ax = normalize(cross(axisY, vec3(0.0, 0.0, 1.0)));
+  vec3 lg = vec3(dot(g, ax), dot(g, axisY), g.z);
+  float ring = sdCyl(lg, 0.21, 0.035);
+  float needle = sdCapsule(q, tip, guard, 0.035);
+  // a lead leaving the butt
+  float lead = sdCapsule(q, butt, butt + vec3(0.1, 0.22, 0.0), 0.04);
+  return min(min(tube, flange), min(min(handle, ring), min(needle, lead)));
+}
+
 float map(vec3 p) {
   if (u_obj == 0) return oTenants(p);
   if (u_obj == 1) return oPipeline(p);
@@ -447,7 +475,8 @@ float map(vec3 p) {
   if (u_obj == 18) return oPresentation(p);
   if (u_obj == 19) return oCage(p);
   if (u_obj == 20) return oBisect(p);
-  return oWave(p);
+  if (u_obj == 21) return oWave(p);
+  return oProbe(p);
 }
 
 float mapT(vec3 p, float ang) {
@@ -488,7 +517,7 @@ void main() {
   float f = floor(frag.x / u_cells);
   vec2 local = vec2(mod(frag.x, u_cells), frag.y) / u_cells - 0.5;
   // a gentle swing rather than a full spin, so flat objects never go edge-on
-  bool planar = u_obj == 0 || u_obj == 1 || u_obj == 2 || u_obj == 5 || u_obj == 7 || u_obj == 8 || u_obj == 9 || u_obj == 10 || u_obj == 11 || u_obj == 16 || u_obj == 17 || u_obj == 18 || u_obj == 20 || u_obj == 21;
+  bool planar = u_obj == 0 || u_obj == 1 || u_obj == 2 || u_obj == 5 || u_obj == 7 || u_obj == 8 || u_obj == 9 || u_obj == 10 || u_obj == 11 || u_obj == 16 || u_obj == 17 || u_obj == 18 || u_obj == 20 || u_obj == 21 || u_obj == 22;
   float ang = planar ? 0.3 + 0.36 * sin(f / u_frames * 2.0 * PI) : 0.55 + 0.55 * sin(f / u_frames * 2.0 * PI);
 
   // three-quarter view from slightly above
