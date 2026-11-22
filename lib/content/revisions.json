@@ -901,6 +901,51 @@
           "Native Swift with IOKit power assertions, no Electron"
         ]
       }
+    },
+    {
+      "sha": "b011f8c",
+      "date": "2026-11-02",
+      "subject": "Add captured screens to the Wakehold case study",
+      "words": {
+        "tagline": "Keeps a Mac awake exactly as long as the work is alive, then lets it sleep.",
+        "summary": "A session-aware wake controller for macOS: a menu bar app, a CLI and a local control endpoint over a Unix socket. A running process, a listening port, a wrapped command, a coding agent's session, a chosen app or a timer each hold the machine open, and the hold releases itself when the last one ends. When it does, the Mac can notify you, sleep or shut down.",
+        "problem": "Keep-awake tools are a switch you flip on and forget to flip off. They model a timer, not the thing you actually care about: the build, the dev server, the agent that will finish at some point in the night.",
+        "approach": [
+          {
+            "title": "Sessions, not switches",
+            "body": "Tell it what to watch: a build, a dev server on :3000, a process id, an app, a Claude Code or Codex session, or just twenty minutes. Every session is one type conforming to one protocol, and the Mac is awake exactly while at least one is active. Nothing toggles the power assertion directly; one reconcile step derives it from the sessions."
+          },
+          {
+            "title": "Leases, not goodbyes",
+            "body": "Agent hooks open a lease keyed by the session id and renew it on every event. A crash or a kill never sends an end hook, so the lease's expiry is the source of truth, not the goodbye. The hooks are no-ops when the app is not running, so they never block the agent."
+          },
+          {
+            "title": "Cleans up after itself",
+            "body": "When the last session ends it can notify, sleep the display, sleep the Mac, shut down or restart. Each action is armed per occasion, shown in the menu and cancelable. Run the agent overnight, shut down when it finishes."
+          },
+          {
+            "title": "Guardrails for the battery",
+            "body": "A hold can release itself on battery, below a chosen charge or in Low Power Mode. The display stays on by default, with one switch to let it sleep while the system stays awake. The system-level assertion that fights the lid is never used."
+          },
+          {
+            "title": "Legible",
+            "body": "The menu lists every reason the Mac is awake, including other apps' power assertions like a call, audio or a stray caffeinate, named by their owning process. Wakehold's own holds show up in pmset like everyone else's."
+          },
+          {
+            "title": "A socket, not a port",
+            "body": "The CLI and hooks talk to the app over HTTP on a Unix domain socket under Application Support, mode 0600 with a peer check. A localhost port would be reachable from a browser and any local process; a socket is scoped by the filesystem, and curl still works."
+          }
+        ],
+        "highlights": [
+          "Menu bar app, CLI and a control endpoint over a Unix socket",
+          "Watches processes, ports, commands, agents, apps and timers",
+          "Hooks for Claude Code, Codex, Gemini CLI and Cursor with crash-safe leases",
+          "Post-session sleep, shutdown, restart or notify; battery guardrails",
+          "Opt-in hold that keeps a closed laptop awake while a session runs",
+          "Localised in English and Arabic, with mirrored layout",
+          "Native Swift with IOKit power assertions, no Electron"
+        ]
+      }
     }
   ],
   "repo-scout": [
@@ -1196,6 +1241,45 @@
         "highlights": [
           "Rulers, guides, measure, crosshair, color sampler and loupe on every display",
           "Five global shortcuts without Accessibility permission",
+          "Two-point measurement with distance and angle",
+          "Copy a size as dimensions, plain, units, CSS or with position",
+          "Pure Swift Package Manager project, Swift 6 language mode"
+        ]
+      }
+    },
+    {
+      "sha": "77b6879",
+      "date": "2026-11-03",
+      "subject": "Add captured screens to the Gauge case study",
+      "words": {
+        "tagline": "Pixel-precise rulers, guides, a measuring tape, a color sampler and a loupe over the whole macOS desktop.",
+        "summary": "A native macOS overlay that gives every display physical-pixel rulers and persistent guides, measures any region or any two points, reads the color under the pointer and magnifies it, while every click outside a tool passes straight through to the app underneath.",
+        "problem": "Ruler tools live inside one browser tab or one design app, so you cannot line up a native window against a design mockup, or measure the gap between two things that belong to different programs.",
+        "approach": [
+          {
+            "title": "Real pixels",
+            "body": "Tick labels respect each screen's backing scale factor, so 100 means 100 actual display pixels on any screen. Guides are stored in physical pixels per display, and a small core library owns every point-to-pixel conversion and the measurement math, so 17 unit tests cover it without a screen."
+          },
+          {
+            "title": "Out of the way",
+            "body": "Transparent, non-activating panels sit over each display. They ignore mouse events except on the two ruler strips while guide placement is on, and while measure, crosshair, sampler or loupe owns the pointer. Everything else clicks through."
+          },
+          {
+            "title": "Measure, then take it with you",
+            "body": "Drag a box for width by height, or Option-drag two points for distance and angle. Measurements stay held on screen, click one to remove it, and the size copies in any of five formats including CSS, with optional position and aspect-ratio badges."
+          },
+          {
+            "title": "Read the screen itself",
+            "body": "The color sampler reads the pixel under the pointer as hex and RGB through ScreenCaptureKit, excluding Gauge's own windows from the capture. The loupe magnifies the same feed with a pixel grid, the exact coordinate and its color."
+          },
+          {
+            "title": "Guides that stay put",
+            "body": "Guides survive a restart, get numbered V1, H1 from their sorted position rather than a stored name, can be placed at an exact pixel from the settings, and are listed with counts in a remove window with select all and remove selected."
+          }
+        ],
+        "highlights": [
+          "Rulers, guides, measure, crosshair, color sampler and loupe on every display",
+          "Six global shortcuts without Accessibility permission",
           "Two-point measurement with distance and angle",
           "Copy a size as dimensions, plain, units, CSS or with position",
           "Pure Swift Package Manager project, Swift 6 language mode"
@@ -2333,6 +2417,13 @@
       "sha": "05478fa",
       "date": "2026-10-19",
       "subject": "Add the EENG527 signal processing case study"
+    }
+  ],
+  "cliprobe": [
+    {
+      "sha": "2164435",
+      "date": "2026-11-22",
+      "subject": "Add the cliprobe case study"
     }
   ]
 }
