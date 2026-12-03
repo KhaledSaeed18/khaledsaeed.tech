@@ -540,7 +540,7 @@ export const projects: Project[] = [
   {
     slug: "node-express-boilerplate",
     name: "Express boilerplate",
-    updatedAt: "2026-10-19",
+    updatedAt: "2026-12-03",
     tagline:
       "A production-grade Express and TypeScript starter that other developers actually fork.",
     search: {
@@ -582,9 +582,9 @@ export const projects: Project[] = [
       "Every web app needs a server behind it, and every new one starts with the same week of plumbing: logins, security checks, error handling, logging and automated tests. This is that week, done once and published so a developer can fork it and start on the actual product on day one.",
     proof: [
       {
-        value: "36",
+        value: "37",
         label: "github stars",
-        note: "counted on the repository on 30 oct 2026; the live count is in the github block below",
+        note: "counted on the repository on 3 dec 2026; the live count is in the github block below",
       },
       {
         value: "9",
@@ -631,7 +631,7 @@ export const projects: Project[] = [
       },
     ],
     highlights: [
-      "36 stars and 9 forks from developers starting new services",
+      "37 stars and 9 forks from developers starting new services",
       "Clean architecture with one DI container and interfaces at every boundary",
       "Signed HttpOnly cookies for both tokens plus CSRF double-submit",
       "Unit and integration suites with coverage thresholds enforced in CI",
@@ -732,7 +732,7 @@ export const projects: Project[] = [
         body: "TruffleHog on every push, knip for unused code and dependencies, and the openapi and security-audit slash commands.",
       },
       {
-        date: "2026-09-28",
+        date: "2026-11-09",
         title: "Latest merge",
         body: "Maintenance through the dev branch; Dependabot keeps npm and actions current without major bumps.",
       },
@@ -1595,7 +1595,7 @@ export const projects: Project[] = [
   {
     slug: "deck-kit",
     name: "deck-kit",
-    updatedAt: "2026-10-30",
+    updatedAt: "2026-12-03",
     tagline:
       "HTML slides, a synced presenter view and one file that runs with Wi-Fi off.",
     summary:
@@ -1623,8 +1623,8 @@ export const projects: Project[] = [
       },
       { label: "Example decks", href: `${gh("deck-kit")}/tree/main/examples` },
       {
-        label: "v1.2.0 release",
-        href: `${gh("deck-kit")}/releases/tag/v1.2.0`,
+        label: "v1.3.0 release",
+        href: `${gh("deck-kit")}/releases/tag/v1.3.0`,
       },
     ],
     status: "Released, MIT licensed",
@@ -1645,9 +1645,9 @@ export const projects: Project[] = [
         note: "fonts, icons and images ship in the build; tests block external requests",
       },
       {
-        value: "77",
-        label: "browser tests, 77 unit tests",
-        note: "v1.2.0 release run, chromium and webkit; four expected skips",
+        value: "80",
+        label: "unit tests, 72 engine browser tests",
+        note: "v1.3.0 release run, chromium and webkit; four expected skips",
       },
       {
         value: "15 kB",
@@ -1683,7 +1683,7 @@ export const projects: Project[] = [
       "Single-file offline delivery, static hosting and PDF export",
       "Two-way presenter sync with step-aware notes and a persistent timer",
       "Alternate talk profiles with their own slide order and target timings",
-      "Keyboard and clicker controls, overview, blackout and touch navigation",
+      "Keyboard and clicker controls, a laser pointer, overview, blackout and touch navigation",
       "Portable agent skills with explicit review stages, AGENTS.md canonical",
       "Two complete talks with distinct themes on the same framework-free engine",
     ],
@@ -1779,6 +1779,11 @@ export const projects: Project[] = [
         title: "v1.2.0",
         body: "Portable workflows: AGENTS.md canonical, skills moved to a shared folder, tool-neutral instructions that disclose separate passes when an agent has no subagents.",
       },
+      {
+        date: "2026-11-03",
+        title: "v1.3.0",
+        body: "A laser pointer on the L key: a red dot with a short fading trail that rings the block under it, and can be driven from the presenter window. The idle cursor now hides itself.",
+      },
     ],
     faq: [
       {
@@ -1803,11 +1808,11 @@ export const projects: Project[] = [
   {
     slug: "dotclaude",
     name: "dotclaude",
-    updatedAt: "2026-10-30",
+    updatedAt: "2026-12-03",
     tagline:
       "A registry of Claude Code skills, agents, commands and hooks, installable in one line.",
     summary:
-      "My collection of Claude Code extensions for engineering, git, testing, security and research workflows: 136 items in 17 plugins, generated from one source tree and validated in CI. It is distributed as a shadcn GitHub registry and as installable plugins, with a catalog site that ranks search results, filters by type, category and plugin, and gives every item and plugin a page of its own.",
+      "My collection of Claude Code extensions for engineering, git, testing, security and research workflows: 136 items in 17 plugins, generated from one source tree and validated in CI. It is distributed as a shadcn GitHub registry and as installable plugins, with a catalog site that ranks search results, filters by type, category and plugin, and gives every item, plugin, type and category a page of its own.",
     year: 2026,
     group: "tools",
     kind: "AI developer tooling",
@@ -1848,12 +1853,12 @@ export const projects: Project[] = [
         note: "the thesis plugin, from research question to latex",
       },
       {
-        value: "118",
+        value: "189",
         label: "tests on the tooling",
-        note: "the validator rejects stubs and descriptions without a trigger",
+        note: "the validator rejects stubs, descriptions without a trigger and items without a summary",
       },
       {
-        value: "44",
+        value: "61",
         label: "browser tests on the catalog",
         note: "playwright, on a desktop and a phone profile, in ci on every push",
       },
@@ -1915,7 +1920,7 @@ export const projects: Project[] = [
       },
       {
         title: "One source, everything else generated",
-        body: "Each item is a folder with a manifest. The registry files, the README catalog, the plugin tree, the site data, one crawlable page per item, the sitemap and llms.txt are generated from it, and CI fails if a generated file is stale.",
+        body: "Each item is a folder with a manifest. The registry files, the README catalog, the plugin tree, the site data, one crawlable page per item, the type and category hub pages, the sitemap and llms.txt are generated from it, and CI fails if a generated file is stale.",
       },
       {
         title: "A thesis toolkit",
@@ -1991,6 +1996,11 @@ export const projects: Project[] = [
         title: "The catalog rebuilt",
         body: "A new design with light and dark themes, ranked search, type tabs and category, plugin and sort controls, results grouped by category, keyboard navigation and a mobile menu. Plugins and the install guide became real pages, every item and plugin page gained a sidebar with a quick install, a table of contents and its siblings, and 44 Playwright tests run in CI on a desktop and a phone profile.",
       },
+      {
+        date: "2026-11-30",
+        title: "Hub pages and summaries",
+        body: "Every type and category got a hub page, and every item a one-sentence summary that the validator now requires. The bash, sensitive-file and injection guards were tightened, taking the tooling suite to 189 tests.",
+      },
     ],
     faq: [
       {
@@ -2015,11 +2025,11 @@ export const projects: Project[] = [
   {
     slug: "mcce",
     name: "MCCE",
-    updatedAt: "2026-10-30",
+    updatedAt: "2026-12-03",
     tagline:
       "The study hub for my master's program: every course file, past exam and planner in one index.",
     summary:
-      "An independent, student-built index for the LIU M.S. in Computer and Communication Engineering. It syncs shared Google Drive folders into one searchable site every week, 899 files across 16 courses at the last crawl, and adds the plan of study, a prerequisite roadmap, a GPA calculator, a tuition planner, a directory of 400 tools and an in-browser PDF editor. No sign-in, no tracking, no backend.",
+      "An independent, student-built index for the LIU M.S. in Computer and Communication Engineering. It syncs shared Google Drive folders into one searchable site every week, 976 files across 16 courses at the last crawl, and adds the plan of study, a prerequisite roadmap, a GPA calculator, a tuition planner, a directory of 400 tools and an in-browser PDF editor. No sign-in and no backend.",
     year: 2026,
     group: "web",
     kind: "Web app",
@@ -2047,14 +2057,14 @@ export const projects: Project[] = [
       "Course files for a degree end up spread across a classroom app, chat groups and someone's drive, and past exams are the first thing to go missing. MCCE gathers all of it for one master's program into a single searchable site that updates itself every week, and adds the tools students actually need: a GPA calculator, a tuition planner and a map of which course needs which.",
     proof: [
       {
-        value: "899",
+        value: "976",
         label: "files indexed",
-        note: "28.8 gb across 276 folders, crawl of 12 oct 2026",
+        note: "21.2 gb across 290 folders, crawl of 30 nov 2026",
       },
       {
         value: "16",
         label: "courses over 4 semesters",
-        note: "514 pdfs and 215 videos among them",
+        note: "569 pdfs and 221 videos among them",
       },
       {
         value: "401",
@@ -2062,9 +2072,9 @@ export const projects: Project[] = [
         note: "plus 285 github repositories with licence and maintenance state",
       },
       {
-        value: "606",
+        value: "798",
         label: "tests",
-        note: "110 test files, run with typecheck and dead-code checks on every push",
+        note: "127 test files, run with typecheck and dead-code checks on every push",
       },
     ],
     problem:
@@ -2189,13 +2199,18 @@ export const projects: Project[] = [
       },
       {
         date: "2026-10-12",
-        title: "Latest index",
+        title: "October index",
         body: "895 files across 16 courses; 872 commits by 19 October.",
       },
       {
         date: "2026-10-26",
-        title: "Latest sync",
+        title: "October sync",
         body: "899 files and 279 folders from three Drive sources; 900 commits by the end of October.",
+      },
+      {
+        date: "2026-11-30",
+        title: "Drive folders page and a larger index",
+        body: "A standalone page lists every semester folder with a share button, and the PDF editor's text tool was rebuilt. The index reached 976 files and 290 folders, with 798 tests behind it.",
       },
     ],
     faq: [
@@ -2224,9 +2239,9 @@ export const projects: Project[] = [
     tagline:
       "Inspect, compare and stress-test JWTs, with verification you can read.",
     summary:
-      "A Python security CLI for debugging token changes, checking signatures and testing your own verifier. Version 1.1 added token diffs, EdDSA and practical key inputs; 1.2 is a hardening release from an end-to-end review, where attack-shaped tokens fail verification like any other bad token and the audit grades the key material you supply. The JWS logic stays readable on top of cryptography, without pyjwt or python-jose.",
+      "A Python security CLI for debugging token changes, checking signatures and testing your own verifier. Version 1.1 added token diffs, EdDSA and practical key inputs; 1.2 hardened it after an end-to-end review, so attack-shaped tokens fail verification like any other bad token and the audit grades the key material you supply. Since then token input is bounded and strictly validated, audit can verify against a JWKS, and every finding has a stable rule ID that the explain command describes. The JWS logic stays readable on top of cryptography, without pyjwt or python-jose.",
     year: 2026,
-    updatedAt: "2026-10-30",
+    updatedAt: "2026-12-03",
     group: "tools",
     kind: "Security CLI",
     object: "key",
@@ -2246,12 +2261,12 @@ export const projects: Project[] = [
       "Websites recognise you with a small signed pass called a JWT. jwt-toolkit opens one up, shows what it claims and when it expires, checks whether it was signed safely, compares two of them, and shows a developer how an attacker would try to fake one, so they can make sure their own system refuses it. It runs on your machine and never sends tokens anywhere.",
     proof: [
       {
-        value: "583",
+        value: "1,242",
         label: "passing tests",
-        note: "v1.1.0, local pytest run on 17 oct 2026; 1.2.0 added mypy strict to the gate",
+        note: "v1.5.0, pytest in ci on 2 dec 2026, on python 3.13 to 3.15; mypy strict is part of the gate",
       },
       {
-        value: "93.94%",
+        value: "97.21%",
         label: "test coverage",
         note: "same run, statements and branches; startup banner excluded",
       },
@@ -2261,9 +2276,9 @@ export const projects: Project[] = [
         note: "hmac, rsa, rsa-pss, ecdsa and eddsa families; none is never accepted",
       },
       {
-        value: "7",
+        value: "11",
         label: "pypi releases",
-        note: "25 may to 19 oct 2026, each attested through trusted publishing",
+        note: "25 may to 2 dec 2026, published through trusted publishing",
       },
     ],
     problem:
@@ -2275,7 +2290,7 @@ export const projects: Project[] = [
       },
       {
         title: "Explain what changed between tokens",
-        body: "The new diff command walks nested headers and payloads with JSON Pointer paths, highlighting identity, permission and lifetime fields. It preserves array order and JSON types, and distinguishes encoding-only changes from changed claims. JSON output and an optional failure exit code make it useful for regression checks; comparison does not verify either token.",
+        body: "The diff command walks nested headers and payloads with JSON Pointer paths, highlighting identity, permission and lifetime fields. It preserves array order and JSON types, and distinguishes encoding-only changes from changed claims. JSON output and an optional failure exit code make it useful for regression checks; comparison does not verify either token.",
       },
       {
         title: "Work with the keys applications use",
@@ -2295,7 +2310,7 @@ export const projects: Project[] = [
       },
     ],
     highlights: [
-      "Seven PyPI releases since May 2026, installable with pipx or uv",
+      "Eleven PyPI releases since May 2026, installable with pipx or uv",
       "Token diffs with JSON Pointer paths and CI exit codes",
       "EdDSA, JWKS, certificates and encrypted private keys",
       "UTC and relative timestamps for decoded time claims",
@@ -2399,6 +2414,21 @@ export const projects: Project[] = [
         date: "2026-10-19",
         title: "v1.2.0",
         body: "Hardening from an end-to-end review: alg none, mis-cased and cross-family algorithms now fail verify with exit 1 like any bad signature; audit grades guessable secrets, short HMAC keys and RSA under 2048 bits; crack gains JSON output, Bearer prefixes are accepted everywhere, and errors go to stderr. No JSON field renamed, no new dependency.",
+      },
+      {
+        date: "2026-11-23",
+        title: "v1.2.1",
+        body: "Malformed tokens are rejected on Python 3.15, which stopped rejecting characters outside the base64 alphabet, and download-wordlists works on Windows. CI now tests CPython 3.13, 3.14 and 3.15 on Linux and Windows, plus 3.13 on macOS.",
+      },
+      {
+        date: "2026-11-23",
+        title: "v1.4.0",
+        body: "Audit verifies signatures against a JWKS through one core verifier, and token input is bounded and strictly validated. Version 1.3.0 the same day added a specific cause next to broad JSON error codes and stopped credentials in source URLs from being echoed.",
+      },
+      {
+        date: "2026-12-02",
+        title: "v1.5.0",
+        body: "Stable rule IDs for audit findings, a rule catalogue and the explain command, plus published JSON Schemas and a written stability contract.",
       },
     ],
     faq: [
@@ -2862,11 +2892,11 @@ export const projects: Project[] = [
   {
     slug: "dir-analysis-tool",
     name: "dir-analysis-tool",
-    updatedAt: "2026-10-30",
+    updatedAt: "2026-12-03",
     tagline:
       "Find out what is taking up space: largest folders, duplicates, stale files and size budgets for CI, in one pass.",
     summary:
-      "dat is a memory-bounded directory analyzer for the terminal and for CI. It walks a tree once and reports the largest folders and files, duplicated content, empty and stale files and a breakdown by type, then prints it as a table, JSON, Markdown, CSV or a single-file HTML report. Version 3 adds directory diffs, a watch mode, size budgets that fail a build, and a typed library API that returns exactly what the CLI prints.",
+      "dat is a memory-bounded directory analyzer for the terminal and for CI. It walks a tree once and reports the largest folders and files, duplicated content, empty and stale files and a breakdown by type, then prints it as a table, JSON, Markdown, CSV or a single-file HTML report. Version 3 adds directory diffs, a watch mode, size budgets that fail a build, an explain command that says why a path was skipped, a JSON Schema for every report, and a typed library API that returns exactly what the CLI prints.",
     year: 2025,
     group: "tools",
     kind: "npm CLI",
@@ -2875,7 +2905,6 @@ export const projects: Project[] = [
     stack: [
       "TypeScript",
       "Node.js",
-      "Commander",
       "Vitest",
       "tsdown",
       "semantic-release",
@@ -2910,14 +2939,14 @@ export const projects: Project[] = [
         note: "same tree: 1,559 duplicate groups, 6.3 mib reclaimable",
       },
       {
-        value: "162",
-        label: "tests, 94.6% statements",
-        note: "vitest, thresholds enforced in ci on 3 operating systems and 3 node versions",
+        value: "500",
+        label: "tests, 95.6% statements",
+        note: "vitest, ci run of 30 nov 2026; thresholds enforced on linux and windows with node 22, 24 and 26, and macos with node 22",
       },
       {
-        value: "1,149",
+        value: "4,501",
         label: "npm downloads in a year",
-        note: "api.npmjs.org, year to 16 oct 2026",
+        note: "api.npmjs.org, year to 2 dec 2026",
       },
     ],
     problem:
@@ -2945,7 +2974,7 @@ export const projects: Project[] = [
       },
       {
         title: "A library that is the CLI",
-        body: "analyze, compare and every renderer are exported as typed ESM, and the library's return value is exactly what --format json prints. Releases are cut by semantic-release from conventional commits with npm provenance, after a matrix of three operating systems and three Node versions passes.",
+        body: "analyze, compare and every renderer are exported as typed ESM, and the library's return value is exactly what --format json prints. Releases are cut by semantic-release from conventional commits with npm provenance, after every pull request passes on three operating systems and the release run passes again on Linux and Windows with three Node versions.",
       },
     ],
     highlights: [
@@ -2955,7 +2984,7 @@ export const projects: Project[] = [
       "Hard links counted once, symlink cycles detected, unreadable paths reported",
       "Typed library API with the same results as the CLI",
       "Zero runtime dependencies since 3.1, with an in-house gitignore matcher",
-      "Published with npm provenance after tests on macOS, Linux and Windows",
+      "Published with npm provenance; every change is tested on macOS, Linux and Windows first",
     ],
     decisions: [
       {
@@ -3073,6 +3102,26 @@ export const projects: Project[] = [
         title: "v3.2.0",
         body: "An official agent skill in the repository, installed with npx skills add, so a coding agent can run size, duplicate and budget checks the way the docs intend.",
       },
+      {
+        date: "2026-11-11",
+        title: "v3.3.0",
+        body: "A new dat explain command shows why a scan skips a path and which rule decided. The 3.2.1 patch before it matched Git on ignore rules, stopped wildcard rules from hanging and escaped control characters in file names.",
+      },
+      {
+        date: "2026-11-20",
+        title: "v3.5.0",
+        body: "A JSON Schema ships for every JSON report. Version 3.4.0 the same day added --compact for bounded one-line JSON, and 3.4.1 stopped Windows files from being mistaken for hard links.",
+      },
+      {
+        date: "2026-11-26",
+        title: "v3.5.8",
+        body: "Eight patches in a week. Watch updates reports from the folders that changed instead of re-scanning and exits 130 on Ctrl+C, large duplicate sets are hashed on worker threads, and compare --content checks byte by byte instead of hashing both files.",
+      },
+      {
+        date: "2026-11-30",
+        title: "v3.6.0",
+        body: "Compare gains --compact for bounded one-line JSON. Data reached by several paths is now counted under a fixed path, not the first one the scan reached.",
+      },
     ],
     faq: [
       {
@@ -3101,11 +3150,11 @@ export const projects: Project[] = [
   {
     slug: "cliprobe",
     name: "cliprobe",
-    updatedAt: "2026-11-22",
+    updatedAt: "2026-12-03",
     tagline:
       "Black-box tests for the terminal bugs that only show up in a pipe, on Ctrl-C or in front of an AI agent.",
     summary:
-      "cliprobe runs any command-line program the way scripts, CI runners and AI agents run it, and reports what breaks. It closes stdout before the first write, leaves stdin open with nothing in it, sends Ctrl-C and SIGTERM, and feeds it file names that can clear a screen, then answers each check with a verdict and the line that proves it. Eight checks, four report formats for people, CI and agents, and zero runtime dependencies.",
+      "cliprobe runs any command-line program the way scripts, CI runners and AI agents run it, and reports what breaks. It closes stdout before the first write, leaves stdin open with nothing in it, sends Ctrl-C and SIGTERM, and feeds it file names that can clear a screen, then answers each check with a verdict and the line that proves it. Nine checks, four report formats for people, CI and agents, and zero runtime dependencies.",
     year: 2026,
     group: "tools",
     kind: "npm CLI",
@@ -3149,9 +3198,9 @@ export const projects: Project[] = [
         note: "every fail reproduced by hand before it was counted",
       },
       {
-        value: "470",
-        label: "tests, 96.5% statements",
-        note: "vitest, run on 22 nov 2026; ci covers linux on node 22, 24 and 26, macos and alpine",
+        value: "546",
+        label: "tests, 96.8% statements",
+        note: "vitest, ci run of 2 dec 2026; ci covers linux on node 22, 24 and 26, macos and alpine",
       },
       {
         value: "3,908",
@@ -3167,12 +3216,12 @@ export const projects: Project[] = [
         body: "A closed pipe is a FIFO whose reader is gone before the program starts, so even a fast native binary fails its first write every time. Ctrl-C is SIGINT to the process group, SIGTERM goes to the program alone as kill and docker stop send it, stdin is an open pipe nobody writes to, and the terminal is a real pseudo-terminal at 80 by 24. Every run gets the same minimal environment and a temporary home.",
       },
       {
-        title: "Eight checks, each with evidence",
-        body: "closed-pipe, color, pipe-escapes, stdin, ctrl-c, sigterm, restore and control-chars. Each result is PASS, FAIL, WARN or SKIP with a sentence and the line that proves it: the EPIPE error and the first stack frame in the program's own code, the escape sequence that leaked, the process left running. A skip says which probe would have reached the check.",
+        title: "Nine checks, each with evidence",
+        body: "closed-pipe, write-error, color, pipe-escapes, stdin, ctrl-c, sigterm, restore and control-chars. Each result is PASS, FAIL, WARN or SKIP with a sentence and the line that proves it: the EPIPE error and the first stack frame in the program's own code, the escape sequence that leaked, the process left running. A skip says which probe would have reached the check.",
       },
       {
         title: "Calibrated before it may fail",
-        body: "A new check starts as warn-only and runs against real tools before it is allowed to fail: the top 100 npm commands, 78 commands doing real work and 38 watch modes and dev servers, all offline in a throwaway container. Every fail was reproduced by hand. sigterm and restore still only warn, because what they find is a nuisance rather than a broken job.",
+        body: "A new check starts as warn-only and runs against real tools before it is allowed to fail: the top 100 npm commands, 78 commands doing real work and 38 watch modes and dev servers, all offline in a throwaway container. Every fail was reproduced by hand. sigterm and restore still only warn, because what they find is a nuisance rather than a broken job, and write-error only warns because it is new.",
       },
       {
         title: "Cleans up after what it tests",
@@ -3180,7 +3229,7 @@ export const projects: Project[] = [
       },
       {
         title: "Made to sit in CI and agents",
-        body: "Exit 0 when nothing failed, 1 when a check did, 2 when the command could not run. Reports come as human text, JSON described by a schema that ships in the package, Markdown for a job summary and JUnit for CI test views, and text from the program is escaped so a report cannot drive a terminal. Within 1.x a minor release never turns a passing program red.",
+        body: "Exit 0 when nothing failed, 1 when a check did, 2 when the command could not run or the report could not be written. Reports come as human text, JSON described by a schema that ships in the package, Markdown for a job summary and JUnit for CI test views, and text from the program is escaped so a report cannot drive a terminal. Within 1.x a minor release never turns a passing program red.",
       },
       {
         title: "An agent skill in the repository",
@@ -3188,7 +3237,7 @@ export const projects: Project[] = [
       },
     ],
     highlights: [
-      "Eight checks: closed pipe, color, escape codes in a pipe, stdin hangs, Ctrl-C, SIGTERM, terminal restore and control characters in file names",
+      "Nine checks: closed pipe, failed writes on a full disk, color, escape codes in a pipe, stdin hangs, Ctrl-C, SIGTERM, terminal restore and control characters in file names",
       "Works on any program as a black box, whatever language it is written in",
       "Every verdict quotes its evidence; never a score",
       "Human, JSON, Markdown and JUnit reports, with exit codes for CI",
@@ -3210,7 +3259,7 @@ export const projects: Project[] = [
       {
         chose: "warn first, fail only after calibration",
         over: "letting every check fail from day one",
-        why: "One false failure in CI is enough for people to remove a tool. Each check proved itself on real tools before it could fail, so new detections arrive slowly, and two checks still only warn.",
+        why: "One false failure in CI is enough for people to remove a tool. Each check proved itself on real tools before it could fail, so new detections arrive slowly, and three checks still only warn.",
       },
       {
         chose: "evidence, never a score",
@@ -3324,6 +3373,21 @@ export const projects: Project[] = [
         date: "2026-11-22",
         title: "v1.4.2",
         body: "Stricter options: a --timeout that would overflow and an option given where a value belongs are rejected, and the report file is checked before any probe runs.",
+      },
+      {
+        date: "2026-11-25",
+        title: "v1.5.0",
+        body: "pipe-escapes warns on the other escape sequences in a pipe. The 1.4.3 and 1.4.4 patches before it made reports clearer: a skipped probe that exited with a failure code says so, and evidence stays unambiguous in narrow rows.",
+      },
+      {
+        date: "2026-11-25",
+        title: "v1.6.0",
+        body: "restore reads the terminal settings a program leaves behind and warns when it leaves the terminal in raw mode.",
+      },
+      {
+        date: "2026-12-02",
+        title: "v1.7.0",
+        body: "The ninth check, write-error: it warns when a program exits 0 or crashes as writes to stdout fail, on Linux, where /dev/full exists. cliprobe itself now reports a failed write to stdout and exits 2.",
       },
     ],
     faq: [
@@ -3814,11 +3878,11 @@ export const projects: Project[] = [
   {
     slug: "urljail",
     name: "urljail",
-    updatedAt: "2026-10-19",
+    updatedAt: "2026-12-03",
     tagline:
       "Opens a link you don't trust inside a throwaway microVM and reports what the page actually does.",
     summary:
-      "urljail restores a Firecracker microVM from a snapshot, opens the URL in sandboxed Chrome and records the visit from two sides: the browser through the DevTools Protocol, and the host through eBPF, its own DNS resolver and the firewall. The report covers redirects, DNS, TLS SNI, forms, screenshots and phishing indicators scored against six blind held-out sets, then the VM is destroyed. It is in active development on my Linux machine.",
+      "urljail restores a Firecracker microVM from a snapshot, opens the URL in sandboxed Chrome and records the visit from two sides: the browser through the DevTools Protocol, and the host through eBPF, its own DNS resolver and the firewall. The report covers redirects, DNS, TLS SNI, forms, screenshots and phishing indicators scored against eight blind held-out sets, then the VM is destroyed. It is in active development on my Linux machine.",
     year: 2026,
     group: "systems",
     kind: "Phishing URL sandbox",
@@ -3880,14 +3944,14 @@ export const projects: Project[] = [
         note: "certificate transparency candidates, the cloaking study",
       },
       {
-        value: "6,400",
+        value: "8,881",
         label: "stored runs replayed per rule",
         note: "every new indicator is checked against them for false alarms",
       },
       {
-        value: "62%",
+        value: "52%",
         label: "of phishing pages flagged, blind",
-        note: "23 of 37 in the sixth held-out set, 7 false alarms on 91 others",
+        note: "40 of 77 in the eighth held-out set, 3 false alarms on 32 others; 47% across all eight sets",
       },
       {
         value: "19",
@@ -3924,7 +3988,7 @@ export const projects: Project[] = [
       },
       {
         title: "Indicators scored against labels",
-        body: "Report indicators flag details forms on free hosting, brand lures, fake human checks and phishing kits recognised by page structure. Each rule is scored against 498 labelled pages and six blind held-out sets from live feeds, then replayed across every stored run to count false alarms before it stays. A rule that fired on nothing was removed.",
+        body: "Report indicators flag details forms on free hosting, brand lures, fake human checks and phishing kits recognised by page structure. Each rule is scored against labelled pages and eight blind held-out sets from live feeds, then replayed across every stored run to count false alarms before it stays. A rule that fired on nothing was removed.",
       },
       {
         title: "A dashboard on top",
@@ -3937,7 +4001,7 @@ export const projects: Project[] = [
       "WireGuard-only egress that fails closed, gated by an isolation self-test",
       "Every VMM jailed as its own user, with seccomp, cgroups and SELinux",
       "A cloaking study across six browser profiles on fresh phishing candidates",
-      "Indicators held to blind sets: 62% of phishing pages flagged in the latest, kits matched 5 of 5",
+      "Indicators held to eight blind sets: 52% of phishing pages flagged in the latest, kits matched 4 of 4",
       "In active development; the live gate and the control plane are done",
     ],
     decisions: [
@@ -4009,6 +4073,11 @@ export const projects: Project[] = [
         title: "Six held-out sets",
         body: "Gate, lure and kit rules scored blind on four more sets, 137 kit references, 6,400 stored runs replayed per rule.",
       },
+      {
+        date: "2026-10-20",
+        title: "Eight held-out sets and the detection results",
+        body: "Two more blind sets brought the total to 407 phishing pages, 47% flagged at medium and up with 8.9% false alarms on 304 others. The results are written up, with two new rules for fake software updates and crypto send pages replayed across 8,881 stored runs.",
+      },
     ],
     faq: [
       {
@@ -4037,7 +4106,7 @@ export const projects: Project[] = [
   {
     slug: "osreflog",
     name: "osreflog",
-    updatedAt: "2026-10-30",
+    updatedAt: "2026-12-03",
     tagline:
       "A reflog for a Linux system: what changed, who changed it, and which change broke it.",
     summary:
@@ -4152,7 +4221,7 @@ export const projects: Project[] = [
       },
       {
         title: "Cheap enough to leave on",
-        body: "The daemon uses 0.08% of one CPU at rest and a checkpoint adds under a second to a dnf transaction. Memory sits around 41 MB just started and grows with big diffs, capped by a 768 MB unit limit. The ledger is local, root-only SQLite with a hash chain, so tampering is evident. The first soak ended after 6.1 hours at a restart; a second that survives restarts and shutdowns started on 20 October and needs 48 hours of samples before its result is published.",
+        body: "The daemon uses 0.08% of one CPU at rest and a checkpoint adds under a second to a dnf transaction. Memory sits around 41 MB just started and grows with big diffs, capped by a 768 MB unit limit. The ledger is local, root-only SQLite with a hash chain, so tampering is evident. The first soak ended after 6.1 hours at a restart; a second that survives restarts and shutdowns started on 20 October and had 28.6 of its 48 hours sampled a month later; its result is published once it is complete.",
       },
     ],
     highlights: [
@@ -4255,7 +4324,7 @@ export const projects: Project[] = [
       },
       {
         q: "What is not validated yet?",
-        a: "A real week of history in the app, the 48-hour soak result, replay soundness in edge cases, and hardware other than one Intel laptop. The validation document lists each of these.",
+        a: "A week of everyday use in the app, the full 48-hour soak result, replay soundness in edge cases, and hardware other than one Intel laptop. The validation document lists each of these.",
       },
     ],
     related: ["drainscope", "urljail", "repo-scout"],
@@ -4263,7 +4332,7 @@ export const projects: Project[] = [
   {
     slug: "drainscope",
     name: "drainscope",
-    updatedAt: "2026-10-19",
+    updatedAt: "2026-12-03",
     tagline:
       "See where your Linux laptop's battery goes, by app, terminal command and service.",
     summary:
@@ -4293,24 +4362,24 @@ export const projects: Project[] = [
         href: "https://copr.fedorainfracloud.org/coprs/khaledsaeed18/drainscope/",
       },
       {
-        label: "v1.0.0 release",
-        href: `${gh("drainscope")}/releases/tag/v1.0.0`,
+        label: "v1.0.1 release",
+        href: `${gh("drainscope")}/releases/tag/v1.0.1`,
       },
       {
         label: "Architecture",
-        href: `${gh("drainscope")}/blob/v1.0.0/docs/architecture.md`,
+        href: `${gh("drainscope")}/blob/v1.0.1/docs/architecture.md`,
       },
       {
         label: "Measurements",
-        href: `${gh("drainscope")}/blob/v1.0.0/docs/performance.md`,
+        href: `${gh("drainscope")}/blob/v1.0.1/docs/performance.md`,
       },
       {
         label: "Install and setup",
-        href: `${gh("drainscope")}/blob/v1.0.0/docs/install.md`,
+        href: `${gh("drainscope")}/blob/v1.0.1/docs/install.md`,
       },
       {
         label: "Attribution model",
-        href: `${gh("drainscope")}/blob/v1.0.0/docs/attribution-model.md`,
+        href: `${gh("drainscope")}/blob/v1.0.1/docs/attribution-model.md`,
       },
     ],
     status: "Stable, packaged for Fedora",
@@ -4419,6 +4488,11 @@ export const projects: Project[] = [
         title: "v1.0.0",
         body: "The 0.1.7 code declared stable after the 48-hour soak, with the performance, architecture and installation documents. Next: the extension listing review, model v5 for wake cost, and AMD and Intel xe GPU parts.",
       },
+      {
+        date: "2026-11-20",
+        title: "v1.0.1",
+        body: "A security update: SQLite 3.54.1 in the history database, and tokio and rustix updated for two RustSec advisories. D-Bus moves to zbus 6 with the same interfaces, and nothing changes in what drainscope measures or shows. The extension listing on extensions.gnome.org was approved two days earlier.",
+      },
     ],
     faq: [
       {
@@ -4480,7 +4554,7 @@ export const projects: Project[] = [
       },
       {
         title: "Packaged, documented and upgradeable",
-        body: "The first stable release ships signed COPR packages for Fedora 44, 45 and rawhide, with installation checked on Fedora 44 and 45. Updates arrive through dnf and restart the daemon. Release downloads also include Fedora 44 RPMs and the extension zip. Architecture, installation, troubleshooting and contribution guides accompany the release; the extensions.gnome.org listing is still awaiting review.",
+        body: "The first stable release ships signed COPR packages for Fedora 44, 45 and rawhide, with installation checked on Fedora 44 and 45. Updates arrive through dnf and restart the daemon. Release downloads also include Fedora 44 RPMs and the extension zip. Architecture, installation, troubleshooting and contribution guides accompany the release; the extension is also listed on extensions.gnome.org, and still needs the daemon from the packages.",
       },
       {
         title: "Make the limits visible",
