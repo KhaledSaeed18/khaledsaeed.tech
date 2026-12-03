@@ -37,9 +37,11 @@ export function Postcard() {
       {/* message side */}
       <div className="flex flex-col justify-between gap-10 p-6 sm:p-10">
         <div>
-          <p className="font-heading text-4xl font-medium tracking-tight text-balance sm:text-5xl">
+          <p className="font-heading text-4xl font-medium tracking-tight sm:text-5xl">
             Say hello.
-            <span className="text-muted-foreground"> I read everything.</span>
+            <span className="block text-muted-foreground">
+              I read everything.
+            </span>
           </p>
           <p className="mt-5 max-w-md text-base leading-relaxed text-muted-foreground">
             Email is the fastest way to reach me. For anything that needs a

@@ -50,7 +50,7 @@ export default async function AboutPage() {
     },
     {
       term: "working as",
-      value: `${currentRole.title} at ${currentCompany.name}, since ${formatMonth(careerStart)} in the field`,
+      value: `${currentRole.title} at ${currentCompany.name}, in the field since ${formatMonth(careerStart)}`,
       href: "/experience",
     },
     { term: "based in", value: siteConfig.location },

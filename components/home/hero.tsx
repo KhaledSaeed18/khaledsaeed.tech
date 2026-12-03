@@ -1,3 +1,5 @@
+import Link from "next/link"
+
 import { DitherCharacter } from "@/components/dither-character"
 import { CalendarGlyph } from "@/components/print/glyphs"
 import { SpecLabel } from "@/components/print/sheet"
@@ -51,6 +53,12 @@ export function Hero() {
               <CalendarGlyph className="size-4" />
               book a call
             </a>
+            <Link
+              href="/work"
+              className="inline-flex items-center border border-border px-4 py-2.5 font-mono text-xs tracking-wide text-muted-foreground transition-colors hover:border-brand/40 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+            >
+              see the work
+            </Link>
             <SocialLinks />
           </div>
         </div>
