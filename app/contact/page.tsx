@@ -4,17 +4,17 @@ import type * as React from "react"
 
 import { LocalTime } from "@/components/contact/local-time"
 import { Postcard } from "@/components/home/contact-sheet"
-import { BreadcrumbJsonLd } from "@/components/json-ld"
+import { abs, BreadcrumbJsonLd, JsonLd, personRef } from "@/components/json-ld"
 import { PageIntro } from "@/components/print/page-intro"
 import { Rule, SpecLabel } from "@/components/print/sheet"
 import { LinkIcon } from "@/components/social-links"
-import { socialLinks } from "@/lib/site"
+import { siteConfig, socialLinks } from "@/lib/site"
 import { pageMeta } from "@/lib/metadata"
 
 export const metadata: Metadata = pageMeta({
   title: "Contact",
   description:
-    "How to reach Khaled Saeed: email, a booked call, or any of the profiles listed here.",
+    "How to reach Khaled Saeed (KhaledSaeed18): email at contact@khaledsaeed.tech, a booked call, or GitHub, LinkedIn, X, DEV and Discord.",
   path: "/contact",
 })
 
@@ -105,6 +105,29 @@ export default function ContactPage() {
         </section>
       </div>
 
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "ContactPage",
+          "@id": abs("/contact"),
+          name: "Contact Khaled Saeed",
+          url: abs("/contact"),
+          inLanguage: "en",
+          about: personRef,
+          mainEntity: {
+            "@type": "Person",
+            ...personRef,
+            name: siteConfig.name,
+            contactPoint: {
+              "@type": "ContactPoint",
+              contactType: "general enquiries",
+              email: "contact@khaledsaeed.tech",
+              url: siteConfig.bookingUrl,
+              availableLanguage: "English",
+            },
+          },
+        }}
+      />
       <BreadcrumbJsonLd
         items={[
           { name: "Home", path: "/" },

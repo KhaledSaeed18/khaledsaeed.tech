@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import type * as React from "react"
 
-import { BreadcrumbJsonLd } from "@/components/json-ld"
+import { abs, BreadcrumbJsonLd, JsonLd, personRef } from "@/components/json-ld"
 import { PageIntro } from "@/components/print/page-intro"
 import { getArticle, getArticles } from "@/lib/data/devto"
 import { formatDate } from "@/lib/format"
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   ...pageMeta({
     title: "Writing",
     description:
-      "Articles by Khaled Saeed on authentication, rendering in Next.js, backend architecture and developer tooling.",
+      "Articles by Khaled Saeed (KhaledSaeed18) on authentication, rendering in Next.js, backend architecture and developer tooling, first published on DEV.",
     path: "/writing",
   }),
   alternates: {
@@ -164,6 +164,30 @@ export default async function WritingPage() {
         )}
       </div>
 
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Blog",
+          "@id": abs("/writing#blog"),
+          name: "Writing by Khaled Saeed",
+          description:
+            "Articles by Khaled Saeed on authentication, rendering in Next.js, backend architecture and developer tooling.",
+          url: abs("/writing"),
+          inLanguage: "en",
+          author: personRef,
+          publisher: personRef,
+          blogPost: articles.map((a) => ({
+            "@type": "BlogPosting",
+            headline: a.title,
+            description: decks.get(a.id) ?? a.description,
+            url: abs(`/writing/${a.slug}`),
+            datePublished: a.publishedAt,
+            dateModified: a.editedAt ?? a.publishedAt,
+            keywords: a.tags.join(", "),
+            author: personRef,
+          })),
+        }}
+      />
       <BreadcrumbJsonLd
         items={[
           { name: "Home", path: "/" },

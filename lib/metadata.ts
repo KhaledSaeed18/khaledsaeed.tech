@@ -2,6 +2,9 @@ import type { Metadata } from "next"
 
 import { siteConfig, siteIdentity } from "@/lib/site"
 
+/** Roughly where a search result truncates a title. */
+const TITLE_MAX = 60
+
 /**
  * Complete per-page metadata: title, description, canonical, and Open Graph
  * and X cards that describe this page rather than inheriting the home page's.
@@ -30,8 +33,11 @@ export function pageMeta({
   tags?: string[]
 }): Metadata {
   const full = `${title} | ${siteIdentity}`
+  // Search results cut a title near 60 characters. When the full identity
+  // would push a page's own words out, the name alone closes the title.
+  const fits = full.length <= TITLE_MAX
   return {
-    title,
+    title: fits ? title : { absolute: `${title} | ${siteConfig.name}` },
     description,
     keywords,
     alternates: { canonical: canonical ?? path },

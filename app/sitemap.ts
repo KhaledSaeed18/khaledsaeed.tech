@@ -4,10 +4,14 @@ import { certificationsUpdatedAt } from "@/lib/content/certifications"
 import { educationUpdatedAt } from "@/lib/content/education"
 import { experienceUpdatedAt } from "@/lib/content/experience"
 import { featuredProjects, projects } from "@/lib/content/projects"
+import { getArticles } from "@/lib/data/devto"
 import { siteConfig } from "@/lib/site"
 
 // Articles canonicalize to their originals on DEV, so they are left out here.
-export default function sitemap(): MetadataRoute.Sitemap {
+export const revalidate = 86400
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const articles = await getArticles()
   // Dates describe content changes, never the time an unrelated build ran.
   // Omit lastModified when a page has no recorded content-update date.
   const latestUpdate = (entries: typeof projects, pageUpdatedAt?: string) =>
@@ -73,6 +77,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: url("/writing"),
+      // the newest article; they are sorted newest first
+      lastModified: articles[0]?.publishedAt.slice(0, 10),
       changeFrequency: "weekly",
       priority: 0.7,
     },
@@ -87,6 +93,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: p.updatedAt,
     changeFrequency: "monthly",
     priority: p.featured ? 0.8 : 0.6,
+    ...(p.screens?.length
+      ? { images: p.screens.map((s) => url(`/work/${p.slug}/${s.src}.png`)) }
+      : {}),
   }))
   return [...pages, ...work]
 }

@@ -68,6 +68,20 @@ const versionOf = (p: Project, live?: { tag: string } | null) =>
     .filter((t) => /^v?\d+\.\d+/.test(t))
     .at(-1)
 
+/** The languages in a project's stack, for structured data. */
+const LANGUAGES = [
+  "TypeScript",
+  "JavaScript",
+  "Python",
+  "Swift",
+  "Go",
+  "Rust",
+  "C",
+  "MATLAB",
+  "RISC-V assembly",
+]
+const languagesOf = (p: Project) => p.stack.filter((s) => LANGUAGES.includes(s))
+
 /** Where it runs, for structured data, from the group unless the study says. */
 const platformOf = (p: Project) =>
   p.platform ??
@@ -401,19 +415,15 @@ export default async function ProjectPage({
           abstract: p.plain,
           url: abs(`/work/${p.slug}`),
           codeRepository: `https://github.com/KhaledSaeed18/${p.repo}`,
-          programmingLanguage: p.stack.filter((s) =>
-            [
-              "TypeScript",
-              "JavaScript",
-              "Python",
-              "Swift",
-              "Go",
-              "Rust",
-              "C",
-              "MATLAB",
-              "RISC-V assembly",
-            ].includes(s)
-          ),
+          ...(languagesOf(p).length
+            ? { programmingLanguage: languagesOf(p) }
+            : {}),
+          image: [
+            abs(`/work/${p.slug}/opengraph-image`),
+            ...(p.screens ?? []).map((sc) =>
+              abs(`/work/${p.slug}/${sc.src}.png`)
+            ),
+          ],
           runtimePlatform: platformOf(p),
           keywords: [p.kind, ...p.stack].join(", "),
           genre: groups[p.group].title,
@@ -442,6 +452,16 @@ export default async function ProjectPage({
                   applicationCategory: p.kind,
                   operatingSystem: platformOf(p),
                   softwareVersion: version,
+                  ...(p.screens?.length
+                    ? {
+                        screenshot: p.screens.map((sc) => ({
+                          "@type": "ImageObject",
+                          url: abs(`/work/${p.slug}/${sc.src}.png`),
+                          name: sc.title,
+                          caption: sc.caption,
+                        })),
+                      }
+                    : {}),
                   installUrl: p.links[0]?.href,
                   offers: {
                     "@type": "Offer",

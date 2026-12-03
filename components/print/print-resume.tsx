@@ -55,7 +55,7 @@ function Crops() {
  */
 export function PrintResume() {
   return (
-    <div className="print-resume hidden">
+    <div className="print-resume hidden" data-nosnippet>
       <div className="relative h-[297mm] w-[210mm] overflow-hidden bg-white px-[16mm] pt-[15mm] pb-[13mm] text-[#1a1715]">
         <Crops />
 
@@ -67,9 +67,9 @@ export function PrintResume() {
               {siteConfig.role.toLowerCase()} /{" "}
               {siteConfig.location.toLowerCase()}
             </p>
-            <h1 className="mt-[1.5mm] font-heading text-[30pt] leading-none font-medium tracking-tight">
+            <p className="mt-[1.5mm] font-heading text-[30pt] leading-none font-medium tracking-tight">
               {siteConfig.name}
-            </h1>
+            </p>
           </div>
           <ul className="text-right font-mono text-[7.5pt] leading-[1.55] text-[#3d3732]">
             <li>{link("email").handle}</li>

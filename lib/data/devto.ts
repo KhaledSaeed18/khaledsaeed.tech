@@ -34,6 +34,12 @@ export type Article = {
 const SUMMARY: Record<string, string> = {
   "csr-vs-ssr-in-nextjs":
     "How client-side and server-side rendering work in Next.js, what each one costs in load time, SEO and server work, and how to choose between them.",
+  "microservices-solve-a-problem-you-dont-have":
+    "What microservices actually solve, what they cost a small team, and why a well-structured monolith is the better start for most products.",
+  "access-and-refresh-tokens-in-token-based-authentication":
+    "Why token-based authentication uses both access and refresh tokens, how the two work together, and how to store, rotate and revoke them safely.",
+  "automatically-set-access-tokens-in-postman-after-login-no-more-copy-paste":
+    "A short Postman script that saves the access token from your login response to an environment variable, so every other request uses it automatically.",
 }
 
 type DevListItem = {

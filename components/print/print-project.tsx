@@ -81,7 +81,7 @@ export function PrintProject({ project: p }: { project: Project }) {
   const slug = `proof printed from khaledsaeed.tech/work/${p.slug}${edition ? `, edition ${edition}` : ""}, ${date}`
 
   const sheet = (
-    <div className="print-sheet hidden" aria-hidden="true">
+    <div className="print-sheet hidden" aria-hidden="true" data-nosnippet>
       <style>{`@page sheet { @bottom-left { content: ${JSON.stringify(slug)}; } }`}</style>
       <div className="bg-white text-[#1a1715]">
         {/* masthead */}
@@ -93,9 +93,9 @@ export function PrintProject({ project: p }: { project: Project }) {
               {p.status ? ` / ${p.status.toLowerCase()}` : ""}
               {version ? ` / ${version}` : ""}
             </p>
-            <h1 className="mt-[1.5mm] font-heading text-[30pt] leading-none font-medium tracking-tight">
+            <p className="mt-[1.5mm] font-heading text-[30pt] leading-none font-medium tracking-tight">
               {p.name}
-            </h1>
+            </p>
             <p className="mt-[2.5mm] max-w-[120mm] text-[10.5pt] leading-[1.35]">
               {p.tagline}
             </p>
