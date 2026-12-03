@@ -24,6 +24,10 @@ export const about = {
  * (down the left side, back up the right). Each layer is a contiguous run of
  * pins, so it can wrap round a corner; spare pins up to a multiple of four
  * are drawn as nc. Items are ordered by importance within a layer.
+ *
+ * A pin is something used in shipped work, here or on the job, and worth
+ * being asked about. One of several interchangeable tools does not get a
+ * pin each, and neither does a tool every project has (a formatter, Git).
  */
 export const stack: { layer: string; items: string[] }[] = [
   {
@@ -35,10 +39,7 @@ export const stack: { layer: string; items: string[] }[] = [
       "Tailwind CSS",
       "shadcn/ui",
       "Vite",
-      "Redux",
       "Zustand",
-      "Jotai",
-      "React Hook Form",
       "Motion",
     ],
   },
@@ -51,17 +52,12 @@ export const stack: { layer: string; items: string[] }[] = [
       "Hono",
       "FastAPI",
       "Bun",
-      "Django",
       "GraphQL",
-      "Apollo",
       "WebSockets",
       "BullMQ",
       "Zod",
-      "Pydantic",
       "OpenAPI",
       "JWT",
-      "Clerk",
-      "Resend",
     ],
   },
   {
@@ -72,9 +68,7 @@ export const stack: { layer: string; items: string[] }[] = [
       "Rust",
       "React Native",
       "Electron",
-      "Expo",
       "Flutter",
-      "Riverpod",
       "GNOME",
     ],
   },
@@ -85,12 +79,7 @@ export const stack: { layer: string; items: string[] }[] = [
       "Prisma",
       "MongoDB",
       "SQLite",
-      "MySQL",
       "Redis",
-      "Mongoose",
-      "TypeORM",
-      "SQLAlchemy",
-      "Neon",
       "Supabase",
       "Payload CMS",
     ],
@@ -104,10 +93,7 @@ export const stack: { layer: string; items: string[] }[] = [
       "Docker",
       "GitHub Actions",
       "JavaScript",
-      "Dart",
       "C",
-      "Git",
-      "pnpm",
       "Turborepo",
     ],
   },
@@ -120,15 +106,8 @@ export const stack: { layer: string; items: string[] }[] = [
       "Hugging Face",
       "Claude",
       "OpenAI",
-      "Gemini",
-      "Mistral",
-      "Qwen",
       "Ollama",
       "LangChain",
-      "n8n",
-      "GitHub Copilot",
-      "Codex",
-      "Cursor",
     ],
   },
   {
@@ -138,15 +117,11 @@ export const stack: { layer: string; items: string[] }[] = [
       "Vercel",
       "Cloudflare",
       "AWS",
-      "Google Cloud",
       "Coolify",
-      "Traefik",
       "Nginx",
       "Render",
       "Sentry",
       "PostHog",
-      "Grafana",
-      "Datadog",
     ],
   },
   {
@@ -155,11 +130,8 @@ export const stack: { layer: string; items: string[] }[] = [
       "Vitest",
       "Playwright",
       "Jest",
-      "MSW",
       "ESLint",
-      "Prettier",
       "Biome",
-      "Husky",
     ],
   },
 ]
