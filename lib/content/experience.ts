@@ -110,7 +110,7 @@ export const experience: Company[] = [
         body: [
           "Came in with a working background from the degree and self-taught projects, so instead of a learning rotation I was on real project work within the first month.",
           "Shipped features on production systems in TypeScript, React, React Native and Express, against MongoDB and PostgreSQL.",
-          "Worked to real deadlines inside a team for the first time: planning, stand-ups and reviews with people above and below me.",
+          "Worked to real deadlines inside a team for the first time: planning, stand-ups and reviews with engineers at every level.",
         ],
       },
       {
@@ -209,8 +209,8 @@ export type Chapter = {
 }
 
 /** Every chapter, oldest first, with its month range. The open one runs to this month. */
-export const chaptersOfRun = (): Chapter[] =>
-  [...experience].reverse().flatMap((company) =>
+export const chaptersOfRun = (): Chapter[] => {
+  const chapters = [...experience].reverse().flatMap((company) =>
     company.roles.map((role) => ({
       company,
       role,
@@ -218,6 +218,28 @@ export const chaptersOfRun = (): Chapter[] =>
       to: role.end ? monthOf(role.end) : thisMonth(),
     }))
   )
+  // a month shared by two chapters (left one desk, sat at the next) is
+  // counted once, for the chapter that was already running
+  for (let i = 1; i < chapters.length; i++)
+    chapters[i].from = Math.min(
+      chapters[i].to,
+      Math.max(chapters[i].from, chapters[i - 1].to + 1)
+    )
+  return chapters
+}
+
+/**
+ * Months a role ran, as the strips draw it: no month is counted twice, so
+ * the chapters add up to the whole run.
+ */
+export function roleMonths(role: Role) {
+  const c = chaptersOfRun().find((c) => c.role === role)
+  return c ? c.to - c.from + 1 : monthsBetween(role.start, role.end)
+}
+
+/** Months at a company: the sum of its chapters. */
+export const companyMonths = (company: Company) =>
+  company.roles.reduce((n, r) => n + roleMonths(r), 0)
 
 /** How many chapters there are, across every company. */
 export const chapterCount = experience.reduce((n, c) => n + c.roles.length, 0)
@@ -236,8 +258,7 @@ export function monthsOfRun() {
       m,
       year: Math.floor(m / 12),
       month: m % 12,
-      // a month shared by two chapters belongs to the later one
-      chapter: chapters.findLastIndex((c) => c.from <= m && m <= c.to),
+      chapter: chapters.findIndex((c) => c.from <= m && m <= c.to),
     }
   })
 }

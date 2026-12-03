@@ -6,8 +6,8 @@ import {
   formatTenure,
   inkOf,
   monthOf,
-  monthsBetween,
   monthsOfRun,
+  roleMonths,
 } from "@/lib/content/experience"
 import { formatMonth } from "@/lib/format"
 
@@ -86,7 +86,7 @@ export function RunStrip() {
                 <span className="text-brand">now</span>
               )}
               <span className="ml-3 hidden sm:inline">
-                {formatTenure(monthsBetween(c.role.start, c.role.end))}
+                {formatTenure(roleMonths(c.role))}
               </span>
             </span>
           </li>

@@ -1,5 +1,4 @@
 import type { Metadata } from "next"
-import Link from "next/link"
 
 import { RunStrip } from "@/components/experience/run-strip"
 import { ContactSheet } from "@/components/home/contact-sheet"
@@ -17,18 +16,20 @@ import { CropMarks, Rule, Sheet, SpecLabel } from "@/components/print/sheet"
 import { SheetLink } from "@/components/print/sheet-link"
 import {
   careerStart,
+  companyMonths,
   currentCompany,
   currentRole,
   employers,
   experience,
   formatTenure,
   monthsBetween,
+  roleMonths,
   spanOf,
   type Company,
 } from "@/lib/content/experience"
 import { formatMonth } from "@/lib/format"
 import { pageMeta } from "@/lib/metadata"
-import { siteConfig, siteIdentity } from "@/lib/site"
+import { siteIdentity } from "@/lib/site"
 
 // The tenure and the open chapter count up to the day, so re-render daily.
 export const revalidate = 86400
@@ -46,7 +47,7 @@ export default function ExperiencePage() {
       <PageIntro
         crumbs={[{ href: "/", label: "home" }, { label: "experience" }]}
         title="Experience"
-        lede={`${total} of client work without a gap, in two companies. An internship at a Beirut software startup that turned into a full-stack developer role, then a software engineer at a company that builds across web, mobile, desktop and AI. The projects belong to the clients, so they are described here by what they do, not by name.`}
+        lede={`${total} of client work without a gap, in two companies. An internship at a Beirut software startup that turned into a full-stack developer role, then a software engineer role at a company that builds across web, mobile, desktop and AI. The projects belong to the clients, so they are described here by what they do, not by name.`}
         meta={
           <span className="hidden sm:inline">
             since {formatMonth(careerStart).toLowerCase()}
@@ -77,50 +78,22 @@ export default function ExperiencePage() {
           <Employer key={c.slug} company={c} index={i + 1} />
         ))}
 
-        <section aria-labelledby="open-work" className="frame">
-          <SpecLabel index={experience.length + 1}>and the open work</SpecLabel>
-          <Rule className="mt-3" />
-          <div className="mt-10">
-            <div>
-              <h2
-                id="open-work"
-                className="font-heading text-3xl font-medium tracking-tight text-balance sm:text-4xl"
-              >
-                What is on the work page is the part I can show.
-              </h2>
-              <p className="mt-5 text-base leading-relaxed text-muted-foreground">
-                Everything on{" "}
-                <Link
-                  href="/work"
-                  className="hit-area text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-brand"
-                >
-                  the work page
-                </Link>{" "}
-                is my own: open source, published as {siteConfig.username}, each
-                with a case study. The client systems above are the other half
-                of the record, built in teams and shipped under someone
-                else&apos;s name. Ask about them and I will talk through what I
-                can.
-              </p>
-            </div>
-          </div>
-          <nav
-            aria-label="Related pages"
-            className="mt-12 grid gap-4 sm:grid-cols-2"
-          >
-            <SheetLink href="/work" eyebrow="open source" title="Work" />
-            <SheetLink
-              href="/about"
-              eyebrow="the person"
-              title="About"
-              alignEnd
-            />
-          </nav>
-        </section>
+        <nav
+          aria-label="Related pages"
+          className="frame grid gap-4 sm:grid-cols-2"
+        >
+          <SheetLink href="/about" eyebrow="the person" title="About" />
+          <SheetLink
+            href="/about/education"
+            eyebrow="the degrees"
+            title="Education"
+            alignEnd
+          />
+        </nav>
       </div>
 
       <div className="mt-32">
-        <ContactSheet index={experience.length + 2} />
+        <ContactSheet index={experience.length + 1} />
       </div>
 
       <JsonLd
@@ -224,7 +197,7 @@ function Employer({ company: c, index }: { company: Company; index: number }) {
           ["kind", c.kind],
           ["where", c.location],
           ["mode", c.mode],
-          ["tenure", formatTenure(monthsBetween(start, end))],
+          ["tenure", formatTenure(companyMonths(c))],
           ...(c.roles.length > 1
             ? ([["chapters", String(c.roles.length)]] as Fact[])
             : []),
@@ -265,7 +238,7 @@ function Employer({ company: c, index }: { company: Company; index: number }) {
                 {r.lede}
               </p>
               <p className="mt-4 font-mono text-xs text-muted-foreground">
-                {formatTenure(monthsBetween(r.start, r.end))}
+                {formatTenure(roleMonths(r))}
               </p>
             </div>
             <ul className="space-y-3.5 lg:col-span-8">

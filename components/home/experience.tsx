@@ -46,8 +46,8 @@ export function Experience({ index }: { index: number }) {
       id="experience"
       index={index}
       label="experience"
-      title={`${formatTenure(total)} on the clock.`}
-      lede={`Client work since ${formatMonth(careerStart)}, without a gap: an internship that turned into a developer's desk, then an engineer's. Every month of it is on the tape. The companies, the chapters and what was built are on their own page.`}
+      title="Intern to engineer, without a gap."
+      lede={`${formatTenure(total)} of client work since ${formatMonth(careerStart)}: an internship that turned into a developer's desk, then an engineer's. Every month of it is on the tape. The companies, the chapters and what was built are on their own page.`}
       meta={
         <Link
           href="/experience"
@@ -80,9 +80,9 @@ export function Experience({ index }: { index: number }) {
           title="Experience"
         />
         <SheetLink
-          href="/work"
-          eyebrow="the open-source half"
-          title="Work"
+          href="/about/education"
+          eyebrow="before the first job"
+          title="Education"
           alignEnd
         />
       </nav>
