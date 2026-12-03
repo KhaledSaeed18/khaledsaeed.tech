@@ -19,9 +19,6 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-        with:
-          # scripts/revisions.mjs reads the history of the case study copy
-          fetch-depth: 0
 
       - uses: pnpm/action-setup@v4
         with:

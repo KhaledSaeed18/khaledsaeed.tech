@@ -4,9 +4,8 @@ import { usePathname } from "next/navigation"
 import * as React from "react"
 import { createPortal } from "react-dom"
 
-import { loupeTap } from "@/lib/loupe-tap"
+import { frameTap } from "@/lib/frame-tap"
 import { cn } from "@/lib/utils"
-import { logVisit } from "@/lib/visit"
 
 type PlateId = "paper" | "rules" | "teal" | "terracotta" | "ink"
 
@@ -311,9 +310,12 @@ function measure(): Box {
  * to turn the stack, scroll to move the sheet, and space or x to put it
  * back in register.
  */
-export function Plates() {
+export function Plates({ pulled = false }: { pulled?: boolean }) {
   const pathname = usePathname()
-  const [box, setBox] = React.useState<Box | null>(null)
+  // `pulled`: the loader mounts this on the keypress that asked for it
+  const [box, setBox] = React.useState<Box | null>(() =>
+    pulled ? measure() : null
+  )
   const open = box !== null
   const [apart, setApart] = React.useState(false)
   const [off, setOff] = React.useState<PlateId[]>([])
@@ -403,7 +405,6 @@ export function Plates() {
     if (!open) return
     const { w } = box
     const y = window.scrollY
-    logVisit("plates")
 
     const rgba = colorReader()
     const palette = readPalette(rgba)
@@ -464,7 +465,7 @@ export function Plates() {
       return p
     }
     let last = 0
-    const offTap = loupeTap.listen((source) => {
+    const offTap = frameTap.listen((source) => {
       const i = liveCanvases.indexOf(source)
       const now = performance.now()
       if (i < 0 || now - last < 60) return

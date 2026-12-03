@@ -7,15 +7,8 @@ import { createPortal } from "react-dom"
 import { requestQuoteCard } from "@/components/keys/quote-card"
 import { fragment, quoteFits } from "@/lib/quote-text"
 import { cn } from "@/lib/utils"
-import { logVisit } from "@/lib/visit"
 
 const REPO = "https://github.com/KhaledSaeed18/khaledsaeed.tech"
-
-/** A proofreader's stamps, in the order they come off the rack. */
-const STAMPS = ["ok to print", "stet", "approved", "seen", "pass"]
-
-/** Most stamps one sheet can take before the oldest is cleaned off. */
-const MAX_STAMPS = 12
 
 type Item = {
   id: string
@@ -30,21 +23,12 @@ type Spot = {
   /** client coordinates, where the slip is pinned */
   x: number
   y: number
-  /** document coordinates, where a stamp lands */
+  /** document coordinates, shown on the slip */
   px: number
   py: number
   selection: string
   link: { href: string; text: string } | null
   section: { id: string; label: string } | null
-}
-
-type Stamp = {
-  id: number
-  x: number
-  y: number
-  rot: number
-  word: string
-  no: number
 }
 
 /** The file a route is built from, for "view source". */
@@ -81,7 +65,7 @@ function wantsNative(e: MouseEvent) {
 
 const say = (text: string) =>
   window.dispatchEvent(new CustomEvent("ks:notice", { detail: text }))
-const command = (name: "palette" | "proof" | "loupe" | "plates" | "receipt") =>
+const command = (name: "palette" | "proof" | "plates") =>
   window.dispatchEvent(new CustomEvent("ks:command", { detail: name }))
 
 const copy = (text: string, done: string) =>
@@ -94,9 +78,8 @@ const copy = (text: string, done: string) =>
  * The mark-up slip. Right-click anywhere on a sheet and a proofreader's slip
  * is pinned where you clicked: a registration mark on the spot, a leader
  * line out to the slip, and the things you can do with what is under the
- * pointer (a passage, a link, a section), then with the sheet itself. One
- * of them stamps the proof. Shift + right-click, fields and images keep the
- * browser's own menu.
+ * pointer (a passage, a link, a section), then with the sheet itself.
+ * Shift + right-click, fields and images keep the browser's own menu.
  */
 export function MarkUp() {
   const pathname = usePathname()
@@ -107,8 +90,6 @@ export function MarkUp() {
     cx: number
     cy: number
   } | null>(null)
-  const [stamps, setStamps] = React.useState<Stamp[]>([])
-  const [count, setCount] = React.useState(0)
   const slip = React.useRef<HTMLDivElement>(null)
   const returnTo = React.useRef<HTMLElement | null>(null)
 
@@ -119,13 +100,12 @@ export function MarkUp() {
     returnTo.current = null
   }, [])
 
-  // a new sheet: put the slip away and wash the stamps off
+  // a new sheet: put the slip away
   const [sheet, setSheet] = React.useState(pathname)
   if (sheet !== pathname) {
     setSheet(pathname)
     setSpot(null)
     setPlace(null)
-    setStamps([])
   }
 
   // the one listener that calls the slip up
@@ -216,26 +196,6 @@ export function MarkUp() {
     })
   }, [spot])
 
-  const stamp = React.useCallback(() => {
-    if (!spot) return
-    const no = count + 1
-    setCount(no)
-    logVisit("stamps")
-    setStamps((s) =>
-      [
-        ...s,
-        {
-          id: Date.now(),
-          x: spot.px,
-          y: spot.py,
-          rot: Math.round((Math.random() * 2 - 1) * 9),
-          word: STAMPS[count % STAMPS.length],
-          no,
-        },
-      ].slice(-MAX_STAMPS)
-    )
-  }, [spot, count])
-
   const groups: Group[] = React.useMemo(() => {
     if (!spot) return []
     const url = `${window.location.origin}${pathname}`
@@ -297,22 +257,6 @@ export function MarkUp() {
 
     const sheet: Item[] = [
       {
-        id: "stamp",
-        label: "Stamp the proof",
-        hint: `“${STAMPS[count % STAMPS.length]}”`,
-        run: stamp,
-      },
-      ...(stamps.length
-        ? [
-            {
-              id: "wash",
-              label: "Wash the stamps off",
-              hint: String(stamps.length),
-              run: () => setStamps([]),
-            },
-          ]
-        : []),
-      {
         id: "page",
         label: "Copy the link to this sheet",
         hint: pathname,
@@ -325,22 +269,10 @@ export function MarkUp() {
         run: () => command("proof"),
       },
       {
-        id: "loupe",
-        label: "Printer's loupe",
-        hint: "hold ⌥ / l",
-        run: () => command("loupe"),
-      },
-      {
         id: "plates",
         label: "Separate the plates",
         hint: "x",
         run: () => command("plates"),
-      },
-      {
-        id: "receipt",
-        label: "Print my visit receipt",
-        hint: "ks-58",
-        run: () => command("receipt"),
       },
       {
         id: "print",
@@ -371,7 +303,7 @@ export function MarkUp() {
       ...(here.length ? [{ title: "here", items: here }] : []),
       { title: "this sheet", items: sheet },
     ]
-  }, [spot, pathname, count, stamps.length, stamp])
+  }, [spot, pathname])
 
   const choose = (it: Item) => {
     close()
@@ -402,19 +334,6 @@ export function MarkUp() {
 
   return (
     <>
-      {stamps.length > 0 &&
-        createPortal(
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 z-[54] h-0 overflow-x-clip print:hidden"
-          >
-            {stamps.map((s) => (
-              <ProofStamp key={s.id} stamp={s} />
-            ))}
-          </div>,
-          document.body
-        )}
-
       {spot &&
         createPortal(
           <>
@@ -520,39 +439,5 @@ export function MarkUp() {
           document.body
         )}
     </>
-  )
-}
-
-/** A rubber stamp pressed into the sheet, ink broken up by the dither. */
-function ProofStamp({ stamp }: { stamp: Stamp }) {
-  const date = new Date(stamp.id)
-    .toLocaleDateString("en-GB", {
-      day: "2-digit",
-      month: "short",
-      year: "2-digit",
-    })
-    .toLowerCase()
-  return (
-    <div
-      className="proof-stamp absolute"
-      style={
-        {
-          left: stamp.x,
-          top: stamp.y,
-          "--rot": `${stamp.rot}deg`,
-        } as React.CSSProperties
-      }
-    >
-      <div className="border-2 border-brand px-3 py-1.5 text-center font-mono text-brand outline-1 outline-offset-2 outline-brand outline-solid">
-        <p className="text-base font-semibold tracking-[0.25em] whitespace-nowrap uppercase">
-          {stamp.word}
-        </p>
-        <p className="mt-0.5 flex justify-between gap-4 border-t border-brand pt-0.5 text-[10px] tracking-wider whitespace-nowrap tabular-nums">
-          <span>k.s.</span>
-          <span>{date}</span>
-          <span>no. {String(stamp.no).padStart(2, "0")}</span>
-        </p>
-      </div>
-    </div>
   )
 }

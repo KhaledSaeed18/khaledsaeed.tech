@@ -6,14 +6,11 @@ import { ViewTransition } from "react"
 import "./globals.css"
 import { ConsoleProof } from "@/components/console-proof"
 import { KeyboardLayer } from "@/components/keys/keyboard-layer"
-import { Loupe } from "@/components/keys/loupe"
 import { MarkUp } from "@/components/keys/mark-up"
-import { Plates } from "@/components/keys/plates"
+import { PlatesLoader } from "@/components/keys/plates-loader"
 import { QuoteCard } from "@/components/keys/quote-card"
 import { PrintResume } from "@/components/print/print-resume"
 import { OfflinePress } from "@/components/press/offline-press"
-import { Receipt } from "@/components/receipt/receipt"
-import { VisitLog } from "@/components/receipt/visit-log"
 import { PersonJsonLd } from "@/components/person-json-ld"
 import { RevealObserver } from "@/components/print/reveal-observer"
 import { SiteFooter } from "@/components/site-footer"
@@ -154,10 +151,7 @@ export default async function RootLayout({
         />
         <MarkUp />
         <QuoteCard />
-        <Loupe />
-        <Plates />
-        <VisitLog />
-        <Receipt edition={process.env.BUILD_COMMIT ?? ""} />
+        <PlatesLoader />
         <PrintResume />
         <OfflinePress
           edition={process.env.BUILD_COMMIT ?? ""}

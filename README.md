@@ -36,13 +36,10 @@ Most of the site's tools are one key away. Press `?` on any page for the full le
 | Try                       | What happens                                                                                                                                 |
 | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | `⌘K` or `/`               | The job ticket: a command palette over every page, project, article and action                                                               |
-| Right-click               | The mark-up slip: quote a selection, link to the exact passage, stamp the proof, set a quote card, and the rest of the tools                 |
+| Right-click               | The mark-up slip: quote a selection, link to the exact passage, set a quote card, and the rest of the tools                                  |
 | Select text, right-click  | **Quote cards**: the passage set as a shareable image, checked server-side against the page so nobody can put words in my mouth              |
-| Hold `⌥` (or press `l`)   | **The printer's loupe**: magnify the live page down to the dither dots, with a readout of the ink and type under it                          |
 | `x`                       | **Plate separation**: the page pulled apart into paper, rules, teal, terracotta and ink, fanned out in 3D (the portrait is split dot by dot) |
-| `v` on a case study       | **Revision marks**: the case study as a marked-up proof of its own git history, stepping back through every printing                         |
 | `p`                       | **Proof mode**: the 12-column grid, frame numbers and live type metrics over the page                                                        |
-| Footer: print my receipt  | **The visit receipt**: a thermal printout of your visit, with pages, time, paper scrolled and a working barcode. Nothing leaves your browser |
 | `⌘P`                      | A one-page A4 résumé with crop marks, or a one-sheet case study on a project page                                                            |
 | Go offline                | **The offline press**: pages you read, and the main pages, keep working without a connection                                                 |
 | A page that doesn't exist | **The misprint**: drag the terracotta plate back into register                                                                               |
@@ -57,9 +54,9 @@ There are one or two others. They are left for you to find.
 - **The portrait** (`components/dither-character.tsx`) is a signed distance field raymarched in one WebGL2 fragment shader, dithered on the GPU, with adaptive quality tiers and a static fallback.
 - **The dither system** (`app/dither.css`) holds the 17 Bayer mask levels, the object sprites and the site's whole motion vocabulary: fades, short rises and nothing else, each with a reduced-motion fallback.
 - **Project objects** are 16-frame, 1-bit sprites rendered from signed distance fields in a dev-only studio.
-- **Live data** is fetched at build time and revalidated daily: articles from the DEV API and star counts from GitHub. Case study revisions come from this repository's own git history.
+- **Live data** is fetched at build time and revalidated daily: articles from the DEV API and star counts from GitHub.
 - **Social images** for every page and every quote card are drawn by `next/og` in the same type and colours.
-- **No analytics and no cookies.** The visit receipt, the stamps and the rest keep what they know in your browser.
+- **No analytics and no cookies.** Nothing about a visit is recorded.
 
 The design rules (square corners, the frame, rails and rules, stacked headings, simple motion) are written down in [`AGENTS.md`](AGENTS.md).
 
@@ -74,15 +71,14 @@ pnpm dev
 
 Then open [localhost:3000](http://localhost:3000).
 
-| Script           | Does                                                                                      |
-| ---------------- | ----------------------------------------------------------------------------------------- |
-| `pnpm dev`       | Starts the dev server                                                                     |
-| `pnpm build`     | Records case study revisions from git history, then builds for production                 |
-| `pnpm start`     | Serves the production build (the service worker only runs here, not in dev)               |
-| `pnpm lint`      | Runs ESLint                                                                               |
-| `pnpm typecheck` | Runs the TypeScript compiler without emitting                                             |
-| `pnpm format`    | Formats with Prettier                                                                     |
-| `pnpm revisions` | Rewrites `lib/content/revisions.json` from git history (needs a full, not shallow, clone) |
+| Script           | Does                                                                        |
+| ---------------- | --------------------------------------------------------------------------- |
+| `pnpm dev`       | Starts the dev server                                                       |
+| `pnpm build`     | Builds for production                                                       |
+| `pnpm start`     | Serves the production build (the service worker only runs here, not in dev) |
+| `pnpm lint`      | Runs ESLint                                                                 |
+| `pnpm typecheck` | Runs the TypeScript compiler without emitting                               |
+| `pnpm format`    | Formats with Prettier                                                       |
 
 Set `GITHUB_TOKEN` for a higher GitHub rate limit; without it, star counts are simply left out.
 
@@ -98,8 +94,6 @@ Everything on the site is single-sourced in `lib/content`, and the public identi
 2. Pick an existing `object`, or add one: a signed distance function in `components/studio/object-studio.tsx`, plus its name in `ObjectKind`, `lib/content/objects.ts` and `scripts/render-objects.mjs`.
 3. With `pnpm dev` running, `node scripts/render-objects.mjs <object>` writes its sprite to `public/objects/` and its social card art to `public/og/<slug>.png`.
 4. Everything else (the ledger, case study, sitemap, structured data, `llms.txt`, counts) follows from the entry.
-
-**Revising a case study**: edit its copy and commit. The next local `pnpm build` (or `pnpm revisions`) records the new printing in `lib/content/revisions.json`; commit that file too, since Vercel builds from a shallow clone and keeps the committed history.
 
 **Profile changes**: update `profileUpdatedAt` in `lib/site.ts` when the home or about profile changes significantly.
 

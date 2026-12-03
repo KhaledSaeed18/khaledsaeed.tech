@@ -11,7 +11,6 @@ import {
 } from "@/components/print/glyphs"
 import { cn } from "@/lib/utils"
 import { quoteQuery } from "@/lib/quote-text"
-import { logVisit } from "@/lib/visit"
 
 type Job = { text: string; from: string }
 
@@ -46,7 +45,6 @@ export function QuoteCard() {
     const onQuote = (e: Event) => {
       setState("setting")
       setJob((e as CustomEvent<Job>).detail)
-      logVisit("quotes")
     }
     window.addEventListener("ks:quote", onQuote)
     return () => window.removeEventListener("ks:quote", onQuote)

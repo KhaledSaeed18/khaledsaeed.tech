@@ -52,10 +52,7 @@ const LEGEND: [string[], React.ReactNode][] = [
   ],
   [["j", "k"], "next and previous item in a list"],
   [["p"], "proof mode: grid, frame and type"],
-  [["⌥"], "hold for the printer's loupe; scroll to change power"],
-  [["l"], "leave the loupe down (esc lifts it)"],
   [["x"], "separate the plates: the page by ink, in 3D"],
-  [["v"], "revision marks on a case study (← → between printings)"],
   [["⌘", "P"], "print this sheet: the résumé, or a case study on its page"],
   [["?"], "this legend"],
   [["esc"], "close"],
@@ -145,16 +142,6 @@ export function KeyboardLayer({
           a.download = "khaled-saeed.vcf"
           a.click()
         },
-      },
-      {
-        id: "receipt",
-        label: "Print my visit receipt",
-        kind: "action",
-        hint: "ks-58",
-        run: () =>
-          window.dispatchEvent(
-            new CustomEvent("ks:command", { detail: "receipt" })
-          ),
       },
       {
         id: "plates",
