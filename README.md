@@ -24,7 +24,7 @@ Underneath the print is a working press: the site can be proofed, magnified, sep
 | [`/work`](https://khaledsaeed.tech/work)             | The job book: a filterable ledger of every project, and a case study for each at `/work/[slug]`                                        |
 | [`/experience`](https://khaledsaeed.tech/experience) | Client work since Sep 2024, chapter by chapter                                                                                         |
 | [`/about`](https://khaledsaeed.tech/about)           | Bio and specifications, with education and certifications on their own sheets                                                          |
-| [`/writing`](https://khaledsaeed.tech/writing)       | The back issues: articles from DEV, set in the site's type, with canonical links back to DEV                                           |
+| [`/writing`](https://khaledsaeed.tech/writing)       | The back issues: articles also published on DEV, set in the site's type; this site is the original                                     |
 | [`/contact`](https://khaledsaeed.tech/contact)       | The reply postcard, a profile directory and Beirut time                                                                                |
 
 For machines: [`/llms.txt`](https://khaledsaeed.tech/llms.txt), [`/writing/rss.xml`](https://khaledsaeed.tech/writing/rss.xml), [`/sitemap.xml`](https://khaledsaeed.tech/sitemap.xml) and a vCard at [`/khaled-saeed.vcf`](https://khaledsaeed.tech/khaled-saeed.vcf).
