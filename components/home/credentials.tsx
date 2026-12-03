@@ -2,64 +2,24 @@ import Link from "next/link"
 
 import { Sheet } from "@/components/print/sheet"
 import { SheetLink } from "@/components/print/sheet-link"
-import {
-  CertificateDeck,
-  type DeckCard,
-} from "@/components/home/certificate-deck"
-import {
-  categories,
-  certificationHref,
-  certifications,
-  issuerName,
-} from "@/lib/content/certifications"
+import { issuerCounts } from "@/components/about/certificate-shelf"
+import { certifications } from "@/lib/content/certifications"
 import { education } from "@/lib/content/education"
 import { formatMonth, yearOf } from "@/lib/format"
 
 /** How many issuers the directory names before "and N more". */
 const ISSUERS_SHOWN = 4
 
-/** Two or three letters for an issuer's seal: "MAPS", "IBM", "DC", "LL". */
-function markOf(issuer: string) {
-  const acronym = issuer.match(/\(([A-Z]{2,5})\)/)
-  if (acronym) return acronym[1]
-  const words = issuer.split(/[^A-Za-z0-9]+/).filter(Boolean)
-  if (words.length > 1) return (words[0][0] + words[1][0]).toUpperCase()
-  const word = words[0] ?? issuer
-  if (/^[A-Z0-9]{2,5}$/.test(word)) return word
-  const caps = word.slice(1).replace(/[^A-Z]/g, "")
-  return (word[0] + (caps || word[1] || "")).slice(0, 3).toUpperCase()
-}
-
 /**
  * Education and certifications on the home page: the degrees as a short
- * transcript with the issuers behind most certificates, every certificate as
- * a printed card in a live deck, and the way into both records.
+ * transcript, the issuers behind most certificates, and the way into both
+ * records. The certificates themselves, as a deck of printed cards and a
+ * full ledger, are on /about/certifications.
  */
 export function Credentials({ index }: { index: number }) {
-  const issuers = new Set(certifications.map((c) => c.issuer)).size
-  const topIssuers = [
-    ...certifications
-      .reduce(
-        (m, c) => m.set(issuerName(c), (m.get(issuerName(c)) ?? 0) + 1),
-        new Map<string, number>()
-      )
-      .entries(),
-  ]
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, ISSUERS_SHOWN)
-  const deck: DeckCard[] = certifications.map((c, i) => ({
-    slug: c.slug,
-    no: certifications.length - i,
-    href: certificationHref(c),
-    name: c.name,
-    issuer: issuerName(c),
-    mark: markOf(issuerName(c)),
-    issued: formatMonth(c.issued).toLowerCase(),
-    category: categories[c.category].title.toLowerCase(),
-    stock: categories[c.category].stock,
-    credentialId: c.credentialId,
-    distinction: c.distinction,
-  }))
+  const all = issuerCounts()
+  const issuers = all.length
+  const topIssuers = all.slice(0, ISSUERS_SHOWN)
 
   return (
     <Sheet
@@ -67,7 +27,7 @@ export function Credentials({ index }: { index: number }) {
       index={index}
       label="credentials"
       title="Schooled, then self-taught."
-      lede="Computer engineering at the Lebanese International University, and a steady run of courses alongside it. Every certificate links to its credential."
+      lede="Computer engineering at the Lebanese International University, and a steady run of courses alongside it."
       meta={
         <Link
           href="/about"
@@ -92,7 +52,7 @@ export function Credentials({ index }: { index: number }) {
         <section
           aria-labelledby="degrees"
           data-reveal
-          className="py-8 lg:col-span-5 lg:py-10 lg:pr-10"
+          className="py-8 lg:col-span-7 lg:py-10 lg:pr-10"
         >
           <h3
             id="degrees"
@@ -142,14 +102,21 @@ export function Credentials({ index }: { index: number }) {
               </li>
             ))}
           </ol>
+        </section>
 
+        {/* who signed the certificates */}
+        <section
+          aria-labelledby="issuers"
+          data-reveal
+          className="pb-8 lg:col-span-5 lg:rule-v lg:py-10 lg:pl-10"
+        >
           <h3
             id="issuers"
-            className="mt-10 font-mono text-xs font-normal text-muted-foreground"
+            className="font-mono text-xs font-normal text-muted-foreground"
           >
-            most from
+            certificates, most from
           </h3>
-          <ul aria-labelledby="issuers" className="mt-4 space-y-2.5">
+          <ul aria-labelledby="issuers" className="mt-6 space-y-2.5">
             {topIssuers.map(([name, count]) => (
               <li key={name} className="flex items-baseline gap-3 text-sm">
                 <span>{name}</span>
@@ -167,20 +134,6 @@ export function Credentials({ index }: { index: number }) {
           <p className="mt-3 font-mono text-xs text-muted-foreground">
             and {issuers - topIssuers.length} more
           </p>
-        </section>
-
-        {/* the deck */}
-        <section
-          aria-labelledby="certificates"
-          className="pb-8 lg:col-span-7 lg:rule-v lg:py-10 lg:pl-10"
-        >
-          <h3
-            id="certificates"
-            className="font-mono text-xs font-normal text-muted-foreground"
-          >
-            certificates, newest on top
-          </h3>
-          <CertificateDeck cards={deck} />
         </section>
       </div>
 

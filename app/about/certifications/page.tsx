@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 
+import { CertificateShelf } from "@/components/about/certificate-shelf"
 import {
   CertificationLedger,
   type LedgerEntry,
@@ -71,7 +72,11 @@ export default function CertificationsPage() {
         }
       />
 
-      <div className="frame mt-20">
+      <div className="frame mt-16">
+        <CertificateShelf />
+      </div>
+
+      <div className="frame mt-24">
         <CertificationLedger
           entries={entries}
           categories={categoryOrder.map((key) => ({

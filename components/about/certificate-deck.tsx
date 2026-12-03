@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils"
 /** A certificate as the deck prints it, resolved on the server. */
 export type DeckCard = {
   slug: string
-  /** Issue number on /about/certifications, oldest first. */
+  /** Issue number in the ledger below, oldest first. */
   no: number
   href: string
   name: string
@@ -289,35 +289,33 @@ export function CertificateDeck({ cards }: { cards: DeckCard[] }) {
         </span>
       </div>
 
-      {/* one tick per certificate, in its card stock */}
-      <div
-        role="group"
-        aria-label="Jump to a certificate"
-        className="mt-4 flex items-end gap-px"
-      >
-        {cards.map((c, i) => {
-          const on = i === top
-          return (
-            <button
+      {/* one tick per certificate, in its card stock. The ticks are drawn;
+          a single range input over them takes the pointer and the keys, so
+          the target is the whole strip instead of forty slivers. */}
+      <div className="relative mt-4 has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50">
+        <div aria-hidden="true" className="flex h-6 items-end gap-px">
+          {cards.map((c, i) => (
+            <span
               key={c.slug}
-              type="button"
-              aria-label={`${c.name}, ${c.issuer}`}
-              aria-current={on || undefined}
-              onClick={() => show(i)}
-              className="group flex h-6 min-w-0 flex-1 items-end focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
-            >
-              <span
-                className={cn(
-                  "block w-full transition-[height,opacity] duration-300 motion-reduce:transition-none",
-                  on
-                    ? "h-5"
-                    : "h-2 opacity-45 group-hover:h-3.5 group-hover:opacity-90"
-                )}
-                style={{ backgroundColor: `var(--stock-${c.stock})` }}
-              />
-            </button>
-          )
-        })}
+              className={cn(
+                "block min-w-0 flex-1 transition-[height,opacity] duration-300 motion-reduce:transition-none",
+                i === top ? "h-5" : "h-2 opacity-45"
+              )}
+              style={{ backgroundColor: `var(--stock-${c.stock})` }}
+            />
+          ))}
+        </div>
+        <input
+          type="range"
+          min={0}
+          max={n - 1}
+          step={1}
+          value={top}
+          onChange={(e) => show(Number(e.target.value))}
+          aria-label="Jump to a certificate"
+          aria-valuetext={`${current.name}, ${current.issuer}`}
+          className="absolute inset-0 m-0 size-full cursor-pointer appearance-none opacity-0 [&::-moz-range-thumb]:w-px [&::-webkit-slider-thumb]:w-px [&::-webkit-slider-thumb]:appearance-none"
+        />
       </div>
 
       {/* feed line: fills until the next card is dealt, solid while held */}
@@ -380,7 +378,7 @@ function Face({ card: c }: { card: DeckCard }) {
       </div>
 
       <div className="min-w-0">
-        <p className="font-mono text-xs opacity-80">{c.category}</p>
+        <p className="font-mono text-xs">{c.category}</p>
         <p className="mt-1.5 line-clamp-2 font-heading text-2xl leading-tight font-medium tracking-tight text-balance sm:text-3xl lg:text-4xl">
           {c.name}
         </p>
@@ -396,7 +394,7 @@ function Face({ card: c }: { card: DeckCard }) {
         <div className="min-w-0 font-mono text-xs leading-relaxed">
           <p>issued {c.issued}</p>
           {c.credentialId && (
-            <p className="truncate opacity-80">id {shortId(c.credentialId)}</p>
+            <p className="truncate">id {shortId(c.credentialId)}</p>
           )}
         </div>
         <Seal mark={c.mark} stock={c.stock} />
