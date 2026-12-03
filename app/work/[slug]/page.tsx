@@ -100,8 +100,8 @@ export async function generateMetadata({
   const p = getProject(slug)
   if (!p) return {}
   return pageMeta({
-    title: `${p.name}, ${kindPhrase(p.kind)}`,
-    description: caseStudyDescription(p),
+    title: p.search?.title ?? `${p.name}, ${kindPhrase(p.kind)}`,
+    description: p.search?.description ?? caseStudyDescription(p),
     path: `/work/${p.slug}`,
     keywords: [
       p.name,

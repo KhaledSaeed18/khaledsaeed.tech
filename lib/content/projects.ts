@@ -39,6 +39,12 @@ export type Project = {
   name: string
   /** One line, used on cards and in meta descriptions. */
   tagline: string
+  /**
+   * The title and description for search results, when the words people
+   * search with differ from the name on the page. The page itself keeps
+   * `name` and `tagline`.
+   */
+  search?: { title: string; description: string }
   /** Two or three sentences for the case study lede and search snippets. */
   summary: string
   year: number
@@ -537,6 +543,11 @@ export const projects: Project[] = [
     updatedAt: "2026-10-19",
     tagline:
       "A production-grade Express and TypeScript starter that other developers actually fork.",
+    search: {
+      title: "Node.js Express TypeScript boilerplate",
+      description:
+        "A free, open-source Node.js boilerplate: Express 5, TypeScript and Prisma with JWT auth, OpenAPI docs, logging and tests, ready to fork. By Khaled Saeed.",
+    },
     summary:
       "A fully wired Express 5, TypeScript 6 and Prisma 7 backend with layered clean architecture, a single dependency injection container, JWT and CSRF security, structured logging, OpenAPI docs, two test layers with enforced coverage, and security scanning on every change. It ships one AGENTS.md that six AI coding tools read through symlinks, plus slash commands that scaffold a new resource across all eight layers.",
     year: 2025,
