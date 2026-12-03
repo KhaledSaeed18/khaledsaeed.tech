@@ -1,0 +1,36 @@
+name: IndexNow
+
+# Tells Bing (and the other IndexNow engines) that the site changed, once
+# Vercel reports a successful production deployment. The key is public by
+# design: engines verify it against /347736d4505b28e3eb881a8dac962e0b.txt on the site.
+on:
+  deployment_status:
+
+permissions: {}
+
+jobs:
+  submit:
+    name: Submit the sitemap's URLs
+    if: >-
+      github.event.deployment_status.state == 'success' &&
+      github.event.deployment.environment == 'Production'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Submit
+        env:
+          HOST: khaledsaeed.tech
+          KEY: 347736d4505b28e3eb881a8dac962e0b
+        run: |
+          set -euo pipefail
+          urls=$(curl -fsS "https://$HOST/sitemap.xml" \
+            | grep -o '<loc>[^<]*</loc>' | sed 's/<[^>]*>//g' \
+            | jq -R . | jq -s .)
+          jq -n --arg host "$HOST" --arg key "$KEY" --argjson urls "$urls" \
+            '{host: $host, key: $key, keyLocation: "https://\($host)/\($key).txt", urlList: $urls}' \
+            > body.json
+          echo "submitting $(jq '.urlList | length' body.json) URLs"
+          curl -fsS -o /dev/null -w "indexnow: %{http_code}\n" \
+            -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            --data-binary @body.json
