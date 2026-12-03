@@ -14,7 +14,9 @@ type Group = { key: ProjectGroup; title: string; blurb: string }
 /**
  * The work page as a print shop's job book: drawer tabs to filter by group,
  * a ledger with one row per project, and on large screens a sticky proof of
- * the hovered or focused project printed on its card stock.
+ * the hovered or focused project printed on its card stock. With every
+ * drawer open the ledger is set in two runs: the selected work first, at
+ * full size, then everything else in a quieter setting.
  */
 export function WorkLedger({
   projects,
@@ -33,6 +35,10 @@ export function WorkLedger({
     drawer === "all" ? projects : projects.filter((p) => p.group === drawer)
   const open = groups.find((g) => g.key === drawer)
   const proof = projects.find((p) => p.slug === active) ?? rows[0]
+  // the two runs of the full ledger; a single drawer is short enough to be one
+  const tiered = drawer === "all" && projects.some((p) => p.featured)
+  const lead = tiered ? rows.filter((p) => p.featured) : rows
+  const rest = tiered ? rows.filter((p) => !p.featured) : []
 
   const show = (slug: string) => {
     if (slug === active) return
@@ -43,8 +49,86 @@ export function WorkLedger({
   const pick = (d: ProjectGroup | "all") => {
     setDrawer(d)
     const first =
-      d === "all" ? projects[0] : projects.find((p) => p.group === d)
+      d === "all"
+        ? (projects.find((p) => p.featured) ?? projects[0])
+        : projects.find((p) => p.group === d)
     if (first) show(first.slug)
+  }
+
+  const row = (p: Project, i: number, quiet = false) => {
+    const on = p.slug === proof.slug
+    return (
+      <li
+        key={p.slug}
+        style={{ "--i": i } as React.CSSProperties}
+        className="rise-in border-b border-dashed border-border"
+      >
+        <Link
+          data-nav-item
+          href={`/work/${p.slug}`}
+          onMouseEnter={() => show(p.slug)}
+          onFocus={() => show(p.slug)}
+          className={cn(
+            "group grid grid-cols-[4rem_1fr_auto] items-center gap-4 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none sm:grid-cols-[3rem_1fr_12.5rem_4rem]",
+            quiet ? "py-3.5 sm:py-4" : "py-4 sm:py-5"
+          )}
+        >
+          {/* job number on wide screens, a stock thumbnail on phones */}
+          <span
+            className={cn(
+              "hidden font-mono text-xs tabular-nums transition-colors sm:block",
+              on ? "text-brand" : "text-muted-foreground"
+            )}
+          >
+            {String(number.get(p.slug)).padStart(2, "0")}
+          </span>
+          <span
+            aria-hidden="true"
+            className="[container-type:size] flex size-16 items-center justify-center sm:hidden"
+            style={{ backgroundColor: `var(--stock-${p.stock})` }}
+          >
+            <DitherObject kind={p.object} stock={p.stock} dot={0.5} />
+          </span>
+
+          <span className="min-w-0">
+            <span
+              className={cn(
+                "block font-heading font-medium tracking-tight transition-colors",
+                quiet ? "text-lg sm:text-xl" : "text-xl sm:text-2xl",
+                on
+                  ? "text-foreground"
+                  : "text-muted-foreground group-hover:text-foreground"
+              )}
+            >
+              {p.name}
+            </span>
+            <span
+              className={cn(
+                "mt-1 block text-sm leading-relaxed text-muted-foreground",
+                (quiet || !tiered) && "sm:line-clamp-1"
+              )}
+            >
+              {p.tagline}
+            </span>
+            <span className="mt-1.5 block font-mono text-xs text-muted-foreground sm:hidden">
+              {p.kind.toLowerCase()}
+            </span>
+          </span>
+
+          <span className="hidden items-center gap-2 font-mono text-xs text-muted-foreground sm:flex">
+            <span
+              aria-hidden="true"
+              className="size-2 shrink-0"
+              style={{ backgroundColor: `var(--stock-${p.stock})` }}
+            />
+            <span className="truncate">{p.kind.toLowerCase()}</span>
+          </span>
+          <span className="self-start pt-1.5 text-right font-mono text-xs text-muted-foreground tabular-nums sm:self-center sm:pt-0">
+            {p.year}
+          </span>
+        </Link>
+      </li>
+    )
   }
 
   return (
@@ -67,7 +151,8 @@ export function WorkLedger({
           open.blurb
         ) : (
           <>
-            Every project, in the order it went to press.
+            The selected work first, then everything else in the order it went
+            to press.
             <span className="hidden lg:inline">
               {" "}
               Hover a job to pull its proof.
@@ -92,73 +177,17 @@ export function WorkLedger({
             key={drawer}
             className="border-t border-dashed border-border sm:border-t-0"
           >
-            {rows.map((p, i) => {
-              const on = p.slug === proof.slug
-              return (
-                <li
-                  key={p.slug}
-                  style={{ "--i": i } as React.CSSProperties}
-                  className="rise-in border-b border-dashed border-border"
-                >
-                  <Link
-                    data-nav-item
-                    href={`/work/${p.slug}`}
-                    onMouseEnter={() => show(p.slug)}
-                    onFocus={() => show(p.slug)}
-                    className="group grid grid-cols-[4rem_1fr_auto] items-center gap-4 py-4 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none sm:grid-cols-[3rem_1fr_12.5rem_4rem] sm:py-5"
-                  >
-                    {/* job number on wide screens, a stock thumbnail on phones */}
-                    <span
-                      className={cn(
-                        "hidden font-mono text-xs tabular-nums transition-colors sm:block",
-                        on ? "text-brand" : "text-muted-foreground"
-                      )}
-                    >
-                      {String(number.get(p.slug)).padStart(2, "0")}
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className="[container-type:size] flex size-16 items-center justify-center sm:hidden"
-                      style={{ backgroundColor: `var(--stock-${p.stock})` }}
-                    >
-                      <DitherObject kind={p.object} stock={p.stock} dot={0.5} />
-                    </span>
-
-                    <span className="min-w-0">
-                      <span
-                        className={cn(
-                          "block font-heading text-xl font-medium tracking-tight transition-colors sm:text-2xl",
-                          on
-                            ? "text-foreground"
-                            : "text-muted-foreground group-hover:text-foreground"
-                        )}
-                      >
-                        {p.name}
-                      </span>
-                      <span className="mt-1 block text-sm leading-relaxed text-muted-foreground sm:line-clamp-1">
-                        {p.tagline}
-                      </span>
-                      <span className="mt-1.5 block font-mono text-xs text-muted-foreground sm:hidden">
-                        {p.kind.toLowerCase()}
-                      </span>
-                    </span>
-
-                    <span className="hidden items-center gap-2 font-mono text-xs text-muted-foreground sm:flex">
-                      <span
-                        aria-hidden="true"
-                        className="size-2 shrink-0"
-                        style={{ backgroundColor: `var(--stock-${p.stock})` }}
-                      />
-                      <span className="truncate">{p.kind.toLowerCase()}</span>
-                    </span>
-                    <span className="self-start pt-1.5 text-right font-mono text-xs text-muted-foreground tabular-nums sm:self-center sm:pt-0">
-                      {p.year}
-                    </span>
-                  </Link>
-                </li>
-              )
-            })}
+            {lead.map((p, i) => row(p, i))}
           </ol>
+          {rest.length > 0 && (
+            <>
+              <p className="mt-14 flex items-baseline justify-between gap-4 border-b border-dashed border-border pb-2.5 font-mono text-xs text-muted-foreground">
+                <span>also built</span>
+                <span className="tabular-nums">{rest.length} more</span>
+              </p>
+              <ol>{rest.map((p, i) => row(p, lead.length + i, true))}</ol>
+            </>
+          )}
         </div>
 
         {/* proof */}

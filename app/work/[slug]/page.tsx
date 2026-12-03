@@ -56,6 +56,9 @@ function caseStudyDescription(p: Project) {
   return mid.length <= 160 ? mid : `${p.tagline} By Khaled Saeed.`
 }
 
+/** Below this, a star count says more about a repository's age than its use. */
+const MIN_STARS = 5
+
 /**
  * The version a case study is about: the repository's latest release when
  * GitHub answered, otherwise the last version in the written timeline.
@@ -133,7 +136,7 @@ export default async function ProjectPage({
     ...(p.status ? ([["status", p.status.toLowerCase()]] as Fact[]) : []),
     ...(p.stat
       ? ([[p.stat.label, p.stat.value]] as Fact[])
-      : repo
+      : repo && repo.stars >= MIN_STARS
         ? ([["stars", formatNumber(repo.stars)]] as Fact[])
         : []),
   ]
@@ -245,7 +248,7 @@ export default async function ProjectPage({
 
         <div className="frame mt-24 space-y-24">
           <Block index={index()} label="the problem">
-            <p className="font-heading text-2xl leading-snug font-medium tracking-tight text-pretty sm:text-3xl">
+            <p className="font-heading text-xl leading-snug font-medium tracking-tight text-pretty sm:text-3xl">
               <Rev id="problem" text={p.problem} />
             </p>
           </Block>

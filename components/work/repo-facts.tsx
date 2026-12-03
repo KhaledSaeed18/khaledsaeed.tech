@@ -20,8 +20,13 @@ export function RepoFacts({
   release?: LatestRelease | null
 }) {
   const cells: [string, React.ReactNode][] = [
-    ["stars", formatNumber(facts.stars)],
-    ["forks", formatNumber(facts.forks)],
+    // a count of nothing is not a fact worth a cell
+    ...(facts.stars > 0
+      ? ([["stars", formatNumber(facts.stars)]] as [string, string][])
+      : []),
+    ...(facts.forks > 0
+      ? ([["forks", formatNumber(facts.forks)]] as [string, string][])
+      : []),
     ...(facts.license
       ? ([["license", facts.license]] as [string, string][])
       : []),
