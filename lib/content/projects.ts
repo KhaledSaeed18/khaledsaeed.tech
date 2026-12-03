@@ -344,11 +344,6 @@ export const projects: Project[] = [
         label: "trust boundaries",
         note: "stride per boundary in the threat model",
       },
-      {
-        value: "934",
-        label: "commits in 38 days",
-        note: "22 sep to 29 oct 2026",
-      },
     ],
     problem:
       "Multi-tenant apps usually trust every query to filter by tenant. One forgotten filter leaks another customer's tickets. I wanted a platform where a cross-tenant read is not a bug you can write.",
