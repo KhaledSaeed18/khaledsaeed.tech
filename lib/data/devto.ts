@@ -1,8 +1,11 @@
 /**
  * Articles published on DEV. Pulled at build time and revalidated daily, so a
- * new post shows up without a deploy. Every page links back to DEV as the
- * canonical source.
+ * new post shows up without a deploy. Every page links back to the post on
+ * DEV. Which copy is the original is decided on DEV: a post whose canonical
+ * URL there points at this site is ours, and search engines are told so.
  */
+
+import { siteConfig } from "@/lib/site"
 
 const USER = "khaledsaeed18"
 const DAY = 60 * 60 * 24
@@ -14,7 +17,13 @@ export type Article = {
   devSlug: string
   title: string
   description: string
+  /** The post on DEV. */
   url: string
+  /**
+   * True when the post's canonical URL on DEV is its page here, so this
+   * site is the original and DEV the copy. Otherwise DEV is the original.
+   */
+  ours: boolean
   publishedAt: string
   editedAt: string | null
   readingMinutes: number
@@ -67,7 +76,10 @@ function normalize(a: DevListItem): Article {
     devSlug: a.slug,
     title: stripEmoji(a.title),
     description: SUMMARY[slug] ?? stripEmoji(a.description),
-    url: a.canonical_url || a.url,
+    url: a.url,
+    ours:
+      (a.canonical_url ?? "").replace(/\/$/, "") ===
+      `${siteConfig.url}/writing/${slug}`,
     publishedAt: a.published_at,
     editedAt: a.edited_at,
     readingMinutes: a.reading_time_minutes,

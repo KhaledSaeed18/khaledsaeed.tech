@@ -153,7 +153,7 @@ ${categoryOrder
 
 ## Writing
 
-${articles.map((a, i) => `- [${a.title}](${a.url}): ${decks[i]}`).join("\n")}
+${articles.map((a, i) => `- [${a.title}](${a.ours ? url(`/writing/${a.slug}`) : a.url}): ${decks[i]}`).join("\n")}
 
 ## Contact
 

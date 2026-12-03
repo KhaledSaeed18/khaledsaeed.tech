@@ -7,7 +7,8 @@ import { featuredProjects, projects } from "@/lib/content/projects"
 import { getArticles } from "@/lib/data/devto"
 import { siteConfig } from "@/lib/site"
 
-// Articles canonicalize to their originals on DEV, so they are left out here.
+// An article is listed once its canonical URL on DEV points here; until
+// then its original is on DEV and it is left out.
 export const revalidate = 86400
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -97,5 +98,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ? { images: p.screens.map((s) => url(`/work/${p.slug}/${s.src}.png`)) }
       : {}),
   }))
-  return [...pages, ...work]
+  const writing: MetadataRoute.Sitemap = articles
+    .filter((a) => a.ours)
+    .map((a) => ({
+      url: url(`/writing/${a.slug}`),
+      lastModified: (a.editedAt ?? a.publishedAt).slice(0, 10),
+      changeFrequency: "yearly",
+      priority: 0.7,
+    }))
+  return [...pages, ...work, ...writing]
 }

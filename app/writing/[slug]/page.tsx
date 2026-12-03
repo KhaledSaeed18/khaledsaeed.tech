@@ -28,8 +28,9 @@ export async function generateMetadata({
     title: a.title,
     description: standfirst(a, a.html, { min: 70, max: 158 }),
     path: `/writing/${a.slug}`,
-    // DEV is the original; this copy points search engines there.
-    canonical: a.url,
+    // The original is wherever the post's canonical URL on DEV says: here
+    // once it points at this page, DEV until then.
+    canonical: a.ours ? undefined : a.url,
     type: "article",
     keywords: a.tags,
     publishedTime: a.publishedAt,
@@ -139,8 +140,9 @@ export default async function ArticlePage({
           inLanguage: "en",
           image: a.cover ?? abs(`/writing/${a.slug}/opengraph-image`),
           isPartOf: { "@id": abs("/writing#blog") },
-          mainEntityOfPage: a.url,
-          isBasedOn: a.url,
+          ...(a.ours
+            ? { mainEntityOfPage: abs(`/writing/${a.slug}`), sameAs: a.url }
+            : { mainEntityOfPage: a.url, isBasedOn: a.url }),
           keywords: a.tags.join(", "),
           timeRequired: `PT${a.readingMinutes}M`,
           author: personRef,
