@@ -22,6 +22,18 @@ export type Article = {
   comments: number
   tags: string[]
   cover: string | null
+  /** True when `description` is hand-written here, not DEV's excerpt. */
+  summarized: boolean
+}
+
+/**
+ * Hand-written summaries, by our slug, for pieces whose DEV excerpt does not
+ * read as a sentence: DEV builds it from the first characters of the post,
+ * headings included.
+ */
+const SUMMARY: Record<string, string> = {
+  "csr-vs-ssr-in-nextjs":
+    "How client-side and server-side rendering work in Next.js, what each one costs in load time, SEO and server work, and how to choose between them.",
 }
 
 type DevListItem = {
@@ -41,13 +53,14 @@ type DevListItem = {
 }
 
 function normalize(a: DevListItem): Article {
+  // DEV always appends a short random segment; drop it for a clean URL
+  const slug = a.slug.replace(/-[a-z0-9]+$/, "")
   return {
     id: a.id,
-    // DEV always appends a short random segment; drop it for a clean URL
-    slug: a.slug.replace(/-[a-z0-9]+$/, ""),
+    slug,
     devSlug: a.slug,
     title: stripEmoji(a.title),
-    description: stripEmoji(a.description),
+    description: SUMMARY[slug] ?? stripEmoji(a.description),
     url: a.canonical_url || a.url,
     publishedAt: a.published_at,
     editedAt: a.edited_at,
@@ -58,6 +71,7 @@ function normalize(a: DevListItem): Article {
       ? a.tag_list
       : a.tag_list.split(",").map((t) => t.trim()),
     cover: a.cover_image,
+    summarized: slug in SUMMARY,
   }
 }
 
@@ -116,8 +130,13 @@ export async function getArticle(
 function cleanHtml(html: string) {
   return html
     .replace(/<script[\s\S]*?<\/script>/gi, "")
-    .replace(/<iframe[\s\S]*?<\/iframe>/gi, "")
-    .replace(/\son\w+="[^"]*"/gi, "")
+    .replace(/<(iframe|style|object|embed|form)\b[\s\S]*?<\/\1>/gi, "")
+    .replace(/<(iframe|object|embed|link|meta|base)\b[^>]*>/gi, "")
+    .replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, "")
+    .replace(
+      /\s(href|src)\s*=\s*(["']?)\s*(javascript|vbscript|data):[^"'\s>]*\2/gi,
+      ""
+    )
     .replace(/<a name="([^"]+)" href="#[^"]*">\s*<\/a>/g, "")
     .replace(/<h([1-6])>\s*/g, "<h$1>")
     .replace(/<div class="highlight__panel[\s\S]*?<\/div>\s*<\/div>/g, "")

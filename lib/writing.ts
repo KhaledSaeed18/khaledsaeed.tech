@@ -28,6 +28,8 @@ export function standfirst(
   html?: string,
   { min = 200, max = 440 }: { min?: number; max?: number } = {}
 ) {
+  // a summary written by hand is already the standfirst
+  if (a.summarized) return a.description
   const text = [...(html ?? "").matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)]
     .map((m) => m[1])
     .map((p) =>
