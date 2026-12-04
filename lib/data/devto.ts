@@ -49,6 +49,8 @@ const SUMMARY: Record<string, string> = {
     "Why token-based authentication uses both access and refresh tokens, how the two work together, and how to store, rotate and revoke them safely.",
   "automatically-set-access-tokens-in-postman-after-login-no-more-copy-paste":
     "A short Postman script that saves the access token from your login response to an environment variable, so every other request uses it automatically.",
+  "i-tried-to-prove-my-secret-sharing-tool-correct-in-lean-4-the-proof-found-an-attack":
+    "Building a Shamir's Secret Sharing tool in Lean 4 and proving it correct: Galois fields, perfect secrecy, and the failed proof that exposed a real forgery attack the tests had missed.",
 }
 
 type DevListItem = {
@@ -102,8 +104,13 @@ export const stripEmoji = (s: string) =>
 
 export async function getArticles(): Promise<Article[]> {
   try {
+    // DEV's CDN keeps a list response for days and only purges it when a
+    // post in it changes, so a new post never reaches a URL that was cached
+    // before it existed. Its cache key is the known parameters only, so the
+    // page size is what changes daily: 100 to 999, always the whole list.
+    const size = 100 + (Math.floor(Date.now() / (DAY * 1000)) % 900)
     const res = await fetch(
-      `https://dev.to/api/articles?username=${USER}&per_page=100`,
+      `https://dev.to/api/articles?username=${USER}&per_page=${size}`,
       {
         next: { revalidate: DAY, tags: ["devto"] },
         headers: { accept: "application/vnd.forem.api-v1+json" },
