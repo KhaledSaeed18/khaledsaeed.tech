@@ -453,6 +453,29 @@ float oProbe(vec3 p) {
   return min(min(tube, flange), min(min(handle, ring), min(needle, lead)));
 }
 
+float oShares(vec3 p) {
+  // one secret cut into three shares: a disc in three wedges pulled apart,
+  // around the small square that ends a proof
+  vec3 q = p - vec3(0.0, 0.04, 0.0);
+  float d = 1e5;
+  for (int i = 0; i < 3; i++) {
+    float a = PI * 0.5 + float(i) * 2.0 * PI / 3.0;
+    vec2 dir = vec2(cos(a), sin(a));
+    // each wedge is the disc slid outward along its own middle
+    vec3 w = q - vec3(dir * 0.13, 0.0);
+    float disc = sdCyl(w.xzy, 0.86, 0.13);
+    // a third of a turn: inside both cut planes, 60 degrees either side
+    vec2 n1 = vec2(cos(a + PI / 3.0 + PI * 0.5), sin(a + PI / 3.0 + PI * 0.5));
+    vec2 n2 = vec2(cos(a - PI / 3.0 - PI * 0.5), sin(a - PI / 3.0 - PI * 0.5));
+    float sector = max(dot(w.xy, n1), dot(w.xy, n2));
+    // the tips are cut back to leave room for the mark in the middle
+    float wedge = max(max(disc, sector), 0.3 - length(w.xy));
+    d = min(d, wedge);
+  }
+  float mark = sdBox(q, vec3(0.15, 0.15, 0.2));
+  return min(d, mark);
+}
+
 float map(vec3 p) {
   if (u_obj == 0) return oTenants(p);
   if (u_obj == 1) return oPipeline(p);
@@ -476,7 +499,8 @@ float map(vec3 p) {
   if (u_obj == 19) return oCage(p);
   if (u_obj == 20) return oBisect(p);
   if (u_obj == 21) return oWave(p);
-  return oProbe(p);
+  if (u_obj == 22) return oProbe(p);
+  return oShares(p);
 }
 
 float mapT(vec3 p, float ang) {
@@ -517,7 +541,7 @@ void main() {
   float f = floor(frag.x / u_cells);
   vec2 local = vec2(mod(frag.x, u_cells), frag.y) / u_cells - 0.5;
   // a gentle swing rather than a full spin, so flat objects never go edge-on
-  bool planar = u_obj == 0 || u_obj == 1 || u_obj == 2 || u_obj == 5 || u_obj == 7 || u_obj == 8 || u_obj == 9 || u_obj == 10 || u_obj == 11 || u_obj == 16 || u_obj == 17 || u_obj == 18 || u_obj == 20 || u_obj == 21 || u_obj == 22;
+  bool planar = u_obj == 0 || u_obj == 1 || u_obj == 2 || u_obj == 5 || u_obj == 7 || u_obj == 8 || u_obj == 9 || u_obj == 10 || u_obj == 11 || u_obj == 16 || u_obj == 17 || u_obj == 18 || u_obj == 20 || u_obj == 21 || u_obj == 22 || u_obj == 23;
   float ang = planar ? 0.3 + 0.36 * sin(f / u_frames * 2.0 * PI) : 0.55 + 0.55 * sin(f / u_frames * 2.0 * PI);
 
   // three-quarter view from slightly above

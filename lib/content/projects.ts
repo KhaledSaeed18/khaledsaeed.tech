@@ -28,6 +28,7 @@ export type ObjectKind =
   | "bisect"
   | "wave"
   | "probe"
+  | "shares"
 
 /** Card stock a project is printed on. Ink is always a near-black of the same hue. */
 export type Stock = "terracotta" | "teal" | "bone" | "stone"
@@ -3417,6 +3418,242 @@ export const projects: Project[] = [
       },
     ],
     related: ["dir-analysis-tool", "repo-scout"],
+  },
+  {
+    slug: "qedshare",
+    name: "qedshare",
+    updatedAt: "2026-12-05",
+    tagline:
+      "Shamir's Secret Sharing for the command line, with its key properties proven in Lean 4 about the code that runs.",
+    search: {
+      title: "qedshare: Shamir's Secret Sharing CLI, verified in Lean 4",
+      description:
+        "A command-line tool that splits a secret into shares, any k of which rebuild it. Correctness, perfect secrecy and forgery detection are Lean 4 theorems about the code the executable runs.",
+    },
+    summary:
+      "qedshare splits a secret, such as a password manager's master key or an SSH key, into n shares so that any k of them rebuild it and any k - 1 reveal nothing. It is written in Lean 4, and its key properties are theorems checked by Lean's kernel about the exact code the executable runs: the round trip, perfect secrecy, the rejection of bad input and the detection of forged shares. Twenty-one guarantees are proven with no sorry, and CI audits the axioms of every headline theorem on each push.",
+    year: 2026,
+    group: "tools",
+    kind: "Verified CLI",
+    object: "shares",
+    stock: "stone",
+    stack: [
+      "Lean 4",
+      "Lake",
+      "Mathlib",
+      "bv_decide",
+      "doc-gen4",
+      "GitHub Actions",
+      "GitHub Pages",
+    ],
+    repo: "qedshare",
+    links: [
+      { label: "Source", href: gh("qedshare") },
+      { label: "Releases", href: `${gh("qedshare")}/releases` },
+      { label: "API docs", href: "https://khaledsaeed18.github.io/qedshare/" },
+      {
+        label: "Changelog",
+        href: `${gh("qedshare")}/blob/main/CHANGELOG.md`,
+      },
+      {
+        label: "Article",
+        href: "https://khaledsaeed.tech/writing/i-tried-to-prove-my-secret-sharing-tool-correct-in-lean-4-the-proof-found-an-attack",
+      },
+    ],
+    status: "Early development, not audited: not for real secrets yet",
+    platform: "Linux on x86_64 and aarch64, macOS on Apple Silicon",
+    audience:
+      "people learning cryptography or formal verification, and anyone curious what a proven command-line tool looks like",
+    plain:
+      "Some secrets are too important to keep in one place and too dangerous to copy: lose the only copy and it is gone, make copies and any one of them can leak. Secret sharing cuts the secret into pieces, so that, say, any three of five pieces bring it back while two pieces tell a thief nothing. qedshare does this, and instead of only testing that it works, it carries mathematical proofs, checked by a computer, that the program does what it promises.",
+    proof: [
+      {
+        value: "21",
+        label: "guarantees proven, with zero sorry",
+        note: "the guarantees table in the readme at v0.18.1; ci fails on any sorry",
+      },
+      {
+        value: "65,536",
+        label: "inputs on which the branch-free multiply equals the textbook one",
+        note: "every pair of bytes, theorem GF256.mul_eq_mulSpec",
+      },
+      {
+        value: "2^-112",
+        label: "most a forgery can pass with exactly k shares",
+        note: "(D + 2) / 2^128 for a 1 MiB secret, theorem combine_detects_forgery_tok",
+      },
+      {
+        value: "501",
+        label: "tests around the proofs",
+        note: "lake test at v0.18.1, on linux and macos in ci, next to an end-to-end run of the real binary",
+      },
+    ],
+    problem:
+      "Shamir's scheme is a page of mathematics, and the bugs live in the distance between that page and a program. A top coefficient that is never zero quietly breaks secrecy, a share at x = 0 is the secret itself, and a multiply that branches on secret bytes leaks through timing. Tests sample a few inputs; they cannot say that no k - 1 shares ever reveal anything. Earlier Lean formalizations prove the scheme over an abstract field, which is not the bytes a tool reads and writes. And plain Shamir has no answer to a shareholder who hands in a changed share: the secret comes back wrong, and nobody is told.",
+    approach: [
+      {
+        title: "A pure core and a thin shell",
+        body: "The library has no IO. Randomness is an argument to split rather than an effect, so a theorem can speak about every possible random choice at once. Only the command-line shell reads files, stdin and the system's random bytes. Layers import one way: field, polynomials, Shamir, encoding, then the CLI.",
+      },
+      {
+        title: "Bytes, not an abstract field",
+        body: "Each byte of the secret is the constant term of its own random polynomial over GF(2^8), the field AES uses. Addition is XOR, and multiplication is a shift-and-add loop with no branches and no lookup tables on secret data. It sits next to a readable textbook multiply, with a theorem that the two agree on all 65,536 inputs.",
+      },
+      {
+        title: "Correct and secret, as theorems",
+        body: "Any k distinct shares of one split rebuild exactly the secret. Any k - 1 shares are equally consistent with every secret of the same length, stated over all randomness, so the nonzero top coefficient bug has nowhere to hide. Duplicates, too few shares and x = 0 are proven to be refused.",
+      },
+      {
+        title: "Forged shares are refused",
+        body: "With one share more than the threshold, combine checks that all shares lie on one polynomial and refuses any forgery with certainty; with two more it names the share that does not fit. With exactly k, a 32-byte tag over GF(2^128) and a 16-byte token in every share refuse a forgery except with probability about 2^-112, whatever the forgers do.",
+      },
+      {
+        title: "Fast paths proven equal to the spec",
+        body: "The definitions the proofs talk about use lists and plain recursion, which a 1 MiB secret turns into gigabytes. The executable runs byte-array versions, each with a theorem that it returns exactly what the simple one returns for every input. Splitting 1 MiB at threshold 20 went from 1.3 GB to about 300 MB without touching a proven definition.",
+      },
+      {
+        title: "An honest trusted base",
+        body: "Proven means checked by Lean's kernel, relative to a short list: the kernel and compiler, the system's random number generator, Lean's three standard axioms and one recorded axiom per bv_decide call. A file prints the axioms of every headline theorem, and the build fails on anything outside that list.",
+      },
+    ],
+    highlights: [
+      "Five commands: split, combine, verify, info and convert",
+      "Any k of n shares rebuild the secret, for 2 to 255 shares and secrets up to 1 MiB",
+      "Shares as compact hex or as words for paper, mixed freely in one combine",
+      "Four letters are enough for any word, proven unique across the 2,048-word list",
+      "A share format frozen since v0.18.0: later versions read the shares written today",
+      "The secret is never a command-line argument, and error messages never contain secret bytes",
+      "Release binaries built by CI from the tag, with a SHA-256 file and a build provenance attestation",
+    ],
+    decisions: [
+      {
+        chose: "randomness as an argument to split",
+        over: "calling the random number generator inside it",
+        why: "Perfect secrecy is a statement about every random choice, and a function that takes its randomness can be quantified over. The cost is that the uniformity of the system's generator stays an assumption, outside what is proven.",
+      },
+      {
+        chose: "a verified implementation",
+        over: "another formalization of the mathematics",
+        why: "Shamir's scheme was already proven in Lean over an abstract field. The theorems here are about the byte-level code the executable runs, share formats included. That is slower work: every optimization needs its own proof that nothing changed.",
+      },
+      {
+        chose: "share tokens and a tag",
+        over: "Feldman verifiable secret sharing",
+        why: "Feldman needs a whole new primitive, weakens perfect secrecy for low-entropy secrets and guards against a cheating dealer, while here the dealer is you. Tokens reuse the field arithmetic that is already proven, at the price of 16 more bytes in every share.",
+      },
+      {
+        chose: "a second format, qs3, when the proof failed",
+        over: "narrowing the claim to fit the old one",
+        why: "The end-to-end proof for qs2 would not close, because forgers holding k - 1 shares could pick an index that makes the honest shares cancel. Three thousand random simulations had missed it. The fix cost a format change two days in, and old shares still read.",
+      },
+      {
+        chose: "Mathlib only in the proofs package",
+        over: "importing it everywhere",
+        why: "The CLI builds from the pinned toolchain alone in minutes. The theorems that need Lagrange interpolation or field theory live in a separate package, which means two builds in CI and API docs that cover only the core.",
+      },
+    ],
+    install: [
+      {
+        label: "download a release binary",
+        command:
+          "gh release download --repo KhaledSaeed18/qedshare --pattern '*aarch64-macos*'",
+        note: "or x86_64-linux, aarch64-linux; from v0.16.0 on",
+      },
+      {
+        label: "check it was built by the repository's ci",
+        command:
+          "gh attestation verify qedshare-*.tar.gz --repo KhaledSaeed18/qedshare",
+      },
+      {
+        label: "or build from source",
+        command:
+          "git clone https://github.com/KhaledSaeed18/qedshare && cd qedshare && lake build",
+        note: "needs elan; the pinned lean toolchain is fetched automatically, no mathlib",
+      },
+      {
+        label: "split into 3 shares, any 2 rebuild",
+        command:
+          "printf 'correct horse battery staple' | qedshare split -k 2 -n 3 --words > shares.txt",
+      },
+      {
+        label: "rebuild from any 2",
+        command: "head -n 2 shares.txt | qedshare combine",
+      },
+    ],
+    timeline: [
+      {
+        date: "2026-12-02",
+        title: "first commit",
+        body: "Started beside a master's course in cryptography, after the lectures on Galois fields: the field arithmetic first, with its laws as theorems.",
+      },
+      {
+        date: "2026-12-03",
+        title: "v0.2.0",
+        body: "The core: split and combine over GF(2^8), the round trip and perfect secrecy proven, and the first share format, qs1.",
+      },
+      {
+        date: "2026-12-03",
+        title: "v0.4.0",
+        body: "Word shares for paper and the convert command, with a proven round trip for both forms.",
+      },
+      {
+        date: "2026-12-03",
+        title: "v0.5.0",
+        body: "Forged-share detection: with one extra share every forgery is refused, and with two the odd share is named.",
+      },
+      {
+        date: "2026-12-03",
+        title: "v0.6.0",
+        body: "The qs2 format, with a tag over GF(2^128) that checks the rebuilt secret when exactly k shares are given.",
+      },
+      {
+        date: "2026-12-03",
+        title: "v0.7.0",
+        body: "The end-to-end proof for qs2 would not close and exposed the cancel attack. qs3 adds a token to every share, and the bound is proven with no case condition.",
+      },
+      {
+        date: "2026-12-03",
+        title: "v0.9.0",
+        body: "The command-line layer proven in v0.8.0, then verify, info and combine -o.",
+      },
+      {
+        date: "2026-12-04",
+        title: "v0.16.0",
+        body: "Seven releases of memory-light byte-array paths, each proven equal to its list version, and the first release binaries.",
+      },
+      {
+        date: "2026-12-04",
+        title: "v0.18.0",
+        body: "The qs3 share format frozen, with fixed test vectors, after the theorem that the odd share is named correctly landed in v0.17.0.",
+      },
+    ],
+    faq: [
+      {
+        q: "Can I use it for real secrets?",
+        a: "Not yet. It is early, it has not been audited, and the README says so at the top. The proofs cover the pure core and the CLI's pure steps; a review by someone else is still missing.",
+      },
+      {
+        q: "What exactly is proven, and what is not?",
+        a: "Proven: the field arithmetic, the round trip, perfect secrecy, the rejection of bad input, both share encodings, forgery detection and the pure steps of every command. Not proven: reading and writing files, the system's random number generator, the compiler and timing on real hardware. Those are covered by 501 tests and an end-to-end run in CI.",
+      },
+      {
+        q: "Does proven mean there are no bugs?",
+        a: "No. A review after the proofs found bugs, and all of them were in the unproven shell: a moment where a new file had loose permissions, files left behind after a failed write, a byte-order mark and a share count written as 1_0. The proofs moved the bugs to where the proofs stop.",
+      },
+      {
+        q: "Are word shares BIP-39 seed phrases?",
+        a: "No. qedshare borrows only the BIP-39 English word list. A wallet will not accept a word share, and it is not compatible with SLIP-39 either.",
+      },
+      {
+        q: "Why bring one share more than the threshold?",
+        a: "With k + 1 shares, combine checks that they all fit one polynomial, which refuses a forged or wrong share with certainty. With exactly k it relies on the tag and tokens, which fail with probability about 2^-112.",
+      },
+      {
+        q: "How large can the secret be?",
+        a: "Up to 1 MiB, with 2 to 255 shares. Shamir sharing is meant for keys and passwords: to protect a large file, encrypt it with a normal tool and split the key.",
+      },
+    ],
+    related: ["jwt-toolkit", "cliprobe"],
   },
   {
     slug: "gauge",
