@@ -4,6 +4,7 @@ import type * as React from "react"
 
 import { abs, BreadcrumbJsonLd, JsonLd, personRef } from "@/components/json-ld"
 import { PageIntro } from "@/components/print/page-intro"
+import { CoverPlate } from "@/components/writing/cover"
 import { getArticle, getArticles } from "@/lib/data/devto"
 import { formatDate } from "@/lib/format"
 import { kicker, standfirst } from "@/lib/writing"
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
   ...pageMeta({
     title: "Writing",
     description:
-      "Articles by Khaled Saeed (KhaledSaeed18) on authentication, rendering in Next.js, backend architecture and developer tooling, first published on DEV.",
+      "Articles by Khaled Saeed (KhaledSaeed18) on authentication, rendering in Next.js, backend architecture and developer tooling, published here first and shared on DEV.",
     path: "/writing",
   }),
   alternates: {
@@ -51,7 +52,7 @@ export default async function WritingPage() {
       <PageIntro
         crumbs={[{ href: "/", label: "home" }, { label: "writing" }]}
         title="Writing"
-        lede="Practical write-ups, first published on DEV. Mostly the things I had to figure out the long way, written down so the next person does not."
+        lede="Practical write-ups, published here first and shared on DEV. Mostly the things I had to figure out the long way, written down so the next person does not."
         meta={
           <a
             href="/writing/rss.xml"
@@ -86,7 +87,7 @@ export default async function WritingPage() {
                 ).toLowerCase()}
               </span>
               <span className="hidden sm:inline">{minutes} min of reading</span>
-              <span>first published on dev</span>
+              <span>also on dev</span>
             </div>
 
             {years.map((year) => (
@@ -111,49 +112,57 @@ export default async function WritingPage() {
                         <Link
                           data-nav-item
                           href={`/writing/${a.slug}`}
-                          className="group block py-8"
+                          className="group flex items-start gap-8 py-8"
                         >
-                          <p className="flex flex-wrap gap-x-3 gap-y-1 font-mono text-xs text-muted-foreground">
-                            <span className="text-brand tabular-nums">
-                              no. {String(no).padStart(2, "0")}
-                            </span>
-                            <span aria-hidden="true" className="opacity-50">
-                              /
-                            </span>
-                            <span>{kicker(a)}</span>
-                            <span aria-hidden="true" className="opacity-50">
-                              /
-                            </span>
-                            <time dateTime={a.publishedAt}>
-                              {formatDate(a.publishedAt).toLowerCase()}
-                            </time>
-                          </p>
-                          <h2 className="mt-3 font-heading text-2xl font-medium tracking-tight text-balance transition-colors group-hover:text-brand sm:text-3xl">
-                            {a.title}
-                          </h2>
-                          <p className="mt-3 max-w-3xl leading-relaxed text-muted-foreground">
-                            {decks.get(a.id)}
-                          </p>
-                          {/* column inches: one dithered block per minute */}
-                          <p className="mt-5 flex items-center gap-3 font-mono text-xs text-muted-foreground">
-                            <span aria-hidden="true" className="flex gap-0.5">
-                              {Array.from(
-                                { length: a.readingMinutes },
-                                (_, k) => (
-                                  <span
-                                    key={k}
-                                    className="dither-tone h-2.5 w-3 text-brand"
-                                    style={
-                                      {
-                                        "--tone": "var(--dither-10)",
-                                      } as React.CSSProperties
-                                    }
-                                  />
-                                )
-                              )}
-                            </span>
-                            {a.readingMinutes} min read
-                          </p>
+                          <span className="block min-w-0 flex-1">
+                            <p className="flex flex-wrap gap-x-3 gap-y-1 font-mono text-xs text-muted-foreground">
+                              <span className="text-brand tabular-nums">
+                                no. {String(no).padStart(2, "0")}
+                              </span>
+                              <span aria-hidden="true" className="opacity-50">
+                                /
+                              </span>
+                              <span>{kicker(a)}</span>
+                              <span aria-hidden="true" className="opacity-50">
+                                /
+                              </span>
+                              <time dateTime={a.publishedAt}>
+                                {formatDate(a.publishedAt).toLowerCase()}
+                              </time>
+                            </p>
+                            <h2 className="mt-3 font-heading text-2xl font-medium tracking-tight text-balance transition-colors group-hover:text-brand sm:text-3xl">
+                              {a.title}
+                            </h2>
+                            <p className="mt-3 max-w-3xl leading-relaxed text-muted-foreground">
+                              {decks.get(a.id)}
+                            </p>
+                            {/* column inches: one dithered block per minute */}
+                            <p className="mt-5 flex items-center gap-3 font-mono text-xs text-muted-foreground">
+                              <span aria-hidden="true" className="flex gap-0.5">
+                                {Array.from(
+                                  { length: a.readingMinutes },
+                                  (_, k) => (
+                                    <span
+                                      key={k}
+                                      className="dither-tone h-2.5 w-3 text-brand"
+                                      style={
+                                        {
+                                          "--tone": "var(--dither-10)",
+                                        } as React.CSSProperties
+                                      }
+                                    />
+                                  )
+                                )}
+                              </span>
+                              {a.readingMinutes} min read
+                            </p>
+                          </span>
+                          {a.cover && (
+                            <CoverPlate
+                              src={a.cover}
+                              className="hidden w-28 shrink-0 sm:block md:w-32"
+                            />
+                          )}
                         </Link>
                       </li>
                     ))}

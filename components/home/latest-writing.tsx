@@ -2,6 +2,7 @@ import Link from "next/link"
 import type * as React from "react"
 
 import { DropCap } from "@/components/print/drop-cap"
+import { CoverPlate } from "@/components/writing/cover"
 import { Sheet } from "@/components/print/sheet"
 import { getArticle, getArticles } from "@/lib/data/devto"
 import { kicker, standfirst } from "@/lib/writing"
@@ -24,7 +25,7 @@ export async function LatestWriting({ index }: { index: number }) {
       index={index}
       label="writing"
       title="Written down so I only learn it once."
-      lede="Practical write-ups on authentication, rendering and architecture, published on DEV."
+      lede="Practical write-ups on authentication, rendering and architecture, published here first and shared on DEV."
       meta={
         <Link
           href="/writing"
@@ -38,7 +39,7 @@ export async function LatestWriting({ index }: { index: number }) {
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-y border-dashed border-border py-2.5 font-mono text-xs text-muted-foreground">
         <span>no. {String(all.length).padStart(2, "0")}</span>
         <span>last printed {formatDate(lead.publishedAt).toLowerCase()}</span>
-        <span className="hidden sm:inline">first published on dev</span>
+        <span className="hidden sm:inline">also on dev</span>
       </div>
 
       <div className="grid lg:grid-cols-12">
@@ -55,10 +56,18 @@ export async function LatestWriting({ index }: { index: number }) {
             <h3 className="mt-4 font-heading text-3xl leading-[1.08] font-medium tracking-tight text-balance transition-colors group-hover:text-brand sm:text-5xl">
               {lead.title}
             </h3>
-            <DropCap
-              text={deck}
-              className="mt-6 text-base leading-relaxed text-muted-foreground sm:text-lg"
-            />
+            <div className="mt-6 flex items-start gap-8">
+              <DropCap
+                text={deck}
+                className="min-w-0 flex-1 text-base leading-relaxed text-muted-foreground sm:text-lg"
+              />
+              {lead.cover && (
+                <CoverPlate
+                  src={lead.cover}
+                  className="hidden w-32 shrink-0 sm:block"
+                />
+              )}
+            </div>
             <p className="mt-6 flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-muted-foreground">
               <span>{lead.readingMinutes} min read</span>
               <span aria-hidden="true">/</span>

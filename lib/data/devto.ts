@@ -90,10 +90,14 @@ function normalize(a: DevListItem): Article {
     tags: Array.isArray(a.tag_list)
       ? a.tag_list
       : a.tag_list.split(",").map((t) => t.trim()),
-    cover: a.cover_image,
+    cover: fullCover(a.cover_image),
     summarized: slug in SUMMARY,
   }
 }
+
+/** DEV hands out a 1000 x 420 crop; ask its image CDN for the full card. */
+const fullCover = (url: string | null) =>
+  url?.replace(/width=\d+,height=\d+/, "width=2000,height=840") ?? null
 
 /** Brand rule: no emoji anywhere in the UI, including imported titles. */
 export const stripEmoji = (s: string) =>

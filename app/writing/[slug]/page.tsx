@@ -6,6 +6,7 @@ import { abs, BreadcrumbJsonLd, JsonLd, personRef } from "@/components/json-ld"
 import { Rule, SpecLabel } from "@/components/print/sheet"
 import { getArticle, getArticles } from "@/lib/data/devto"
 import { formatDate } from "@/lib/format"
+import { Cover } from "@/components/writing/cover"
 import { InkBar } from "@/components/writing/ink-bar"
 import { pageMeta } from "@/lib/metadata"
 import { standfirst } from "@/lib/writing"
@@ -90,9 +91,10 @@ export default async function ArticlePage({
               rel="noopener noreferrer"
               className="hit-area text-brand hover:underline"
             >
-              originally on dev
+              {a.ours ? "also on dev" : "originally on dev"}
             </a>
           </div>
+          {a.cover && <Cover src={a.cover} priority className="mt-10" />}
         </div>
       </header>
 

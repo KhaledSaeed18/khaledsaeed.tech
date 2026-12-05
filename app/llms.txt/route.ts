@@ -71,7 +71,7 @@ ${about.paragraphs.join("\n\n")}
 - [About](${url("/about")}): background, specifications, education and certifications
 - [Education](${url("/about/education")}): degrees, coursework, honors and the projects that came out of them
 - [Certifications](${url("/about/certifications")}): every certificate with its issuer, date and credential ID
-- [Writing](${url("/writing")}): articles, originally published on DEV
+- [Writing](${url("/writing")}): articles, published here first and also shared on DEV
 - [Contact](${url("/contact")}): email and booking
 
 ## Projects
