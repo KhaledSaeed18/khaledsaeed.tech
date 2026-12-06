@@ -1,6 +1,6 @@
 /**
- * Refresh on demand. Articles from DEV are re-read hourly on their own
- * (lib/data/devto); this is for the moment right after an edit, when an hour
+ * Refresh on demand. Articles from DEV are re-read daily on their own
+ * (lib/data/devto); this is for the moment right after an edit, when a day
  * is too long. DEV no longer sends webhooks, so the call is made by hand:
  *
  *   curl -X POST https://khaledsaeed.tech/api/revalidate \

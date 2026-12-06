@@ -11,7 +11,7 @@ import { InkBar } from "@/components/writing/ink-bar"
 import { pageMeta } from "@/lib/metadata"
 import { standfirst } from "@/lib/writing"
 
-export const revalidate = 3600
+export const revalidate = 86400
 
 export async function generateStaticParams() {
   return (await getArticles()).map((a) => ({ slug: a.slug }))

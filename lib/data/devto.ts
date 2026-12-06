@@ -1,6 +1,6 @@
 /**
- * Articles published on DEV. Pulled at build time and revalidated hourly, so a
- * new post or an edit shows up within the hour, without a deploy; to skip
+ * Articles published on DEV. Pulled at build time and revalidated daily, so a
+ * new post or an edit shows up within the day, without a deploy; to skip
  * the wait, POST to /api/revalidate. Every page links back to the post on
  * DEV. Which copy is the original is decided on DEV: a post whose canonical
  * URL there points at this site is ours, and search engines are told so.
@@ -10,6 +10,7 @@ import { siteConfig } from "@/lib/site"
 
 const USER = "khaledsaeed18"
 const HOUR = 60 * 60
+const DAY = HOUR * 24
 /** Cache tag on every DEV request; /api/revalidate drops it on demand. */
 export const DEVTO_TAG = "devto"
 
@@ -114,12 +115,14 @@ export async function getArticles(): Promise<Article[]> {
     // DEV's CDN keeps a list response for days and only purges it when a
     // post in it changes, so a new post never reaches a URL that was cached
     // before it existed. Its cache key is the known parameters only, so the
-    // page size is what changes hourly: 100 to 999, always the whole list.
+    // page size is what changes: 100 to 999, always the whole list. It
+    // changes hourly, not daily, so a refresh asked for through
+    // /api/revalidate after a new post reads a list DEV has not cached.
     const size = 100 + (Math.floor(Date.now() / (HOUR * 1000)) % 900)
     const res = await fetch(
       `https://dev.to/api/articles?username=${USER}&per_page=${size}`,
       {
-        next: { revalidate: HOUR, tags: [DEVTO_TAG] },
+        next: { revalidate: DAY, tags: [DEVTO_TAG] },
         headers: { accept: "application/vnd.forem.api-v1+json" },
       }
     )
@@ -142,7 +145,7 @@ export async function getArticle(
     const res = await fetch(
       `https://dev.to/api/articles/${USER}/${meta.devSlug}`,
       {
-        next: { revalidate: HOUR, tags: [DEVTO_TAG] },
+        next: { revalidate: DAY, tags: [DEVTO_TAG] },
         headers: { accept: "application/vnd.forem.api-v1+json" },
       }
     )

@@ -38,9 +38,12 @@ export function Cover({
 
 export function CoverPlate({
   src,
+  sizes = "640px",
   className,
 }: {
   src: string
+  /** Width of the whole card, about 3.5 times the plate's. */
+  sizes?: string
   className?: string
 }) {
   return (
@@ -54,8 +57,7 @@ export function CoverPlate({
         alt=""
         width={W}
         height={H}
-        // the whole card is about 3.5 plates wide
-        sizes="640px"
+        sizes={sizes}
         className="absolute h-auto max-w-none"
         style={{
           width: `${(W / PLATE.w) * 100}%`,
