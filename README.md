@@ -101,6 +101,12 @@ Everything on the site is single-sourced in `lib/content`, and the public identi
 
 Deployed on Vercel. Security headers are set for every route in `next.config.ts`, the footer's edition is the build commit, and `pnpm audit --prod` should stay clean (patched transitive versions are pinned under `overrides` in `pnpm-workspace.yaml`).
 
+Articles are read from DEV and refreshed hourly, so a new post or an edit appears within the hour without a deploy. To refresh at once, set `REVALIDATE_SECRET` in the Vercel project and call:
+
+```sh
+curl -X POST https://khaledsaeed.tech/api/revalidate -H "Authorization: Bearer $REVALIDATE_SECRET"
+```
+
 ## Contributing
 
 Bug fixes, accessibility improvements, broken links and typos are welcome; read [CONTRIBUTING.md](CONTRIBUTING.md) first, and please open a discussion before proposing new features, redesigns or changes to personal content. Use the [issue tracker](https://github.com/KhaledSaeed18/khaledsaeed.tech/issues/new/choose) for problems with the site, follow the [Code of Conduct](CODE_OF_CONDUCT.md), and report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
