@@ -92,22 +92,31 @@ export async function LatestWriting({ index }: { index: number }) {
             >
               <Link
                 href={`/writing/${a.slug}`}
-                className="group block py-6 lg:py-7"
+                className="group flex items-center gap-6 py-6 lg:py-7"
               >
-                <p className="font-mono text-xs text-muted-foreground">
-                  {"// "}
-                  {kicker(a)}
-                </p>
-                <h3 className="mt-2.5 font-heading text-xl leading-snug font-medium tracking-tight text-balance transition-colors group-hover:text-brand sm:text-2xl">
-                  {a.title}
-                </h3>
-                <p className="mt-3 flex flex-wrap gap-x-4 font-mono text-xs text-muted-foreground">
-                  <span>{a.readingMinutes} min read</span>
-                  <span aria-hidden="true">/</span>
-                  <time dateTime={a.publishedAt}>
-                    {formatDate(a.publishedAt)}
-                  </time>
-                </p>
+                <div className="min-w-0 flex-1">
+                  <p className="font-mono text-xs text-muted-foreground">
+                    {"// "}
+                    {kicker(a)}
+                  </p>
+                  <h3 className="mt-2.5 font-heading text-xl leading-snug font-medium tracking-tight text-balance transition-colors group-hover:text-brand sm:text-2xl">
+                    {a.title}
+                  </h3>
+                  <p className="mt-3 flex flex-wrap gap-x-4 font-mono text-xs text-muted-foreground">
+                    <span>{a.readingMinutes} min read</span>
+                    <span aria-hidden="true">/</span>
+                    <time dateTime={a.publishedAt}>
+                      {formatDate(a.publishedAt)}
+                    </time>
+                  </p>
+                </div>
+                {a.cover && (
+                  <CoverPlate
+                    src={a.cover}
+                    sizes="320px"
+                    className="hidden w-20 shrink-0 sm:block"
+                  />
+                )}
               </Link>
             </li>
           ))}
