@@ -101,7 +101,7 @@ Everything on the site is single-sourced in `lib/content`, and the public identi
 
 Deployed on Vercel. Security headers are set for every route in `next.config.ts`, the footer's edition is the build commit, and `pnpm audit --prod` should stay clean (patched transitive versions are pinned under `overrides` in `pnpm-workspace.yaml`).
 
-Articles are read from DEV and refreshed hourly, so a new post or an edit appears within the hour without a deploy. To refresh at once, set `REVALIDATE_SECRET` in the Vercel project and call:
+Articles are read from DEV and refreshed daily, so a new post or an edit appears within the day without a deploy. To refresh at once, set `REVALIDATE_SECRET` in the Vercel project and call:
 
 ```sh
 curl -X POST https://khaledsaeed.tech/api/revalidate -H "Authorization: Bearer $REVALIDATE_SECRET"
