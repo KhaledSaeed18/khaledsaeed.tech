@@ -151,6 +151,21 @@ export function DiscordGlyph({ className }: GlyphProps) {
   )
 }
 
+/** A cut-paper tree: crown, bar, boughs and trunk. Hovered, the crown lifts and the boughs drop. */
+export function LinktreeGlyph({ className }: GlyphProps) {
+  return (
+    <Glyph name="linktree" className={className}>
+      <path className="g-crown" d="M6.75 8.5 L12 3.25 L17.25 8.5" />
+      <path d="M3.75 11.75 H20.25" />
+      <path
+        className="g-boughs"
+        d="M6.75 18.5 L10 15.25 M17.25 18.5 L14 15.25"
+      />
+      <path d="M12 14.75 V20.75" />
+    </Glyph>
+  )
+}
+
 /** An envelope. Hovered, the flap opens and a letter rises out of it. */
 export function MailGlyph({ className }: GlyphProps) {
   return (

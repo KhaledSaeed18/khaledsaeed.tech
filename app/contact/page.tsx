@@ -14,7 +14,7 @@ import { pageMeta } from "@/lib/metadata"
 export const metadata: Metadata = pageMeta({
   title: "Contact",
   description:
-    "How to reach Khaled Saeed (KhaledSaeed18): email at contact@khaledsaeed.tech, a booked call, or GitHub, LinkedIn, X, DEV and Discord.",
+    "How to reach Khaled Saeed (KhaledSaeed18): email at contact@khaledsaeed.tech, a booked call, or GitHub, LinkedIn, X, DEV, Discord and Linktree.",
   path: "/contact",
 })
 
@@ -26,6 +26,7 @@ const notes: Record<string, string> = {
   devto: "long-form articles",
   instagram: "life away from the editor",
   discord: "a direct message",
+  linktree: "every link on one card",
 }
 
 export default function ContactPage() {
