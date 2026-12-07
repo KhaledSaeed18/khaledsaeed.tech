@@ -1,6 +1,14 @@
 export type SocialLink = {
   /** Stable key used for icon mapping. */
-  key: "github" | "linkedin" | "x" | "instagram" | "devto" | "discord" | "email"
+  key:
+    | "github"
+    | "linkedin"
+    | "x"
+    | "instagram"
+    | "devto"
+    | "discord"
+    | "linktree"
+    | "email"
   /** Human label, e.g. for aria-label and tooltips. */
   label: string
   /** Handle shown on hover / for screen readers. */
@@ -118,6 +126,12 @@ export const socialLinks: SocialLink[] = [
     label: "Discord",
     handle: "khaledsaeed18",
     href: "https://discord.com/users/1496301841774805004",
+  },
+  {
+    key: "linktree",
+    label: "Linktree",
+    handle: "KhaledSaeed18",
+    href: "https://linktr.ee/KhaledSaeed18",
   },
   {
     key: "email",

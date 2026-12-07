@@ -78,6 +78,14 @@
   transform: scaleY(calc(1 - var(--on) * 0.6));
 }
 
+/* linktree: the crown lifts, the boughs drop */
+.glyph .g-crown {
+  transform: translateY(calc(var(--on) * -1.25px));
+}
+.glyph .g-boughs {
+  transform: translateY(calc(var(--on) * 0.75px));
+}
+
 /* mail: the flap opens, a letter rises out */
 .glyph .g-flap {
   transform-origin: center top;
