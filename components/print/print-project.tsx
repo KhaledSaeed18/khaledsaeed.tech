@@ -4,6 +4,7 @@ import * as React from "react"
 import { createPortal } from "react-dom"
 
 import { DitherObject } from "@/components/print/dither-object"
+import { orgs } from "@/lib/content/orgs"
 import { kindPhrase, type Project } from "@/lib/content/projects"
 import { siteConfig, socialLinks } from "@/lib/site"
 
@@ -111,6 +112,11 @@ export function PrintProject({ project: p }: { project: Project }) {
               <li>case study by {siteConfig.name}</li>
               <li>{link("email").handle}</li>
               <li>khaledsaeed.tech/work/{p.slug}</li>
+              {p.org && (
+                <li>
+                  part of {orgs[p.org].name}, github.com/{p.org}
+                </li>
+              )}
             </ul>
           </div>
         </header>

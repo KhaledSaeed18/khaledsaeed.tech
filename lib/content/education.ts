@@ -43,7 +43,7 @@ export type Education = {
 }
 
 /** Recorded date of the last meaningful change to this content. */
-export const educationUpdatedAt = "2026-10-11"
+export const educationUpdatedAt = "2026-12-10"
 
 export const education: Education[] = [
   {
@@ -60,7 +60,7 @@ export const education: Education[] = [
     current: true,
     summary:
       "The master's program in computer and communication engineering. My focus is machine learning and where it fits inside engineering systems, on a base of signal processing, digital communications and networks.",
-    note: "MCCE program. I also built and maintain the program's independent study hub.",
+    note: "MCCE program. I run MCCE Lab on GitHub for the open-source tools I build in it: the study hub, a thesis kit and a presentation kit.",
     studies: [
       "Machine learning and its applications in engineering systems",
       "Digital signal processing and digital communications",
@@ -77,7 +77,13 @@ export const education: Education[] = [
       "RTOS",
       "Digital Communication",
     ],
-    projects: ["mcce", "freertos-riscv"],
+    projects: [
+      "mcce",
+      "agentic-thesis-kit",
+      "deck-kit",
+      "freertos-riscv",
+      "eeng527-dsp",
+    ],
   },
   {
     slug: "bs-computer-engineering",

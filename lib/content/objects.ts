@@ -29,4 +29,5 @@ export const OBJECTS: ObjectKind[] = [
   "wave",
   "probe",
   "shares",
+  "book",
 ]

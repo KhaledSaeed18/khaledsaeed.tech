@@ -476,6 +476,33 @@ float oShares(vec3 p) {
   return min(d, mark);
 }
 
+float oBook(vec3 p) {
+  // the thesis held open: two pages in a shallow V over the boards, each
+  // ruled with lines of text, a ribbon marker out of the gutter, and a spark
+  // for the agents that help write it
+  vec3 q = p - vec3(0.0, 0.08, 0.0);
+  // one half, mirrored: x runs from the gutter out to the fore-edge
+  vec3 h = vec3(abs(q.x), q.y, q.z);
+  h.xz = rot(-0.34) * h.xz;
+  float page = sdBox(h - vec3(0.45, 0.0, 0.0), vec3(0.43, 0.6, 0.05));
+  float rows = abs(fract(h.y * 7.0 + 0.5) - 0.5) / 7.0 - 0.016;
+  float text = max(max(rows, abs(h.x - 0.45) - 0.3), abs(h.y + 0.04) - 0.44);
+  page = max(page, -max(text, 0.025 - h.z));
+  float board = sdBox(h - vec3(0.47, 0.0, -0.075), vec3(0.47, 0.65, 0.025));
+  float spine = sdBox(q - vec3(0.0, 0.0, -0.1), vec3(0.06, 0.65, 0.04));
+  // the ribbon, cut into a swallowtail at its end
+  vec3 r = q - vec3(0.1, -0.74, 0.07);
+  float ribbon = sdBox(r, vec3(0.09, 0.16, 0.015));
+  float notch = sd2Tri(r.xy, vec2(-0.11, -0.17), vec2(0.11, -0.17), vec2(0.0, -0.05));
+  ribbon = max(ribbon, -extrude(r, notch, 0.05));
+  // a four-point spark over the right page
+  vec3 k = q - vec3(0.78, 0.84, 0.3);
+  vec2 a = abs(k.xy);
+  float star = (min(a.x * 3.0 + a.y, a.y * 3.0 + a.x) - 0.26) / 3.2;
+  float spark = extrude(k, star, 0.04);
+  return min(min(min(page, board), spine), min(ribbon, spark));
+}
+
 float map(vec3 p) {
   if (u_obj == 0) return oTenants(p);
   if (u_obj == 1) return oPipeline(p);
@@ -500,7 +527,8 @@ float map(vec3 p) {
   if (u_obj == 20) return oBisect(p);
   if (u_obj == 21) return oWave(p);
   if (u_obj == 22) return oProbe(p);
-  return oShares(p);
+  if (u_obj == 23) return oShares(p);
+  return oBook(p);
 }
 
 float mapT(vec3 p, float ang) {
@@ -541,7 +569,7 @@ void main() {
   float f = floor(frag.x / u_cells);
   vec2 local = vec2(mod(frag.x, u_cells), frag.y) / u_cells - 0.5;
   // a gentle swing rather than a full spin, so flat objects never go edge-on
-  bool planar = u_obj == 0 || u_obj == 1 || u_obj == 2 || u_obj == 5 || u_obj == 7 || u_obj == 8 || u_obj == 9 || u_obj == 10 || u_obj == 11 || u_obj == 16 || u_obj == 17 || u_obj == 18 || u_obj == 20 || u_obj == 21 || u_obj == 22 || u_obj == 23;
+  bool planar = u_obj == 0 || u_obj == 1 || u_obj == 2 || u_obj == 5 || u_obj == 7 || u_obj == 8 || u_obj == 9 || u_obj == 10 || u_obj == 11 || u_obj == 16 || u_obj == 17 || u_obj == 18 || u_obj == 20 || u_obj == 21 || u_obj == 22 || u_obj == 23 || u_obj == 24;
   float ang = planar ? 0.3 + 0.36 * sin(f / u_frames * 2.0 * PI) : 0.55 + 0.55 * sin(f / u_frames * 2.0 * PI);
 
   // three-quarter view from slightly above

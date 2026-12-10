@@ -1,5 +1,6 @@
 import type * as React from "react"
 
+import { repoHref, type OrgLogin } from "@/lib/content/orgs"
 import type { LatestRelease, RepoFacts as Facts } from "@/lib/data/github"
 import { formatDate, formatNumber } from "@/lib/format"
 
@@ -12,10 +13,13 @@ import { formatDate, formatNumber } from "@/lib/format"
  */
 export function RepoFacts({
   repo,
+  org,
   facts,
   release,
 }: {
   repo: string
+  /** The organization that holds it; shown as "org/repo" so the owner reads at a glance. */
+  org?: OrgLogin
   facts: Facts
   release?: LatestRelease | null
 }) {
@@ -62,12 +66,12 @@ export function RepoFacts({
       <p className="flex items-baseline justify-between gap-4 font-mono text-xs text-muted-foreground">
         <span>on github</span>
         <a
-          href={`https://github.com/KhaledSaeed18/${repo}`}
+          href={repoHref(repo, org)}
           target="_blank"
           rel="noopener noreferrer"
           className="hit-area truncate transition-colors hover:text-foreground"
         >
-          {repo}
+          {org ? `${org}/${repo}` : repo}
         </a>
       </p>
       <dl className="mt-4 grid grid-cols-2 gap-px overflow-hidden border border-border bg-border sm:grid-cols-3 lg:grid-cols-2">

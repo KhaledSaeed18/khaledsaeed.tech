@@ -1,10 +1,13 @@
 import type { Metadata } from "next"
+import { Fragment } from "react"
 
 import { abs, BreadcrumbJsonLd, JsonLd, personRef } from "@/components/json-ld"
 import { FactStrip, type Fact } from "@/components/print/fact-strip"
 import { PageIntro } from "@/components/print/page-intro"
 import { WorkLedger } from "@/components/work/work-ledger"
+import { orgHref, orgList } from "@/lib/content/orgs"
 import { catalog, groupOrder, groups } from "@/lib/content/projects"
+import { repoKey } from "@/lib/content/orgs"
 import { getMyRepos } from "@/lib/data/github"
 import { formatNumber } from "@/lib/format"
 import { pageMeta } from "@/lib/metadata"
@@ -19,13 +22,17 @@ export const metadata: Metadata = pageMeta({
     "KhaledSaeed18",
     "open source portfolio",
     "case studies",
+    ...orgList.map((o) => o.name),
     ...groupOrder.map((g) => groups[g].title),
   ],
 })
 
 export default async function WorkPage() {
   const repos = await getMyRepos()
-  const stars = catalog.reduce((n, p) => n + (repos[p.repo]?.stars ?? 0), 0)
+  const stars = catalog.reduce(
+    (n, p) => n + (repos[repoKey(p.repo, p.org)]?.stars ?? 0),
+    0
+  )
   const languages = new Set(
     catalog.flatMap((p) =>
       p.stack.filter((s) =>
@@ -67,6 +74,19 @@ export default async function WorkPage() {
             >
               {siteConfig.username}
             </a>
+            {orgList.map((o) => (
+              <Fragment key={o.login}>
+                , with {o.holds} under{" "}
+                <a
+                  href={orgHref(o.login)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hit-area text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-brand"
+                >
+                  {o.name}
+                </a>
+              </Fragment>
+            ))}
             . Each job opens a case study: the problem, how it works, what was
             measured, the decisions behind it and how to try it.
           </>
@@ -92,6 +112,16 @@ export default async function WorkPage() {
           description: `Open-source projects by ${siteIdentity}, each with a case study.`,
           url: abs("/work"),
           author: personRef,
+          ...(orgList.length
+            ? {
+                mentions: orgList.map((o) => ({
+                  "@type": "Organization",
+                  "@id": abs(`/#${o.login}`),
+                  name: o.name,
+                  url: orgHref(o.login),
+                })),
+              }
+            : {}),
           mainEntity: {
             "@type": "ItemList",
             "@id": abs("/work#catalog"),

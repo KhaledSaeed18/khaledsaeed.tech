@@ -54,7 +54,7 @@ There are one or two others. They are left for you to find.
 - **The portrait** (`components/dither-character.tsx`) is a signed distance field raymarched in one WebGL2 fragment shader, dithered on the GPU, with adaptive quality tiers and a static fallback.
 - **The dither system** (`app/dither.css`) holds the 17 Bayer mask levels, the object sprites and the site's whole motion vocabulary: fades, short rises and nothing else, each with a reduced-motion fallback.
 - **Project objects** are 16-frame, 1-bit sprites rendered from signed distance fields in a dev-only studio.
-- **Live data** is fetched at build time and revalidated daily: articles from the DEV API and star counts from GitHub.
+- **Live data** is fetched at build time and revalidated daily: articles from the DEV API, and each project's stars, licence and latest release from GitHub, across my account and the organizations I run (listed in `lib/content/orgs.ts`).
 - **Social images** for every page and every quote card are drawn by `next/og` in the same type and colours.
 - **No analytics and no cookies.** Nothing about a visit is recorded.
 
