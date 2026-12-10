@@ -6,7 +6,12 @@ import { FactStrip, type Fact } from "@/components/print/fact-strip"
 import { PageIntro } from "@/components/print/page-intro"
 import { WorkLedger } from "@/components/work/work-ledger"
 import { orgHref, orgList } from "@/lib/content/orgs"
-import { catalog, groupOrder, groups } from "@/lib/content/projects"
+import {
+  catalog,
+  catalogPhrase,
+  groupOrder,
+  groups,
+} from "@/lib/content/projects"
 import { repoKey } from "@/lib/content/orgs"
 import { getMyRepos } from "@/lib/data/github"
 import { formatNumber } from "@/lib/format"
@@ -15,7 +20,7 @@ import { siteConfig, siteIdentity } from "@/lib/site"
 
 export const metadata: Metadata = pageMeta({
   title: "Work",
-  description: `${catalog.length} open-source projects by ${siteIdentity}, each with a case study: multi-tenant platforms, developer CLIs, native macOS apps, Linux system tools and embedded systems.`,
+  description: `${catalog.length} open-source projects by ${siteIdentity}, each with a case study: ${catalogPhrase}.`,
   path: "/work",
   keywords: [
     "Khaled Saeed projects",

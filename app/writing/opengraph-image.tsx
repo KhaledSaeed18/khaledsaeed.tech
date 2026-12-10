@@ -8,8 +8,7 @@ export default function Image() {
   return ogCard({
     eyebrow: "khaledsaeed.tech / writing",
     title: "Writing",
-    subtitle:
-      "Practical write-ups on authentication, rendering and architecture.",
+    subtitle: "Practical write-ups on building software, published here first.",
     art: { src: "character.png", width: 374, height: 423 },
   })
 }
