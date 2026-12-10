@@ -31,6 +31,7 @@ export type ObjectKind =
   | "wave"
   | "probe"
   | "shares"
+  | "book"
 
 /** Card stock a project is printed on. Ink is always a near-black of the same hue. */
 export type Stock = "terracotta" | "teal" | "bone" | "stone"
@@ -1823,7 +1824,220 @@ export const projects: Project[] = [
         a: "On-screen content never changes without approval. Text an agent is unsure about is marked, and a marked slide fails the lint until you resolve it.",
       },
     ],
-    related: ["dotclaude", "mcce"],
+    related: ["agentic-thesis-kit", "dotclaude", "mcce"],
+  },
+  {
+    slug: "agentic-thesis-kit",
+    name: "agentic-thesis-kit",
+    updatedAt: "2026-12-10",
+    tagline:
+      "Agent skills that take a thesis from the first idea to the finished report, in the university's own Word template.",
+    search: {
+      title: "agentic-thesis-kit: AI agent skills for writing a thesis in Word",
+      description:
+        "An open-source Claude Code plugin that takes a thesis from topic ideas to the finished Word report, with every citation checked and every result traced to its run.",
+    },
+    summary:
+      "A Claude Code plugin of thirteen agent skills for students writing a thesis. It checks topic ideas against recent papers, writes the proposal, searches and verifies the literature, drafts chapters from checked sources, records experiments and plots from them, keeps the supervisor's feedback as rules, and builds the report in the university's Word template through Word itself. Every step ends with a check, and the choices stay with the students.",
+    year: 2026,
+    group: "tools",
+    kind: "AI thesis toolkit",
+    object: "book",
+    stock: "terracotta",
+    stack: [
+      "Python",
+      "Claude Code",
+      "Agent Skills",
+      "Microsoft Word COM",
+      "PyMuPDF",
+      "OpenAlex",
+      "Crossref",
+      "matplotlib",
+    ],
+    repo: "agentic-thesis-kit",
+    org: "mcce-lab",
+    links: [
+      { label: "Source", href: lab("agentic-thesis-kit") },
+      { label: "Install", href: `${lab("agentic-thesis-kit")}#install` },
+      {
+        label: "Demo thesis",
+        href: `${lab("agentic-thesis-kit")}/tree/main/examples/demo-thesis`,
+      },
+      {
+        label: "Decisions",
+        href: `${lab("agentic-thesis-kit")}/blob/main/docs/decisions.md`,
+      },
+      {
+        label: "Changelog",
+        href: `${lab("agentic-thesis-kit")}/blob/main/CHANGELOG.md`,
+      },
+    ],
+    status: "Released, Apache 2.0 licensed",
+    platform:
+      "Windows with desktop Microsoft Word, Python 3.11 or later and Claude Code",
+    audience: "students writing a thesis, starting with the LIU MCCE program",
+    plain:
+      "A thesis means finding a topic, reading dozens of papers, running experiments, keeping up with a supervisor and finally fighting the university's Word template. This kit gives an AI assistant careful steps for each part: it checks that every source is real and every number matches where it came from, and it lays the report out in the official template. The students still make every choice, and the drafts mark the places only they can fill.",
+    proof: [
+      {
+        value: "13",
+        label: "skills, from topic ideas to the report",
+        note: "each one a /thesis: command; presentation and defense come later",
+      },
+      {
+        value: "176",
+        label: "unit tests",
+        note: "v0.5.1, run with no network: a fake one answers with trimmed real records",
+      },
+      {
+        value: "7",
+        label: "real sources in the demo thesis",
+        note: "each checked against its crossref, datacite or arxiv record",
+      },
+      {
+        value: "56",
+        label: "decisions recorded with their reasons",
+        note: "docs/decisions.md, never rewritten, only replaced",
+      },
+    ],
+    problem:
+      "A thesis is a year of small steps that each fail in their own way: a topic someone already did, a citation that does not exist, a number copied wrong, a supervisor's comment lost in an email, and a report that breaks the template the week it is due. General AI writing tools make the second and third worse. I wanted help that checks its own work, leaves the judgement with the students and gets the Word template right.",
+    approach: [
+      {
+        title: "Thirteen skills, one per stage",
+        body: "ideate checks topic candidates against recent papers and the program's topic checks, proposal writes the proposal, literature searches, screens and takes notes with exact pages, write drafts chapters from those notes, experiments and figures record runs and plot them, supervisor and progress keep the exchanges with the supervisor, and report builds the document. Each is one /thesis: command or a plain request, and a student can start at any stage.",
+      },
+      {
+        title: "Every citation from a checked record",
+        body: "Sources come from open scholarly services: OpenAlex to search, the DOI's registration agency for the record of truth, arXiv and Europe PMC for text. Each bib entry is written from that record and never typed, retracted papers are flagged, and every number in a cited sentence has to be found in the source with its page. The kit never calls a topic novel; it says which searches found nothing.",
+      },
+      {
+        title: "Every result from a recorded run",
+        body: "The experiment plan is agreed before any run. Each run gets one read-only folder with its command, the code's commit, the data's hashes, the environment, the log and the metrics, and failed runs stay. A result in a draft carries its run or comes from a table made from the runs, and a check compares them at the precision printed. Figures are made by scripts with a record of their inputs, so a stale one is caught.",
+      },
+      {
+        title: "Word does the formatting",
+        body: "The report engine drives desktop Word through its object model, so styles, captions, cross-references and the IEEE reference list are Word's own fields. It never edits a .docx file's internals or the template, audits the report against a read-only copy of it, and saves dated snapshots with PDF pages to look at.",
+      },
+      {
+        title: "Universities in packs, the supervisor in rules",
+        body: "Everything that belongs to one program, its template, chapters, deliverables, grading and rules, sits in a pack; the first is LIU's MCCE program. A supervisor's feedback becomes a rule only after the students agree, with the skills it applies to and how it is checked, and every other skill reads it. The kit drafts messages to the supervisor and never sends them.",
+      },
+    ],
+    highlights: [
+      "Thirteen skills from topic ideas to the finished report, as /thesis: commands or plain requests",
+      "Citations from checked records, retractions flagged, every number matched to its page",
+      "Experiment runs kept read-only, failed ones included, and results checked against them",
+      "The report built by Word itself in the university's template, then audited before hand-in",
+      "Supervisor feedback kept as rules the other skills follow, and a weekly progress summary with evidence",
+      "A safety hook that keeps the template, snapshots, returned files and recorded runs read-only",
+      "A fictional demo thesis on real, checked sources that shows every skill's output",
+    ],
+    decisions: [
+      {
+        chose: "driving Word through its object model",
+        over: "editing the .docx files directly",
+        why: "Word's own fields, captions, cross-references and lists stay correct, and the template is never touched. The cost is Windows and desktop Word only, for now.",
+      },
+      {
+        chose: "a plugin the students install",
+        over: "a repository they clone",
+        why: "Cloning mixes the kit with the thesis: every update becomes a merge conflict, and a thesis can end up in a public fork. The workspace the kit creates is the students' own and an update never overwrites it.",
+      },
+      {
+        chose: "university rules in packs",
+        over: "a kit written around one program",
+        why: "The core holds nothing specific to LIU, so another program is a new pack with its template and rules. The first pack still had to be written by hand from the public thesis guide.",
+      },
+      {
+        chose: "open scholarly services with a generic user agent",
+        over: "search engines, and services that want an email address",
+        why: "OpenAlex, Crossref, DataCite, arXiv and Europe PMC need no login, so no student's details leave the machine. Answers are cached in the workspace; the cost is OpenAlex's small free daily budget, about 100 searches.",
+      },
+      {
+        chose: "Apache 2.0",
+        over: "a copyleft licence",
+        why: "A department can adapt the kit freely, the NOTICE file keeps the attribution through forks, and the licence carries a patent grant. University templates shipped in packs stay their universities' own.",
+      },
+    ],
+    install: [
+      {
+        label: "install the plugin in claude code",
+        command:
+          "/plugin install thesis --marketplace mcce-lab/agentic-thesis-kit",
+        note: "needs windows, desktop word and python 3.11 or later",
+      },
+      {
+        label: "or from a terminal",
+        command:
+          "claude plugin marketplace add mcce-lab/agentic-thesis-kit && claude plugin install thesis@agentic-thesis-kit",
+      },
+      {
+        label: "start a thesis",
+        command: "/thesis:start",
+        note: "in an empty folder opened in claude code; /thesis:doctor checks the machine first",
+      },
+      {
+        label: "the skills alone, for other agents",
+        command: "npx skills add mcce-lab/agentic-thesis-kit",
+        note: "without the engine or the safety hook, so most skills still need the plugin",
+      },
+    ],
+    timeline: [
+      {
+        date: "2026-12-06",
+        title: "v0.1.0",
+        body: "Foundations: a thesis workspace, the doctor and status checks, and write and report, a chapter drafted from its sources, placed in the LIU template through Word and audited. The self-test passed 51 of 51 checks.",
+      },
+      {
+        date: "2026-12-06",
+        title: "v0.2.0",
+        body: "Literature: literature and audit, searching, screening, legal open copies and notes with pages; every bib entry written from its registered record and every number checked against its source.",
+      },
+      {
+        date: "2026-12-06",
+        title: "v0.3.0",
+        body: "Ideas and proposal: three to five topic candidates checked against recent papers and the program's topic checks, then the proposal in the program's sections.",
+      },
+      {
+        date: "2026-12-07",
+        title: "v0.4.0",
+        body: "Supervisor and progress: one record per exchange, feedback turned into rules after the students agree, and a weekly summary with evidence for every item.",
+      },
+      {
+        date: "2026-12-07",
+        title: "v0.5.0",
+        body: "Experiments and figures: a plan before the runs, one read-only folder per run, results checked against the runs, and figures made by scripts with a record of their inputs.",
+      },
+      {
+        date: "2026-12-07",
+        title: "v0.5.1",
+        body: "Table header rows marked for screen readers, every chapter of the LIU template placeable, and the repository's contributing guide, accessibility statement and issue forms.",
+      },
+    ],
+    faq: [
+      {
+        q: "Does it write the thesis for the students?",
+        a: "No. It finds and checks sources, keeps the numbers honest and gets the format right. Choices and judgement stay with the students, the drafts mark the places only they can fill, and the kit follows the university's policy on AI use rather than trying to fool AI detectors.",
+      },
+      {
+        q: "Can it invent a citation or a result?",
+        a: "Every citation points to a source the kit found and checked against its registered record, and every result to a recorded run. A number in a cited sentence has to be found in the source, with its page, or the audit reports it.",
+      },
+      {
+        q: "Is it only for LIU?",
+        a: "No. The kit holds nothing specific to one university; LIU's MCCE program is the first pack. Another program needs its template and rules as a new pack, and the issue tracker has a form for proposing one.",
+      },
+      {
+        q: "Does it run on a Mac or with Google Docs?",
+        a: "Not yet. The report engine drives desktop Microsoft Word on Windows. The skills are plain Agent Skills that other agents can load, but most of them call the engine, which needs the plugin.",
+      },
+      {
+        q: "Does it send anything on the students' behalf?",
+        a: "No. It drafts messages to the supervisor and the students send them. Scholarly services get a generic user agent that names the kit, never a student, and their answers are cached in the workspace.",
+      },
+    ],
+    related: ["deck-kit", "mcce", "dotclaude"],
   },
   {
     slug: "dotclaude",
@@ -2266,7 +2480,7 @@ export const projects: Project[] = [
         a: "Yes. The send material form on GitHub takes the course, the term and the files or a shared link, and everything sent is reviewed before it reaches the index and the Drive folders. Without a GitHub account, the site's contact page does the same.",
       },
     ],
-    related: ["deck-kit", "freertos-riscv"],
+    related: ["agentic-thesis-kit", "deck-kit", "freertos-riscv"],
   },
   {
     slug: "jwt-toolkit",
