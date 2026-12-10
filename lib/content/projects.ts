@@ -2045,7 +2045,7 @@ export const projects: Project[] = [
   {
     slug: "mcce",
     name: "MCCE",
-    updatedAt: "2026-12-03",
+    updatedAt: "2026-12-10",
     tagline:
       "The study hub for my master's program: every course file, past exam and planner in one index.",
     summary:
@@ -2065,9 +2065,14 @@ export const projects: Project[] = [
       "PWA",
     ],
     repo: "mcce",
+    org: "mcce-lab",
     links: [
       { label: "Live site", href: "https://mcce.khaledsaeed.tech" },
-      { label: "Source", href: gh("mcce") },
+      { label: "Source", href: lab("mcce") },
+      {
+        label: "Send material",
+        href: `${lab("mcce")}/issues/new?template=send_material.yml`,
+      },
     ],
     featured: true,
     platform: "Any browser; installable as a PWA; hosted on Cloudflare Workers",
@@ -2123,6 +2128,7 @@ export const projects: Project[] = [
       "GPA projection, tuition planner and a prerequisite roadmap",
       "In-browser PDF editor for any indexed file",
       "Installable PWA that works offline, on Cloudflare Workers",
+      "A send material form for students to add course files, reviewed before they are indexed",
     ],
     decisions: [
       {
@@ -2232,6 +2238,11 @@ export const projects: Project[] = [
         title: "Drive folders page and a larger index",
         body: "A standalone page lists every semester folder with a share button, and the PDF editor's text tool was rebuilt. The index reached 976 files and 290 folders, with 798 tests behind it.",
       },
+      {
+        date: "2026-12-07",
+        title: "Moved to MCCE Lab",
+        body: "The repository moved from my account to the MCCE Lab organization, with agentic-thesis-kit and deck-kit beside it. The site took its own mark in the lab's icon family, a browser window with a globe, and the issue tracker gained a send material form, so any student can add course files or flag a broken one.",
+      },
     ],
     faq: [
       {
@@ -2249,6 +2260,10 @@ export const projects: Project[] = [
       {
         q: "Is my GPA data sent anywhere?",
         a: "No. Entries stay in the browser. A share link encodes them in the address so you can send it to someone.",
+      },
+      {
+        q: "Can I add course files?",
+        a: "Yes. The send material form on GitHub takes the course, the term and the files or a shared link, and everything sent is reviewed before it reaches the index and the Drive folders. Without a GitHub account, the site's contact page does the same.",
       },
     ],
     related: ["deck-kit", "freertos-riscv"],
