@@ -1,11 +1,18 @@
 /**
  * Live numbers from GitHub, fetched at build time and revalidated daily.
  * Every call degrades to a sensible fallback so a rate limit or an outage
- * never breaks a page. One list call covers every repository, so the site
- * stays well inside the unauthenticated rate limit.
+ * never breaks a page. One list call per account (mine, and each
+ * organization I run) covers every repository, so the site stays well inside
+ * the unauthenticated rate limit.
  */
 
-const USER = "KhaledSaeed18"
+import {
+  GITHUB_USER,
+  orgList,
+  ownerOf,
+  type OrgLogin,
+} from "@/lib/content/orgs"
+
 const DAY = 60 * 60 * 24
 
 const headers: HeadersInit = {
@@ -54,13 +61,22 @@ export type RepoFacts = {
   license: string | null
 }
 
-/** Facts for my own repositories, keyed by repo name. */
+/**
+ * Facts for the repositories I own, under my account and under my
+ * organizations, keyed by `repoKey`. An account whose list call fails is
+ * left out, so its case studies drop the live cells rather than the page.
+ */
 export async function getMyRepos(): Promise<Record<string, RepoFacts>> {
-  const repos = await gh<Repo[]>(`/users/${USER}/repos?per_page=100&type=owner`)
+  const lists = await Promise.all([
+    gh<Repo[]>(`/users/${GITHUB_USER}/repos?per_page=100&type=owner`),
+    ...orgList.map((o) =>
+      gh<Repo[]>(`/orgs/${o.login}/repos?per_page=100&type=public`)
+    ),
+  ])
   const out: Record<string, RepoFacts> = {}
-  for (const r of repos ?? []) {
+  for (const r of lists.flatMap((l) => l ?? [])) {
     if (r.fork) continue
-    out[r.name] = {
+    out[r.full_name.toLowerCase()] = {
       stars: r.stargazers_count,
       forks: r.forks_count,
       openIssues: r.open_issues_count,
@@ -105,9 +121,11 @@ export type LatestRelease = {
  * that the repository does not carry.
  */
 export async function getLatestRelease(
-  repo: string
+  repo: string,
+  org?: OrgLogin
 ): Promise<LatestRelease | null> {
-  const rel = await gh<Release>(`/repos/${USER}/${repo}/releases/latest`)
+  const owner = ownerOf(org)
+  const rel = await gh<Release>(`/repos/${owner}/${repo}/releases/latest`)
   if (rel && !rel.draft) {
     return {
       tag: rel.tag_name,
@@ -116,24 +134,16 @@ export async function getLatestRelease(
       tagOnly: false,
     }
   }
-  const tags = await gh<Tag[]>(`/repos/${USER}/${repo}/tags?per_page=1`)
+  const tags = await gh<Tag[]>(`/repos/${owner}/${repo}/tags?per_page=1`)
   const tag = tags?.[0]
   if (!tag) return null
   const commit = await gh<{ commit: { committer: { date: string } } }>(
-    `/repos/${USER}/${repo}/commits/${tag.commit.sha}`
+    `/repos/${owner}/${repo}/commits/${tag.commit.sha}`
   )
   return {
     tag: tag.name,
-    url: `https://github.com/${USER}/${repo}/releases/tag/${tag.name}`,
+    url: `https://github.com/${owner}/${repo}/releases/tag/${tag.name}`,
     publishedAt: commit?.commit.committer.date ?? null,
     tagOnly: true,
   }
-}
-
-/** Star counts for my own repositories, keyed by repo name. */
-export async function getMyStars(): Promise<Record<string, number>> {
-  const repos = await getMyRepos()
-  return Object.fromEntries(
-    Object.entries(repos).map(([name, r]) => [name, r.stars])
-  )
 }

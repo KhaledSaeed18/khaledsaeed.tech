@@ -1,5 +1,6 @@
 import type * as React from "react"
 
+import { repoHref, repoKey, type OrgLogin } from "@/lib/content/orgs"
 import type { Repository } from "@/lib/content/projects"
 import type { LatestRelease, RepoFacts } from "@/lib/data/github"
 import { formatDate, formatNumber } from "@/lib/format"
@@ -12,17 +13,22 @@ import { formatDate, formatNumber } from "@/lib/format"
  */
 export function Repositories({
   repos,
+  org,
   facts,
   releases,
 }: {
   repos: Repository[]
+  /** The organization that holds them, when it is not my account. */
+  org?: OrgLogin
+  /** Live facts keyed by `repoKey`. */
   facts: Record<string, RepoFacts>
+  /** Latest releases keyed by repository name. */
   releases: Record<string, LatestRelease | null>
 }) {
   return (
     <ol>
       {repos.map((r, i) => {
-        const live = facts[r.repo]
+        const live = facts[repoKey(r.repo, org)]
         const release = releases[r.repo]
         const cells: [string, React.ReactNode][] = live
           ? [
@@ -64,7 +70,7 @@ export function Repositories({
                 <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
                   <p className="font-medium">{r.role}</p>
                   <a
-                    href={`https://github.com/KhaledSaeed18/${r.repo}`}
+                    href={repoHref(r.repo, org)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="hit-area truncate font-mono text-xs text-muted-foreground transition-colors hover:text-foreground"

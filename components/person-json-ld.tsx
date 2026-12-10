@@ -5,6 +5,7 @@ import {
   currentRole,
   employers,
 } from "@/lib/content/experience"
+import { orgHref, orgList } from "@/lib/content/orgs"
 import { sameAs, siteConfig } from "@/lib/site"
 
 /**
@@ -48,12 +49,28 @@ export function PersonJsonLd() {
         hasCredential: education.map((e) => ({
           "@id": abs(`/about/education#${e.slug}`),
         })),
+        // organizations I founded and run on GitHub
+        memberOf: orgList.map((o) => ({
+          "@id": `${siteConfig.url}/#${o.login}`,
+        })),
         sameAs,
         address: {
           "@type": "PostalAddress",
           addressCountry: siteConfig.location,
         },
       },
+      ...orgList.map((o) => ({
+        "@type": "Organization",
+        "@id": `${siteConfig.url}/#${o.login}`,
+        name: o.name,
+        alternateName: o.login,
+        description: o.description,
+        url: orgHref(o.login),
+        ...(o.site ? { sameAs: [o.site] } : {}),
+        foundingDate: o.founded,
+        founder: { "@id": personId },
+        member: { "@id": personId },
+      })),
       {
         "@type": "WebSite",
         "@id": `${siteConfig.url}/#website`,

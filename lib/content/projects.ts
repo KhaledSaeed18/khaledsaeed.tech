@@ -4,6 +4,8 @@
  * no em dashes, no emoji.
  */
 
+import { repoHref, type OrgLogin } from "@/lib/content/orgs"
+
 export type ObjectKind =
   | "tenants"
   | "pipeline"
@@ -56,8 +58,14 @@ export type Project = {
   object: ObjectKind
   stock: Stock
   stack: string[]
-  /** GitHub repository name under KhaledSaeed18, used for live stars. */
+  /** GitHub repository name, under `org` or my account; used for live facts. */
   repo: string
+  /**
+   * The GitHub organization that holds the repository (and every one in
+   * `repos`), when it is not my personal account. The case study links the
+   * organization and lists its other projects.
+   */
+  org?: OrgLogin
   links: { label: string; href: string }[]
   problem: string
   approach: { title: string; body: string }[]
@@ -127,7 +135,7 @@ export type Screen = {
 }
 
 export type Repository = {
-  /** Repository name under KhaledSaeed18: "yalla-learn-backend". */
+  /** Repository name, under the project's account: "yalla-learn-backend". */
   repo: string
   /** Its part in the project, sentence case: "The API every client talks to". */
   role: string
@@ -186,7 +194,7 @@ export const groups: Record<ProjectGroup, { title: string; blurb: string }> = {
   },
 }
 
-const gh = (repo: string) => `https://github.com/KhaledSaeed18/${repo}`
+const gh = repoHref
 
 export const projects: Project[] = [
   {
@@ -5271,6 +5279,10 @@ export const groupOrder: ProjectGroup[] = [
 export const catalog = groupOrder.flatMap((g) =>
   projects.filter((p) => p.group === g)
 )
+
+/** The projects an organization holds, in catalogue order. */
+export const projectsInOrg = (org: OrgLogin) =>
+  catalog.filter((p) => p.org === org)
 
 export function getProject(slug: string) {
   return projects.find((p) => p.slug === slug)

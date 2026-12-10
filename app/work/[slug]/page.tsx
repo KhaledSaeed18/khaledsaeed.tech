@@ -16,6 +16,7 @@ import { SheetLink } from "@/components/print/sheet-link"
 import { ContactSheet } from "@/components/home/contact-sheet"
 import { Decisions } from "@/components/work/decisions"
 import { Faq } from "@/components/work/faq"
+import { OrgProjects } from "@/components/work/org-projects"
 import { PlainWords } from "@/components/work/plain-words"
 import { ProjectRows } from "@/components/work/project-rows"
 import { RepoFacts } from "@/components/work/repo-facts"
@@ -30,9 +31,11 @@ import {
   kindPhrase,
   projects,
   projectsBySlug,
+  projectsInOrg,
   withArticle,
   type Project,
 } from "@/lib/content/projects"
+import { orgHref, orgs, repoHref, repoKey } from "@/lib/content/orgs"
 import { getLatestRelease, getMyRepos } from "@/lib/data/github"
 import { pageMeta } from "@/lib/metadata"
 import { formatNumber } from "@/lib/format"
@@ -126,23 +129,47 @@ export default async function ProjectPage({
 
   const [repos, release, ...partReleases] = await Promise.all([
     getMyRepos(),
-    getLatestRelease(p.repo),
-    ...(p.repos ?? []).map((r) => getLatestRelease(r.repo)),
+    getLatestRelease(p.repo, p.org),
+    ...(p.repos ?? []).map((r) => getLatestRelease(r.repo, p.org)),
   ])
-  const repo = repos[p.repo]
+  const repo = repos[repoKey(p.repo, p.org)]
   const releases = Object.fromEntries(
     (p.repos ?? []).map((r, k) => [r.repo, partReleases[k]])
   )
   const i = catalog.indexOf(p)
   const next = catalog[(i + 1) % catalog.length]
   const prev = catalog[(i - 1 + catalog.length) % catalog.length]
-  const related = p.related ? projectsBySlug(p.related) : []
+  const org = p.org ? orgs[p.org] : undefined
+  const siblings = p.org
+    ? projectsInOrg(p.org).filter((s) => s.slug !== p.slug)
+    : []
+  // the lab section already lists its own projects, so related skips them
+  const related = (p.related ? projectsBySlug(p.related) : []).filter(
+    (r) => !siblings.includes(r)
+  )
+  const relatedLd = p.related ? projectsBySlug(p.related) : []
   const version = versionOf(p, release)
 
   const facts: Fact[] = [
     ["year", p.year],
     ["type", p.kind.toLowerCase()],
     ["group", groups[p.group].title.toLowerCase()],
+    ...(org
+      ? ([
+          [
+            "part of",
+            <a
+              key="org"
+              href={orgHref(org.login)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hit-area underline decoration-border underline-offset-4 transition-colors hover:decoration-brand"
+            >
+              {org.name.toLowerCase()}
+            </a>,
+          ],
+        ] as Fact[])
+      : []),
     ...(p.status ? ([["status", p.status.toLowerCase()]] as Fact[]) : []),
     ...(p.stat
       ? ([[p.stat.label, p.stat.value]] as Fact[])
@@ -286,7 +313,12 @@ export default async function ProjectPage({
             label="repositories"
             meta={`${p.repos.length} on github`}
           >
-            <Repositories repos={p.repos} facts={repos} releases={releases} />
+            <Repositories
+              repos={p.repos}
+              org={p.org}
+              facts={repos}
+              releases={releases}
+            />
           </Block>
         )}
 
@@ -354,7 +386,12 @@ export default async function ProjectPage({
                 </ul>
               </div>
               {repo && (
-                <RepoFacts repo={p.repo} facts={repo} release={release} />
+                <RepoFacts
+                  repo={p.repo}
+                  org={p.org}
+                  facts={repo}
+                  release={release}
+                />
               )}
             </div>
           </div>
@@ -373,6 +410,16 @@ export default async function ProjectPage({
         {p.faq && (
           <Block index={index()} label="questions">
             <Faq faq={p.faq} />
+          </Block>
+        )}
+
+        {org && (
+          <Block
+            index={index()}
+            label={org.name.toLowerCase()}
+            meta={`${siblings.length + 1} projects under github.com/${org.login}`}
+          >
+            <OrgProjects org={org} project={p} siblings={siblings} />
           </Block>
         )}
 
@@ -414,7 +461,7 @@ export default async function ProjectPage({
           description: p.summary,
           abstract: p.plain,
           url: abs(`/work/${p.slug}`),
-          codeRepository: `https://github.com/KhaledSaeed18/${p.repo}`,
+          codeRepository: repoHref(p.repo, p.org),
           ...(languagesOf(p).length
             ? { programmingLanguage: languagesOf(p) }
             : {}),
@@ -438,6 +485,16 @@ export default async function ProjectPage({
           dateModified: p.updatedAt ?? p.timeline?.at(-1)?.date,
           creativeWorkStatus: p.status,
           isPartOf: { "@id": abs("/work#catalog") },
+          ...(org
+            ? {
+                sourceOrganization: {
+                  "@type": "Organization",
+                  "@id": abs(`/#${org.login}`),
+                  name: org.name,
+                  url: orgHref(org.login),
+                },
+              }
+            : {}),
           isAccessibleForFree: true,
           author: personRef,
           creator: personRef,
@@ -471,11 +528,13 @@ export default async function ProjectPage({
                 },
               }
             : {}),
-          ...(related.length
+          ...(relatedLd.length || siblings.length
             ? {
-                isRelatedTo: related.map((r) => ({
-                  "@id": abs(`/work/${r.slug}#project`),
-                })),
+                isRelatedTo: [...new Set([...relatedLd, ...siblings])].map(
+                  (r) => ({
+                    "@id": abs(`/work/${r.slug}#project`),
+                  })
+                ),
               }
             : {}),
           ...(p.timeline?.length

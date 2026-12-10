@@ -15,7 +15,8 @@ import {
   spanOf,
 } from "@/lib/content/experience"
 import { about, principles } from "@/lib/content/profile"
-import { groups, projects } from "@/lib/content/projects"
+import { orgHref, orgList, orgs, repoHref } from "@/lib/content/orgs"
+import { groups, projects, projectsInOrg } from "@/lib/content/projects"
 import { getArticle, getArticles } from "@/lib/data/devto"
 import { formatMonth } from "@/lib/format"
 import { standfirst } from "@/lib/writing"
@@ -49,6 +50,16 @@ ${about.paragraphs.join("\n\n")}
 
 - Online identity: ${siteConfig.username} is ${siteConfig.name}'s primary public username, used on GitHub and other platforms. These names refer to the same person.
 - GitHub: https://github.com/${siteConfig.username}
+${orgList
+  .map(
+    (o) =>
+      `- GitHub organization: ${o.name} (${orgHref(o.login)}), founded and run by ${siteConfig.name} since ${formatMonth(o.founded.slice(0, 7))}. ${o.description} Projects: ${projectsInOrg(
+        o.login
+      )
+        .map((p) => p.name)
+        .join(", ")}.`
+  )
+  .join("\n")}
 - Role: ${siteConfig.role}, based in ${siteConfig.location}
 - Employment: ${currentRole.title} at ${currentCompany.name}${currentCompany.url ? ` (${currentCompany.url})` : ""} since ${formatMonth(currentRole.start)}. Previously ${experience
     .filter((c) => c !== currentCompany)
@@ -87,6 +98,8 @@ ${(Object.keys(groups) as (keyof typeof groups)[])
             `- [${p.name}](${url(`/work/${p.slug}`)}): ${p.tagline}` +
             (p.plain ? ` ${p.plain}` : "") +
             ` Stack: ${p.stack.join(", ")}.` +
+            ` Source: ${repoHref(p.repo, p.org)}.` +
+            (p.org ? ` Part of ${orgs[p.org].name} (${orgHref(p.org)}).` : "") +
             (p.status ? ` Status: ${p.status}.` : "") +
             (p.audience ? ` For: ${p.audience}.` : "") +
             (p.proof
