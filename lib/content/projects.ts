@@ -195,6 +195,7 @@ export const groups: Record<ProjectGroup, { title: string; blurb: string }> = {
 }
 
 const gh = repoHref
+const lab = (repo: string) => repoHref(repo, "mcce-lab")
 
 export const projects: Project[] = [
   {
@@ -1604,7 +1605,7 @@ export const projects: Project[] = [
   {
     slug: "deck-kit",
     name: "deck-kit",
-    updatedAt: "2026-12-03",
+    updatedAt: "2026-12-10",
     tagline:
       "HTML slides, a synced presenter view and one file that runs with Wi-Fi off.",
     summary:
@@ -1624,16 +1625,21 @@ export const projects: Project[] = [
       "Biome",
     ],
     repo: "deck-kit",
+    org: "mcce-lab",
     links: [
-      { label: "Source and template", href: gh("deck-kit") },
+      { label: "Source and template", href: lab("deck-kit") },
+      {
+        label: "Use this template",
+        href: "https://github.com/new?template_name=deck-kit&template_owner=mcce-lab",
+      },
       {
         label: "Authoring guide",
-        href: `${gh("deck-kit")}/blob/main/docs/authoring.md`,
+        href: `${lab("deck-kit")}/blob/main/docs/authoring.md`,
       },
-      { label: "Example decks", href: `${gh("deck-kit")}/tree/main/examples` },
+      { label: "Example decks", href: `${lab("deck-kit")}/tree/main/examples` },
       {
         label: "v1.3.0 release",
-        href: `${gh("deck-kit")}/releases/tag/v1.3.0`,
+        href: `${lab("deck-kit")}/releases/tag/v1.3.0`,
       },
     ],
     status: "Released, MIT licensed",
@@ -1792,6 +1798,11 @@ export const projects: Project[] = [
         date: "2026-11-03",
         title: "v1.3.0",
         body: "A laser pointer on the L key: a red dot with a short fading trail that rings the block under it, and can be driven from the presenter window. The idle cursor now hides itself.",
+      },
+      {
+        date: "2026-12-07",
+        title: "Moved to MCCE Lab",
+        body: "The repository moved from my account to the MCCE Lab organization, beside MCCE and agentic-thesis-kit. It took its own icon in the lab's family, a slide with a play mark, and its links and template button now point there. The engine is unchanged since v1.3.0.",
       },
     ],
     faq: [
@@ -3482,7 +3493,8 @@ export const projects: Project[] = [
       },
       {
         value: "65,536",
-        label: "inputs on which the branch-free multiply equals the textbook one",
+        label:
+          "inputs on which the branch-free multiply equals the textbook one",
         note: "every pair of bytes, theorem GF256.mul_eq_mulSpec",
       },
       {
