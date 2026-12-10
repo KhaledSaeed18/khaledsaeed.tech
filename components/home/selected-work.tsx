@@ -11,7 +11,7 @@ export function SelectedWork({ index }: { index: number }) {
       index={index}
       label="selected work"
       title="Things I built because they should exist."
-      lede="Platforms that keep tenants apart at the database and a team's board live across browsers, and Linux tools that show their evidence: where the battery went, what a link really does."
+      lede="The projects I would show first. Each one is open source and has a case study: the problem it solves, how it works, what was measured and how to try it."
       meta={
         <Link
           href="/work"

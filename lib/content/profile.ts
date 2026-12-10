@@ -147,7 +147,7 @@ export const principles: { title: string; body: string }[] = [
   },
   {
     title: "Legible software",
-    body: "Tools should explain themselves: why a process would not die, why a Mac is awake, why a token is unsafe.",
+    body: "Software should explain itself: show the evidence behind every answer, say why something failed, and leave nothing for the next person to guess.",
   },
   {
     title: "Ship, then keep it working",

@@ -10,7 +10,7 @@ export default function Image() {
     eyebrow: `${siteConfig.role.toLowerCase()} / ${siteConfig.location.toLowerCase()}`,
     title: siteConfig.name,
     subtitle:
-      "Full-stack systems in TypeScript, native tools in Swift, printed in 1-bit.",
+      "Full-stack products, native apps and developer tools, printed in 1-bit.",
     art: { src: "character.png", width: 374, height: 423 },
   })
 }

@@ -168,29 +168,42 @@ export type Proof = {
   note?: string
 }
 
-export const groups: Record<ProjectGroup, { title: string; blurb: string }> = {
+/**
+ * The drawers on /work. A blurb describes the whole group, never particular
+ * projects, so it stays true as projects come and go. `phrase` is the group
+ * mid-sentence, for summaries of the whole catalogue.
+ */
+export const groups: Record<
+  ProjectGroup,
+  { title: string; phrase: string; blurb: string }
+> = {
   platforms: {
     title: "Platforms and backends",
+    phrase: "platforms and backends",
     blurb:
-      "Multi-tenant systems, APIs and the plumbing that keeps data where it belongs.",
+      "Backends, APIs and full platforms, built to keep data where it belongs and to hold up in production.",
   },
   tools: {
     title: "Developer tools",
+    phrase: "developer tools",
     blurb:
-      "CLIs, registries, analyzers and presentation tools I built for my own work first.",
+      "Tools for the people who build software, from the terminal to the editor, most of them made for my own work first.",
   },
   macos: {
     title: "macOS apps",
+    phrase: "native macOS apps",
     blurb:
-      "Small native utilities in Swift and SwiftUI. Menu bar first, no Dock icon, no Electron.",
+      "Native utilities in Swift and SwiftUI, small and focused, that behave like they belong on the Mac.",
   },
   systems: {
     title: "Systems",
+    phrase: "systems software",
     blurb:
-      "Close to the kernel and the signal: a microVM sandbox for links you don't trust, a change history with bisect for the whole system, a least-privilege energy monitor for the Linux desktop, a real-time OS brought up on RISC-V, and a filter designed by hand.",
+      "Software close to the operating system, the hardware and the signal, where the details decide whether it works.",
   },
   web: {
     title: "Web",
+    phrase: "web products",
     blurb: "Products people use in a browser.",
   },
 }
@@ -5520,6 +5533,20 @@ export const groupOrder: ProjectGroup[] = [
 export const catalog = groupOrder.flatMap((g) =>
   projects.filter((p) => p.group === g)
 )
+
+/**
+ * What the catalogue covers, from its groups: "platforms and backends,
+ * developer tools, ... and web products". Used wherever the whole portfolio
+ * is summed up, so a new group or project never leaves a summary stale.
+ */
+export const catalogPhrase = (() => {
+  const parts = groupOrder
+    .filter((g) => projects.some((p) => p.group === g))
+    .map((g) => groups[g].phrase)
+  return parts.length > 1
+    ? `${parts.slice(0, -1).join(", ")} and ${parts.at(-1)}`
+    : (parts[0] ?? "")
+})()
 
 /** The projects an organization holds, in catalogue order. */
 export const projectsInOrg = (org: OrgLogin) =>

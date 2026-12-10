@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   ...pageMeta({
     title: "Writing",
     description:
-      "Articles by Khaled Saeed (KhaledSaeed18) on authentication, rendering in Next.js, backend architecture and developer tooling, published here first and shared on DEV.",
+      "Articles by Khaled Saeed (KhaledSaeed18): practical write-ups on building software and what was learned doing it, published here first and shared on DEV.",
     path: "/writing",
   }),
   alternates: {

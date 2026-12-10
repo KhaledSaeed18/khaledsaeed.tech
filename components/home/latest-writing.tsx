@@ -25,7 +25,7 @@ export async function LatestWriting({ index }: { index: number }) {
       index={index}
       label="writing"
       title="Written down so I only learn it once."
-      lede="Practical write-ups on authentication, rendering and architecture, published here first and shared on DEV."
+      lede="Practical write-ups on building software and what I learned doing it, published here first and shared on DEV."
       meta={
         <Link
           href="/writing"
