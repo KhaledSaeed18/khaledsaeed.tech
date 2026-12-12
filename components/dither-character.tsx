@@ -597,7 +597,19 @@ const TIERS = [
   { quality: 0, fps: 30, cellScale: 1.5 }, // fewer, larger dots
 ]
 
-export function DitherCharacter({ className }: { className?: string }) {
+export function DitherCharacter({
+  className,
+  minutes,
+}: {
+  className?: string
+  minutes: number | null
+}) {
+  const sceneTime = React.useRef(minutes)
+  const refreshSleep = React.useRef(() => {})
+  React.useEffect(() => {
+    sceneTime.current = minutes
+    refreshSleep.current()
+  }, [minutes])
   const wrapRef = React.useRef<HTMLDivElement>(null)
   const canvasRef = React.useRef<HTMLCanvasElement>(null)
   // Shown instead of the live figure when WebGL2 is missing or software-only.
@@ -622,25 +634,17 @@ export function DitherCharacter({ className }: { className?: string }) {
     const still = dev && params.has("still")
     // Asleep between 01:00 and 07:00 in Beirut; ?sleep forces it for a look.
     const forceSleep = params.has("sleep")
-    const beirut = () => {
-      const parts = new Intl.DateTimeFormat("en-GB", {
-        timeZone: "Asia/Beirut",
-        hour: "2-digit",
-        minute: "2-digit",
-        hourCycle: "h23",
-      }).formatToParts(new Date())
-      const get = (t: string) => parts.find((p) => p.type === t)?.value ?? "00"
-      return {
-        hour: Number(get("hour")),
-        clock: `${get("hour")}:${get("minute")}`,
-      }
-    }
     const checkSleep = () => {
-      const b = beirut()
-      s.asleep = forceSleep || (b.hour >= 1 && b.hour < 7)
-      wrap.toggleAttribute("data-asleep", s.asleep)
+      const time = sceneTime.current
+      if (time === null) return
+      const hour = Math.floor(time / 60)
+      s.asleep = forceSleep || (hour >= 1 && hour < 7)
+      wrap.toggleAttribute("data-asleep", s.asleep && now >= s.wokeUntil)
       const note = wrap.querySelector<HTMLElement>("[data-sleep-clock]")
-      if (note) note.textContent = b.clock
+      if (note)
+        note.textContent = [hour, time % 60]
+          .map((n) => String(n).padStart(2, "0"))
+          .join(":")
     }
 
     const gl = canvas.getContext("webgl2", {
@@ -844,6 +848,7 @@ export function DitherCharacter({ className }: { className?: string }) {
         dev && params.has("q") ? Number(params.get("q")) : TIERS[tier].quality
       )
       ctx.drawArrays(ctx.TRIANGLES, 0, 3)
+
       // the plate separation copies the frame while the buffer still holds it
       frameTap.tap(cnv)
 
@@ -929,6 +934,8 @@ export function DitherCharacter({ className }: { className?: string }) {
         t - s.waveAt < WAVE ||
         (s.introAt >= 0 && t - s.introAt < 1.8)
       const fps = active ? TIERS[tier].fps : 30
+      if (now < s.wokeUntil && t >= s.wokeUntil)
+        host.toggleAttribute("data-asleep", s.asleep)
       now = t
       update(dtMs / 1000)
       if (ts - lastRender < 1000 / fps - 2) return
@@ -974,7 +981,6 @@ export function DitherCharacter({ className }: { className?: string }) {
         // awake for a few seconds: hide the sleep note until he dozes off
         s.wokeUntil = now + 6
         host.removeAttribute("data-asleep")
-        window.setTimeout(checkSleep, 6000)
       }
       if (hitUnderPointer && now - s.waveAt > WAVE) s.waveAt = now
     }
@@ -1062,8 +1068,8 @@ export function DitherCharacter({ className }: { className?: string }) {
       })
     }
     init()
+    refreshSleep.current = checkSleep
     checkSleep()
-    const sleepTimer = window.setInterval(checkSleep, 30_000)
     // a still portrait draws one frame for a reader when it asks
     const offRedraw = frameTap.onRedraw(() => {
       if (!running) render()
@@ -1071,7 +1077,7 @@ export function DitherCharacter({ className }: { className?: string }) {
 
     return () => {
       offRedraw()
-      window.clearInterval(sleepTimer)
+      refreshSleep.current = () => {}
       disposed = true
       stop()
       ro.disconnect()
@@ -1100,17 +1106,26 @@ export function DitherCharacter({ className }: { className?: string }) {
       className={cn("group pointer-events-none relative", className)}
     >
       {/* shown on hover between 01:00 and 07:00 Beirut time */}
-      <p className="absolute top-[8%] left-1/2 z-10 -translate-x-1/2 bg-background/85 px-2 py-1 font-mono text-xs whitespace-nowrap text-muted-foreground opacity-0 transition-opacity duration-300 group-data-[asleep]:group-data-[hover]:opacity-100">
+      <p className="absolute top-[3%] left-1/2 z-10 w-max max-w-full -translate-x-1/2 bg-background/90 px-2 py-1 text-center font-mono text-xs text-muted-foreground opacity-0 transition-opacity duration-300 group-data-[asleep]:group-data-[hover]:opacity-100">
         <span data-sleep-clock /> in beirut. asleep till morning; click to wake.
       </p>
       {fallback ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src="/character.png"
-          alt=""
-          className="absolute right-0 bottom-0 h-full w-full object-contain object-bottom"
-          style={{ imageRendering: "pixelated" }}
-        />
+        <div className="absolute bottom-0 left-1/2 aspect-[374/423] h-[96%] -translate-x-1/2 max-[354px]:h-auto max-[354px]:w-[187px]">
+          {/* Knock out the scenery behind the transparent dots of the still print. */}
+          <div
+            className="absolute inset-0 bg-background"
+            style={{
+              clipPath:
+                "polygon(31% 17%,36% 10%,47% 5%,59% 4%,70% 9%,75% 18%,75% 32%,70% 42%,60% 49%,60% 54%,72% 59%,79% 74%,78% 92%,73% 99%,35% 99%,29% 89%,27% 74%,35% 59%,48% 54%,48% 49%,36% 43%,30% 30%)",
+            }}
+          />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/character.png"
+            alt=""
+            className="absolute right-0 bottom-0 h-full w-full object-contain object-bottom sm:[image-rendering:pixelated]"
+          />
+        </div>
       ) : (
         <canvas
           ref={canvasRef}
