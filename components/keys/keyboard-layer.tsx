@@ -263,7 +263,7 @@ export function KeyboardLayer({
                 Math.max(0, at + (e.key === "j" ? 1 : -1))
               )
         nav[next].focus({ preventScroll: true })
-        nav[next].scrollIntoView({ block: "center", behavior: "smooth" })
+        nav[next].scrollIntoView({ block: "center" })
       }
     }
     window.addEventListener("keydown", onKey)

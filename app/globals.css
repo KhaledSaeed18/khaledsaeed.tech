@@ -143,7 +143,9 @@
   }
   html {
     @apply font-sans;
-    scroll-behavior: smooth;
+    @media (prefers-reduced-motion: no-preference) {
+      scroll-behavior: smooth;
+    }
   }
   /* Full-bleed rules reach past the frame. Clip them on the page's top-level
      blocks (clipping html would hand it to the viewport as hidden, and
