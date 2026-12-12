@@ -1,13 +1,14 @@
 import type { Metadata } from "next"
 
-import type * as React from "react"
+import { ProfileStamp } from "@/components/contact/profile-stamp"
+import { CopyProfile } from "@/components/contact/copy-profile"
 
 import { LocalTime } from "@/components/contact/local-time"
 import { Postcard } from "@/components/home/contact-sheet"
 import { abs, BreadcrumbJsonLd, JsonLd, personRef } from "@/components/json-ld"
 import { PageIntro } from "@/components/print/page-intro"
 import { Rule, SpecLabel } from "@/components/print/sheet"
-import { LinkIcon } from "@/components/social-links"
+
 import { siteConfig, socialLinks } from "@/lib/site"
 import { pageMeta } from "@/lib/metadata"
 
@@ -20,6 +21,7 @@ export const metadata: Metadata = pageMeta({
 
 /** What each profile is for, so the directory tells you where to go. */
 const notes: Record<string, string> = {
+  email: "the fastest way to reach me",
   github: "code, releases and pull requests",
   linkedin: "certifications and updates",
   x: "short notes",
@@ -30,13 +32,22 @@ const notes: Record<string, string> = {
 }
 
 export default function ContactPage() {
-  const profiles = socialLinks.filter((l) => l.key !== "email")
   return (
     <>
       <PageIntro
         crumbs={[{ href: "/", label: "home" }, { label: "contact" }]}
         title="Contact"
-        lede="One address, one booking link, and everywhere else I can be found."
+        lede={
+          <>
+            One address, one booking link, and{" "}
+            <a
+              href="#profiles"
+              className="text-foreground underline decoration-brand underline-offset-4"
+            >
+              everywhere else I can be found ↓
+            </a>
+          </>
+        }
       />
 
       <div className="frame mt-24 space-y-28">
@@ -51,7 +62,11 @@ export default function ContactPage() {
           </div>
         </section>
 
-        <section aria-labelledby="directory">
+        <section
+          id="profiles"
+          className="scroll-mt-24"
+          aria-labelledby="directory"
+        >
           <div className="flex items-end justify-between gap-6">
             <SpecLabel index={2}>directory</SpecLabel>
             <span className="font-mono text-xs text-muted-foreground">
@@ -62,44 +77,35 @@ export default function ContactPage() {
           <h2 id="directory" className="sr-only">
             Profiles
           </h2>
-          <ul className="mt-4">
-            {profiles.map((l, i) => (
-              <li
-                key={l.key}
-                data-reveal
-                style={{ "--reveal-delay": i } as React.CSSProperties}
-                className="border-b border-dashed border-border"
-              >
+          <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-8 lg:grid-cols-4">
+            {socialLinks.map((link, i) => (
+              <li key={link.key} data-reveal className="flex min-w-0 flex-col">
                 <a
-                  href={l.href}
-                  target="_blank"
+                  href={link.href}
+                  target={link.key === "email" ? undefined : "_blank"}
                   rel="me noopener noreferrer"
-                  className="group grid grid-cols-[1.25rem_1fr_auto] items-baseline gap-x-4 py-5 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none sm:grid-cols-[1.25rem_auto_1fr_auto]"
+                  className="group block flex-1 focus-visible:outline-brand"
                 >
-                  <LinkIcon
-                    link={l}
-                    className="size-4 translate-y-0.5 self-center text-muted-foreground transition-colors group-hover:text-brand"
-                  />
-                  <span className="font-heading text-xl font-medium tracking-tight transition-colors group-hover:text-brand sm:text-2xl">
-                    {l.label}
-                  </span>
-                  {/* leader dots, like a printed directory */}
-                  <span
-                    aria-hidden="true"
-                    className="hidden min-w-6 translate-y-[-0.3em] self-end border-b border-dotted border-muted-foreground/40 transition-colors group-hover:border-brand/60 sm:block"
-                  />
-                  <span className="text-right">
-                    <span className="block font-mono text-sm text-foreground">
-                      {l.handle}
-                    </span>
-                    <span className="mt-0.5 hidden font-mono text-xs text-muted-foreground sm:block">
-                      {notes[l.key]}
+                  <ProfileStamp link={link} index={i} />
+                  <span className="mt-4 flex items-center justify-between font-heading text-xl font-medium tracking-tight group-hover:text-brand sm:text-2xl">
+                    {link.label}
+                    <span
+                      aria-hidden
+                      className="font-mono text-base text-muted-foreground group-hover:text-brand"
+                    >
+                      ↗
                     </span>
                   </span>
-                  <span className="col-span-2 col-start-2 mt-1 font-mono text-xs text-muted-foreground sm:hidden">
-                    {notes[l.key]}
+                  <span className="mt-1 block font-mono text-[11px] [overflow-wrap:anywhere] sm:text-xs">
+                    {link.handle}
+                  </span>
+                  <span className="mt-2 block pb-4 text-sm text-muted-foreground">
+                    {notes[link.key]}
                   </span>
                 </a>
+                <div className="border-t border-dashed border-border">
+                  <CopyProfile link={link} />
+                </div>
               </li>
             ))}
           </ul>
