@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 
+import { CompanyWork } from "@/components/experience/company-work"
 import { RunStrip } from "@/components/experience/run-strip"
 import { ContactSheet } from "@/components/home/contact-sheet"
 import {
@@ -9,10 +10,10 @@ import {
   JsonLd,
   personRef,
 } from "@/components/json-ld"
-import { OutLink } from "@/components/print/out-link"
+
 import { FactStrip, type Fact } from "@/components/print/fact-strip"
 import { PageIntro } from "@/components/print/page-intro"
-import { CropMarks, Rule, Sheet, SpecLabel } from "@/components/print/sheet"
+import { Rule, Sheet, SpecLabel } from "@/components/print/sheet"
 import { SheetLink } from "@/components/print/sheet-link"
 import {
   careerStart,
@@ -56,7 +57,7 @@ export default function ExperiencePage() {
       />
 
       <div className="frame mt-20">
-        <section aria-labelledby="run">
+        <section id="timeline" className="scroll-mt-24" aria-labelledby="run">
           <div className="flex items-end justify-between gap-6">
             <SpecLabel>the run so far</SpecLabel>
             <p className="font-mono text-xs text-muted-foreground">
@@ -152,16 +153,8 @@ function Employer({ company: c, index }: { company: Company; index: number }) {
     <Sheet
       id={c.slug}
       index={index}
-      label={c.name.toLowerCase()}
-      title={
-        <>
-          {c.roles.length > 1
-            ? `${c.roles[0].title}, then ${c.roles.at(-1)!.title}`
-            : c.roles[0].title}
-          {/* the label above names the company on screen; the heading names it for outlines */}
-          <span className="sr-only"> at {c.name}</span>
-        </>
-      }
+      label={current ? "current company" : "previous company"}
+      title={c.name}
       lede={c.summary}
       meta={
         <span className="inline-flex items-center gap-2 whitespace-nowrap">
@@ -179,21 +172,22 @@ function Employer({ company: c, index }: { company: Company; index: number }) {
     >
       <FactStrip
         facts={[
-          [
-            "company",
-            c.url ? (
-              <a
-                href={c.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hit-area underline decoration-border underline-offset-4 transition-colors hover:decoration-brand"
-              >
-                {c.name}
-              </a>
-            ) : (
-              c.name
-            ),
-          ],
+          ...(c.url
+            ? ([
+                [
+                  "website",
+                  <a
+                    key={c.slug}
+                    href={c.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hit-area underline decoration-border underline-offset-4 hover:decoration-brand"
+                  >
+                    {c.url.replace(/^https?:\/\/(www\.)?/, "")} ↗
+                  </a>,
+                ],
+              ] as Fact[])
+            : []),
           ["kind", c.kind],
           ["where", c.location],
           ["mode", c.mode],
@@ -204,32 +198,31 @@ function Employer({ company: c, index }: { company: Company; index: number }) {
         ]}
       />
 
-      {/* chapters */}
-      <ol data-reveal className="mt-16 space-y-4">
-        {c.roles.map((r, i) => (
+      <ol className="mt-14">
+        {c.roles.map((r) => (
           <li
-            key={r.title}
-            className="relative grid gap-x-10 gap-y-6 border border-border p-6 sm:p-8 lg:grid-cols-12"
+            key={r.start}
+            data-reveal
+            id={`${c.slug}-${r.start}`}
+            className="relative grid scroll-mt-24 gap-x-14 gap-y-6 border-l border-dashed border-border pb-14 pl-6 last:pb-0 sm:pl-9 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]"
           >
-            <CropMarks />
-            <div className="lg:col-span-4">
-              <p className="font-mono text-xs text-brand">
-                <span className="tabular-nums">
-                  ch. {String(i + 1).padStart(2, "0")}
-                </span>
-                <span className="ml-3 text-muted-foreground">
-                  <time dateTime={r.start}>
-                    {formatMonth(r.start).toLowerCase()}
-                  </time>{" "}
-                  to{" "}
-                  {r.end ? (
-                    <time dateTime={r.end}>
-                      {formatMonth(r.end).toLowerCase()}
-                    </time>
-                  ) : (
-                    "now"
-                  )}
-                </span>
+            <span
+              aria-hidden
+              className="absolute top-1 -left-[5px] size-[9px] bg-brand"
+            />
+            <div>
+              <p className="font-mono text-xs text-muted-foreground">
+                <time dateTime={r.start}>
+                  {formatMonth(r.start).toLowerCase()}
+                </time>{" "}
+                to{" "}
+                {r.end ? (
+                  <time dateTime={r.end}>
+                    {formatMonth(r.end).toLowerCase()}
+                  </time>
+                ) : (
+                  <span className="text-brand">now</span>
+                )}
               </p>
               <h3 className="mt-3 font-heading text-2xl font-medium tracking-tight text-balance sm:text-3xl">
                 {r.title}
@@ -237,77 +230,25 @@ function Employer({ company: c, index }: { company: Company; index: number }) {
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                 {r.lede}
               </p>
-              <p className="mt-4 font-mono text-xs text-muted-foreground">
+              <p className="mt-5 font-mono text-xs text-muted-foreground">
+                <span className="text-brand">{c.name}</span> /{" "}
                 {formatTenure(roleMonths(r))}
               </p>
             </div>
-            <ul className="space-y-3.5 lg:col-span-8">
+            <ul className="max-w-[68ch] divide-y divide-dashed divide-border">
               {r.body.map((line) => (
-                <li key={line} className="flex gap-4">
-                  <span
-                    aria-hidden="true"
-                    className="mt-2.5 size-2 shrink-0 bg-brand"
-                  />
-                  <span className="leading-relaxed">{line}</span>
+                <li
+                  key={line}
+                  className="py-4 leading-relaxed first:pt-0 last:pb-0"
+                >
+                  {line}
                 </li>
               ))}
             </ul>
           </li>
         ))}
       </ol>
-
-      <div data-reveal className="mt-16 grid gap-12 lg:grid-cols-12">
-        <div className="lg:col-span-7">
-          <h3 className="font-mono text-xs font-normal text-muted-foreground">
-            {current ? "building" : "built"}
-          </h3>
-          <ul className="mt-4 space-y-4">
-            {c.domains.map((d) => {
-              const [field, rest] = splitDomain(d)
-              return (
-                <li key={d} className="flex gap-4">
-                  <span
-                    aria-hidden="true"
-                    className="mt-2 size-2 shrink-0 bg-brand"
-                  />
-                  <span className="text-lg">
-                    {field ? (
-                      <>
-                        <span className="font-medium">{field}:</span> {rest}
-                      </>
-                    ) : (
-                      d
-                    )}
-                  </span>
-                </li>
-              )
-            })}
-          </ul>
-        </div>
-        <div className="lg:col-span-5">
-          <h3 className="font-mono text-xs font-normal text-muted-foreground">
-            stack, as used there
-          </h3>
-          <ul className="mt-4 flex flex-wrap gap-2">
-            {c.stack.map((s) => (
-              <li
-                key={s}
-                className="border border-border px-2.5 py-1 font-mono text-xs text-muted-foreground"
-              >
-                {s}
-              </li>
-            ))}
-          </ul>
-          {c.url && (
-            <p className="mt-8">
-              <OutLink href={c.url} context={`${c.name} website`}>
-                {c.url.replace(/^https?:\/\/(www\.)?/, "")}
-              </OutLink>
-            </p>
-          )}
-        </div>
-      </div>
-
+      <CompanyWork company={c} current={current} />
       <figure
         data-reveal
         className="mt-16 border-l-2 border-brand pl-6 sm:pl-8"
@@ -319,12 +260,22 @@ function Employer({ company: c, index }: { company: Company; index: number }) {
           {c.learned}
         </blockquote>
       </figure>
+      <nav
+        aria-label={`${c.name} navigation`}
+        className="mt-10 flex flex-wrap justify-between gap-4 font-mono text-xs text-muted-foreground"
+      >
+        <a href="#timeline" className="hit-area hover:text-brand">
+          ↑ back to timeline
+        </a>
+        {experience[index] && (
+          <a
+            className="hit-area hover:text-brand"
+            href={`#${experience[index].slug}`}
+          >
+            {experience[index].name} ↓
+          </a>
+        )}
+      </nav>
     </Sheet>
   )
-}
-
-/** "Events: ticketing with..." -> ["Events", "ticketing with..."]; no colon -> [null, line]. */
-function splitDomain(line: string): [string | null, string] {
-  const i = line.indexOf(": ")
-  return i === -1 ? [null, line] : [line.slice(0, i), line.slice(i + 2)]
 }
