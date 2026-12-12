@@ -211,7 +211,7 @@ function StockCard({
   return (
     <Link
       href={href}
-      className="group flex min-w-0 flex-col p-6 transition-transform duration-300 ease-out hover:-translate-y-1.5 focus-visible:-translate-y-1.5 focus-visible:ring-3 focus-visible:ring-ring/60 focus-visible:outline-none motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:focus-visible:translate-y-0 sm:p-8"
+      className="group @container flex min-w-0 flex-col p-5 transition-transform duration-300 ease-out hover:-translate-y-1.5 focus-visible:-translate-y-1.5 focus-visible:ring-3 focus-visible:ring-ring/60 focus-visible:outline-none motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:focus-visible:translate-y-0 sm:p-8"
       style={{
         backgroundColor: `var(--stock-${stock})`,
         color: `var(--ink-${stock})`,
@@ -222,16 +222,12 @@ function StockCard({
         <span className="tabular-nums">{meta}</span>
       </div>
 
-      <div className="mt-6 flex items-start justify-between gap-6">
-        <div className="min-w-0">
-          <h3 className="font-heading text-4xl font-medium tracking-tight sm:text-5xl">
-            {title}
-          </h3>
-          <p className="mt-3 max-w-sm text-sm leading-relaxed opacity-80">
-            {lede}
-          </p>
-        </div>
-        <span className="[container-type:size] flex size-20 shrink-0 items-center justify-center sm:size-28">
+      <div className="mt-6 grid grid-cols-[1fr_auto] items-start gap-x-4 gap-y-3">
+        <h3 className="col-span-2 font-heading text-3xl font-medium tracking-tight @xs:text-4xl @md:col-span-1 @md:text-5xl">
+          {title}
+        </h3>
+        <p className="max-w-sm text-sm leading-relaxed opacity-80">{lede}</p>
+        <span className="[container-type:size] flex size-14 items-center justify-center @xs:size-20 @md:col-start-2 @md:row-span-2 @md:row-start-1 @md:size-28">
           <DitherObject kind={object} stock={stock} dot={1} fluid />
         </span>
       </div>

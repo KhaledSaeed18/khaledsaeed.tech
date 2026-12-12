@@ -1,3 +1,5 @@
+import { ProfileCard } from "@/components/about/profile-card"
+import { AboutNav } from "@/components/about/about-nav"
 import type { Metadata } from "next"
 import Link from "next/link"
 import type * as React from "react"
@@ -91,26 +93,31 @@ export default async function AboutPage() {
         crumbs={[{ href: "/", label: "home" }, { label: "about" }]}
         title="About"
         lede={about.short}
-      />
+      >
+        <AboutNav current="/about" />
+      </PageIntro>
 
-      <div className="frame mt-24 space-y-28">
+      <div className="frame mt-12 space-y-28">
         <section
           aria-label="Bio"
-          className="space-y-6 text-lg leading-relaxed text-muted-foreground"
+          className="grid items-center gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16"
         >
-          {about.paragraphs.map((p, i) =>
-            i === 0 ? (
-              <DropCap
-                key={i}
-                text={p}
-                className="text-2xl leading-snug text-foreground"
-              />
-            ) : (
-              <p key={i} data-reveal>
-                {p}
-              </p>
-            )
-          )}
+          <ProfileCard />
+          <div className="space-y-6 text-base leading-relaxed text-muted-foreground sm:text-lg">
+            {about.paragraphs.map((p, i) =>
+              i === 0 ? (
+                <DropCap
+                  key={i}
+                  text={p}
+                  className="text-2xl leading-snug text-foreground"
+                />
+              ) : (
+                <p key={i} data-reveal>
+                  {p}
+                </p>
+              )
+            )}
+          </div>
         </section>
 
         <section aria-labelledby="specifications">
