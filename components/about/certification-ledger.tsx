@@ -3,6 +3,8 @@
 import Link from "next/link"
 import * as React from "react"
 
+import { CertificateDirectory } from "./certificate-directory"
+import type { certificateShelfData } from "./certificate-shelf"
 import { Drawers } from "@/components/print/drawers"
 import { OutLink } from "@/components/print/out-link"
 import type { Attachment } from "@/lib/content/attachments"
@@ -42,7 +44,9 @@ const shortId = (id: string) =>
 export function CertificationLedger({
   entries,
   categories,
+  shelf,
 }: {
+  shelf: ReturnType<typeof certificateShelfData>
   entries: LedgerEntry[]
   categories: Category[]
 }) {
@@ -50,8 +54,31 @@ export function CertificationLedger({
     "all"
   )
 
+  const [issuer, setIssuer] = React.useState<string | null>(null)
+  const [query, setQuery] = React.useState("")
+  function reset(name: string | null) {
+    setDrawer("all")
+    setQuery("")
+    setIssuer(name)
+  }
+  const terms = query.trim().toLowerCase().split(/\s+/)
+  const matches = entries.filter((e) => {
+    if (issuer && issuer !== e.issuer) return false
+    const text = [
+      e.name,
+      e.issuer,
+      e.credentialId,
+      e.issued,
+      formatMonth(e.issued),
+      ...e.skills,
+      ...e.work.map((w) => w.name),
+    ]
+      .join(" ")
+      .toLowerCase()
+    return terms.every((t) => text.includes(t))
+  })
   const rows =
-    drawer === "all" ? entries : entries.filter((e) => e.category === drawer)
+    drawer === "all" ? matches : matches.filter((e) => e.category === drawer)
   const open = categories.find((c) => c.key === drawer)
   const years = [...new Set(rows.map((e) => yearOf(e.issued)))]
   const issuers = new Set(rows.map((e) => e.issuer)).size
@@ -60,34 +87,91 @@ export function CertificationLedger({
 
   return (
     <div>
+      <a
+        href="#ledger"
+        onClick={() => reset(null)}
+        className="hit-area mb-7 inline-block font-mono text-xs text-muted-foreground hover:text-brand"
+      >
+        search all {entries.length} certificates ↓
+      </a>
+      <CertificateDirectory {...shelf} onSelect={reset} />
+      <div id="ledger" className="mt-20 scroll-mt-24">
+        <div className="mb-6 flex flex-wrap items-center gap-4">
+          <label className="flex min-w-0 flex-auto items-center gap-3 border border-border px-4 py-3 focus-within:border-brand">
+            <svg
+              aria-hidden
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              className="size-5 text-brand"
+            >
+              <path d="M3 3h12v12H3zM15 15l6 6" />
+            </svg>
+            <input
+              className="min-w-0 flex-1 outline-none placeholder:text-muted-foreground"
+              type="search"
+              aria-label="Search certificates by title, issuer, skill, year or ID"
+              placeholder="Title, issuer, skill, year or ID"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+          </label>
+          {issuer && (
+            <button
+              className="hit-area font-mono text-xs text-brand"
+              onClick={() => setIssuer(null)}
+            >
+              {issuer} ×
+            </button>
+          )}
+          {(query || issuer || drawer !== "all") && (
+            <button
+              className="hit-area font-mono text-xs hover:text-brand"
+              onClick={() => reset(null)}
+            >
+              clear all
+            </button>
+          )}
+        </div>
+      </div>
       <Drawers
         label="Filter certifications"
         value={drawer}
         onChange={setDrawer}
         drawers={[
-          { key: "all" as const, title: "all", count: entries.length },
+          { key: "all" as const, title: "all", count: matches.length },
           ...categories.map((c) => ({
             key: c.key,
             title: c.title.toLowerCase(),
-            count: entries.filter((e) => e.category === c.key).length,
+            count: matches.filter((e) => e.category === c.key).length,
           })),
         ]}
       />
       <p className="mt-5 min-h-[1.5em] text-muted-foreground">
         {open
           ? open.blurb
-          : "Every certificate, newest first, with its credential ID and a link to the credential itself."}
+          : "Certificates appear newest first. Open a credential to check it with the issuer."}
       </p>
 
       {/* folio line */}
-      <div className="mt-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-y border-dashed border-border py-2.5 font-mono text-xs text-muted-foreground">
+      <div
+        aria-live="polite"
+        className="mt-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-y border-dashed border-border py-2.5 font-mono text-xs text-muted-foreground"
+      >
         <span>
           {rows.length} {rows.length === 1 ? "certificate" : "certificates"}
         </span>
         <span>
           {issuers} {issuers === 1 ? "issuer" : "issuers"}
         </span>
-        <span>since {formatMonth(rows.at(-1)!.issued).toLowerCase()}</span>
+        {rows.length > 0 ? (
+          <span>since {formatMonth(rows.at(-1)!.issued).toLowerCase()}</span>
+        ) : (
+          <button className="hit-area text-brand" onClick={() => reset(null)}>
+            show all certificates
+          </button>
+        )}
       </div>
 
       <div key={drawer}>
@@ -215,6 +299,12 @@ export function CertificationLedger({
           </section>
         ))}
       </div>
+      <a
+        href="#ledger"
+        className="hit-area mt-8 inline-block font-mono text-xs text-muted-foreground hover:text-brand"
+      >
+        ↑ back to search
+      </a>
     </div>
   )
 }

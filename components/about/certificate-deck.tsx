@@ -1,6 +1,6 @@
 "use client"
 
-import Link from "next/link"
+import { flushSync } from "react-dom"
 import * as React from "react"
 
 import type { Stock } from "@/lib/content/projects"
@@ -11,7 +11,6 @@ export type DeckCard = {
   slug: string
   /** Issue number in the ledger below, oldest first. */
   no: number
-  href: string
   name: string
   issuer: string
   /** Two or three letters for the seal. */
@@ -52,7 +51,13 @@ type Throw = { card: DeckCard; dx: number; dy: number; r: number; dir: 1 | -1 }
  * certificate) work the deck too. Under reduced motion nothing plays by
  * itself and cards swap without moving.
  */
-export function CertificateDeck({ cards }: { cards: DeckCard[] }) {
+export function CertificateDeck({
+  cards,
+  onOpen,
+}: {
+  cards: DeckCard[]
+  onOpen: () => void
+}) {
   const n = cards.length
   const [top, setTop] = React.useState(0)
   const [thrown, setThrown] = React.useState<(Throw & { key: string }) | null>(
@@ -166,8 +171,8 @@ export function CertificateDeck({ cards }: { cards: DeckCard[] }) {
               }}
             >
               {d === 0 ? (
-                <Link
-                  href={c.href}
+                <a
+                  href={`#${c.slug}`}
                   draggable={false}
                   onAnimationEnd={(e) => {
                     if (e.target === e.currentTarget) setEntering(null)
@@ -237,7 +242,8 @@ export function CertificateDeck({ cards }: { cards: DeckCard[] }) {
                       })
                   }}
                   onClick={(e) => {
-                    if (!swallowClick.current) return
+                    // Restore filtered-out targets before the browser follows the fragment.
+                    if (!swallowClick.current) return flushSync(onOpen)
                     swallowClick.current = false
                     e.preventDefault()
                   }}
@@ -251,7 +257,7 @@ export function CertificateDeck({ cards }: { cards: DeckCard[] }) {
                   }}
                 >
                   <Face card={c} />
-                </Link>
+                </a>
               ) : (
                 <Face card={c} />
               )}

@@ -1,6 +1,7 @@
+import { AboutNav } from "@/components/about/about-nav"
 import type { Metadata } from "next"
 
-import { CertificateShelf } from "@/components/about/certificate-shelf"
+import { certificateShelfData } from "@/components/about/certificate-shelf"
 import {
   CertificationLedger,
   type LedgerEntry,
@@ -62,7 +63,9 @@ export default function CertificationsPage() {
           { href: "/about", label: "about" },
           { label: "certifications" },
         ]}
-        title="Certifications"
+        title={
+          <span className="max-[355px]:text-[2.625rem]">Certifications</span>
+        }
         lede="Courses I finished and the credentials that came with them. Most were self-directed, alongside the degree and the projects: the web stack first, then computer science fundamentals, Go and machine learning."
         meta={
           // the drawers carry the count on phones, where the crumbs need the room
@@ -70,14 +73,13 @@ export default function CertificationsPage() {
             {certifications.length} certificates
           </span>
         }
-      />
+      >
+        <AboutNav current="/about/certifications" />
+      </PageIntro>
 
       <div className="frame mt-16">
-        <CertificateShelf />
-      </div>
-
-      <div className="frame mt-24">
         <CertificationLedger
+          shelf={certificateShelfData()}
           entries={entries}
           categories={categoryOrder.map((key) => ({
             key,
