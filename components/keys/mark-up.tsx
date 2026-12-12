@@ -65,7 +65,7 @@ function wantsNative(e: MouseEvent) {
 
 const say = (text: string) =>
   window.dispatchEvent(new CustomEvent("ks:notice", { detail: text }))
-const command = (name: "palette" | "proof" | "plates") =>
+const command = (name: "palette" | "proof" | "engineering") =>
   window.dispatchEvent(new CustomEvent("ks:command", { detail: name }))
 
 const copy = (text: string, done: string) =>
@@ -269,10 +269,10 @@ export function MarkUp() {
         run: () => command("proof"),
       },
       {
-        id: "plates",
-        label: "Separate the plates",
+        id: "engineering",
+        label: "Engineering mode",
         hint: "x",
-        run: () => command("plates"),
+        run: () => command("engineering"),
       },
       {
         id: "print",

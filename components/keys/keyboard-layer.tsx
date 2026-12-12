@@ -52,7 +52,7 @@ const LEGEND: [string[], React.ReactNode][] = [
   ],
   [["j", "k"], "next and previous item in a list"],
   [["p"], "proof mode: grid, frame and type"],
-  [["x"], "separate the plates: the page by ink, in 3D"],
+  [["x"], "engineering mode"],
   [["⌘", "P"], "print this sheet: the résumé, or a case study on its page"],
   [["?"], "this legend"],
   [["esc"], "close"],
@@ -144,13 +144,13 @@ export function KeyboardLayer({
         },
       },
       {
-        id: "plates",
-        label: "Separate the plates",
+        id: "engineering",
+        label: "Engineering mode",
         kind: "action",
         hint: "x",
         run: () =>
           window.dispatchEvent(
-            new CustomEvent("ks:command", { detail: "plates" })
+            new CustomEvent("ks:command", { detail: "engineering" })
           ),
       },
       {

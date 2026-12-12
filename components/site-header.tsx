@@ -169,6 +169,20 @@ export function SiteHeader() {
                 </li>
               )
             })}
+            <li>
+              <button
+                type="button"
+                className="py-5 font-mono text-xs text-muted-foreground hover:text-foreground"
+                onClick={() => {
+                  setOpenOn(null)
+                  window.dispatchEvent(
+                    new CustomEvent("ks:command", { detail: "engineering" })
+                  )
+                }}
+              >
+                <span className="text-brand">[x]</span> engineering mode
+              </button>
+            </li>
           </ul>
         </nav>
       )}

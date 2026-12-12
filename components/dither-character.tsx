@@ -2,7 +2,6 @@
 
 import * as React from "react"
 
-import { frameTap } from "@/lib/frame-tap"
 import { cn } from "@/lib/utils"
 
 /**
@@ -476,7 +475,7 @@ function hexToRgb(hex: string): [number, number, number] {
  * Writes the inverse of Ry(yaw) * Rx(pitch) * Rz(roll) into `out`, column-major.
  * R^T in column-major order is simply R in row-major order.
  */
-function headInverse(
+export function headInverse(
   out: Float32Array,
   yaw: number,
   pitch: number,
@@ -529,7 +528,7 @@ type Uniforms = Record<(typeof UNIFORMS)[number], WebGLUniformLocation | null>
  * poll for completion, so a slow compiler (ANGLE on Windows can take hundreds
  * of milliseconds for a raymarcher) never freezes the page.
  */
-function buildProgram(
+export function buildProgram(
   gl: WebGL2RenderingContext
 ): Promise<{ program: WebGLProgram; u: Uniforms } | null> {
   const parallel = gl.getExtension("KHR_parallel_shader_compile")
@@ -849,9 +848,6 @@ export function DitherCharacter({
       )
       ctx.drawArrays(ctx.TRIANGLES, 0, 3)
 
-      // the plate separation copies the frame while the buffer still holds it
-      frameTap.tap(cnv)
-
       // Hit test the dot under the pointer (alpha is 1 only on the figure).
       // readPixels stalls the pipeline, so only when the pointer moved, and
       // otherwise a few times a second to catch him moving under a still cursor.
@@ -1070,13 +1066,8 @@ export function DitherCharacter({
     init()
     refreshSleep.current = checkSleep
     checkSleep()
-    // a still portrait draws one frame for a reader when it asks
-    const offRedraw = frameTap.onRedraw(() => {
-      if (!running) render()
-    })
 
     return () => {
-      offRedraw()
       refreshSleep.current = () => {}
       disposed = true
       stop()

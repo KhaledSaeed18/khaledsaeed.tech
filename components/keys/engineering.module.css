@@ -1,0 +1,21 @@
+.slider {
+  display: block;
+  width: 100%;
+  height: 2rem;
+  appearance: none;
+  background: linear-gradient(var(--border), var(--border)) center/100% 2px
+    no-repeat;
+  cursor: ew-resize;
+}
+.slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  background: var(--brand);
+}
+.slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: none;
+  background: var(--brand);
+}

@@ -7,7 +7,7 @@ import "./globals.css"
 import { ConsoleProof } from "@/components/console-proof"
 import { KeyboardLayer } from "@/components/keys/keyboard-layer"
 import { MarkUp } from "@/components/keys/mark-up"
-import { PlatesLoader } from "@/components/keys/plates-loader"
+import { EngineeringLoader } from "@/components/keys/engineering-loader"
 import { QuoteCard } from "@/components/keys/quote-card"
 import { PrintResume } from "@/components/print/print-resume"
 import { OfflinePress } from "@/components/press/offline-press"
@@ -151,7 +151,7 @@ export default async function RootLayout({
         />
         <MarkUp />
         <QuoteCard />
-        <PlatesLoader />
+        <EngineeringLoader />
         <PrintResume />
         <OfflinePress
           edition={process.env.BUILD_COMMIT ?? ""}
