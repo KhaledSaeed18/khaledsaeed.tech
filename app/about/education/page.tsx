@@ -1,3 +1,5 @@
+import { DegreeIndex } from "@/components/about/degree-index"
+import { AboutNav } from "@/components/about/about-nav"
 import type { Metadata } from "next"
 
 import { ContactSheet } from "@/components/home/contact-sheet"
@@ -45,8 +47,13 @@ export default function EducationPage() {
         meta={
           <span className="hidden sm:inline">{education.length} degrees</span>
         }
-      />
+      >
+        <AboutNav current="/about/education" />
+      </PageIntro>
 
+      <div className="frame mt-12">
+        <DegreeIndex />
+      </div>
       <div className="mt-24 space-y-32 sm:space-y-40">
         {education.map((e, i) => (
           <Degree key={e.slug} degree={e} index={i + 1} />
@@ -148,32 +155,41 @@ function Degree({ degree: e, index }: { degree: Education; index: number }) {
         ]}
       />
 
-      <div data-reveal className="mt-16 grid gap-12 lg:grid-cols-12">
+      <div
+        id={`${e.slug}-studies`}
+        data-reveal
+        className="mt-16 grid scroll-mt-24 gap-12 lg:grid-cols-12"
+      >
         <div className="lg:col-span-7">
-          <h3 className="font-mono text-xs font-normal text-muted-foreground">
-            {e.current ? "studying" : "studied"}
+          <h3 className="font-heading text-2xl font-medium tracking-tight">
+            Coursework
           </h3>
-          <ul className="mt-4 space-y-4">
-            {e.studies.map((s) => (
-              <li key={s} className="flex gap-4">
+          <ul className="mt-5 border-t border-dashed border-border">
+            {e.studies.map((s, i) => (
+              <li
+                key={s}
+                className="flex gap-4 border-b border-dashed border-border py-4"
+              >
                 <span
                   aria-hidden="true"
-                  className="mt-2 size-2 shrink-0 bg-brand"
-                />
+                  className="pt-1 font-mono text-xs text-brand"
+                >
+                  {String(i + 1).padStart(2, "0")}
+                </span>
                 <span className="text-lg">{s}</span>
               </li>
             ))}
           </ul>
         </div>
         <div className="lg:col-span-5">
-          <h3 className="font-mono text-xs font-normal text-muted-foreground">
-            skills
+          <h3 className="font-heading text-2xl font-medium tracking-tight">
+            Skills
           </h3>
-          <ul className="mt-4 flex flex-wrap gap-2">
+          <ul className="mt-5 columns-2 gap-x-6 border-t border-dashed border-border">
             {e.skills.map((s) => (
               <li
                 key={s}
-                className="border border-border px-2.5 py-1 font-mono text-xs text-muted-foreground"
+                className="break-inside-avoid border-b border-dashed border-border py-3 text-sm text-muted-foreground"
               >
                 {s}
               </li>
@@ -183,9 +199,9 @@ function Degree({ degree: e, index }: { degree: Education; index: number }) {
       </div>
 
       {e.honors && e.honors.length > 0 && (
-        <div data-reveal className="mt-16">
-          <h3 className="font-mono text-xs font-normal text-muted-foreground">
-            honors
+        <div id={`${e.slug}-honors`} data-reveal className="mt-16 scroll-mt-24">
+          <h3 className="font-heading text-2xl font-medium tracking-tight">
+            Honors
           </h3>
           <ul className="mt-4 grid gap-4 md:grid-cols-2">
             {e.honors.map((h) => (
@@ -225,9 +241,9 @@ function Degree({ degree: e, index }: { degree: Education; index: number }) {
       )}
 
       {work.length > 0 && (
-        <div data-reveal className="mt-16">
-          <h3 className="font-mono text-xs font-normal text-muted-foreground">
-            {e.current ? "work from it so far" : "work from it"}
+        <div id={`${e.slug}-work`} data-reveal className="mt-16 scroll-mt-24">
+          <h3 className="font-heading text-2xl font-medium tracking-tight">
+            Projects from the {e.abbr}
           </h3>
           <div className="mt-4">
             <ProjectRows projects={work} />
