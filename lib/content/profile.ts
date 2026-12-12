@@ -19,11 +19,10 @@ export const about = {
 /**
  * The datasheet on the home page: what sits at each layer of what I ship, in
  * pin order. The datasheet draws it as one part, KS-<pins>, one pin per item,
- * in two packages: a quad flat pack where there is room (pin 1 at the top of
- * the left side, counter-clockwise round all four sides) and a DIP on phones
- * (down the left side, back up the right). Each layer is a contiguous run of
- * pins, so it can wrap round a corner; spare pins up to a multiple of four
- * are drawn as nc. Items are ordered by importance within a layer.
+ * on a quad flat pack. Pin 1 starts at the top of the left side, then
+ * numbering goes counter-clockwise. A layer can wrap around a corner.
+ * The package is padded to a multiple of four with unconnected pins.
+ * Items are ordered by importance within a layer.
  *
  * A pin is something used in shipped work, here or on the job, and worth
  * being asked about. One of several interchangeable tools does not get a
@@ -126,13 +125,7 @@ export const stack: { layer: string; items: string[] }[] = [
   },
   {
     layer: "Quality",
-    items: [
-      "Vitest",
-      "Playwright",
-      "Jest",
-      "ESLint",
-      "Biome",
-    ],
+    items: ["Vitest", "Playwright", "Jest", "ESLint", "Biome"],
   },
 ]
 
